@@ -1,0 +1,18 @@
+{
+  "name": "cartoera",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CartoEra — Historical Map as Code. Deterministic, publication-grade historical map engine for humans and AI agents.",
+  "packageManager": "pnpm@12.30.1",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "clean": "pnpm -r clean"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.2"
+  }
+}

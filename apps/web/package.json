@@ -1,0 +1,11 @@
+{
+  "name": "@cartoera/web",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Zero-backend static Web Playground for CartoEra",
+  "scripts": {
+    "build": "echo \"@cartoera/web is scheduled for v0.2\"",
+    "typecheck": "echo \"@cartoera/web is scheduled for v0.2\"",
+    "clean": "echo \"nothing to clean\""
+  }
+}

@@ -1,0 +1,27 @@
+title: "1913 巴尔干战争后的塞尔维亚"
+year: 1913
+region:
+  fit: ["Serbia", "Austria-Hungary", "Montenegro"]
+  padding: "15%"
+theme: "editorial-atlas"
+layers:
+  terrain: true
+  highlight:
+    - polity: "Serbia"
+      color: "#c0392b"
+      label: "塞尔维亚王国"
+    - polity: "Austria-Hungary"
+      color: "#7f8c8d"
+      label: "奥匈帝国"
+  pins:
+    - name: "贝尔格莱德"
+      coords: [20.45, 44.81]
+      role: "capital"
+    - name: "普里什蒂纳 (科索沃)"
+      coords: [21.16, 42.66]
+      role: "city"
+  arrows:
+    - from: "佩奇"
+      to: "贝尔格莱德"
+      label: "大迁徙方向"
+      style: "dashed"
