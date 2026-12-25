@@ -11,3 +11,4 @@ Thumbs.db
 coverage/
 data/raw/
 data/cache/
+.codex-last-message.md
