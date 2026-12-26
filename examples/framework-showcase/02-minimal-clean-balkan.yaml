@@ -1,0 +1,20 @@
+specVersion: "0.2"
+title: 巴尔干半岛的河流与边界
+subtitle: 多瑙河与萨瓦河在贝尔格莱德交汇，摩拉瓦河谷向南延伸
+year: 1913
+theme: editorial-brief
+locale: zh-Hans
+basemap: {preset: clean-minimal, relief: false, rivers: true}
+region: {bbox: [14, 40, 27, 47]}
+layers:
+  highlight:
+    - {polity: Kingdom of Serbia, label: 塞尔维亚王国}
+    - {polity: Austria-Hungary, label: 奥匈帝国, role: ally}
+    - {polity: Albania, label: 阿尔巴尼亚, role: secondary}
+  pins:
+    - {name: 贝尔格莱德, coords: [20.46, 44.81], kind: capital}
+    - {name: 萨拉热窝, coords: [18.41, 43.86], kind: city}
+    - {name: 斯科普里, coords: [21.43, 42], kind: city}
+    - {name: 布加勒斯特, coords: [26.1, 44.43], kind: capital}
+    - {name: 索非亚, coords: [23.32, 42.7], kind: capital}
+note: 虚线为重建边界，河道采用现代水系资料。

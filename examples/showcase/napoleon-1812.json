@@ -1,0 +1,100 @@
+{
+  "title": "拿破仑东征",
+  "year": 1812,
+  "theme": "editorial-brief",
+  "subtitle": "从华沙到莫斯科   /   远征军向东推进，穿过斯摩棱斯克",
+  "note": "普鲁士缺少当年边界，以柏林标示。英国本土取 United Kingdom。底库将东征占领带计入法兰西，箭头仅示方向。",
+  "region": {
+    "bbox": [
+      -10,
+      40,
+      43,
+      62
+    ]
+  },
+  "layers": {
+    "highlight": [
+      {
+        "polity": "First French Empire",
+        "label": "法兰西第一帝国",
+        "color": "#dc7055"
+      },
+      {
+        "polity": "Russian Empire",
+        "label": "俄罗斯帝国",
+        "color": "#6097ba"
+      },
+      {
+        "polity": "Austrian Empire",
+        "label": "奥地利帝国",
+        "color": "#d4ae52"
+      },
+      {
+        "polity": "United Kingdom",
+        "label": "大英帝国本土",
+        "color": "#629c88"
+      },
+      {
+        "polity": "Duchy of Warsaw",
+        "label": "华沙公国",
+        "color": "#aa8cb4"
+      }
+    ],
+    "pins": [
+      {
+        "name": "巴黎",
+        "coords": [
+          2.35,
+          48.86
+        ],
+        "role": "capital"
+      },
+      {
+        "name": "华沙",
+        "coords": [
+          21.01,
+          52.23
+        ],
+        "role": "city"
+      },
+      {
+        "name": "斯摩棱斯克",
+        "coords": [
+          32.05,
+          54.78
+        ],
+        "role": "city"
+      },
+      {
+        "name": "莫斯科",
+        "coords": [
+          37.62,
+          55.75
+        ],
+        "role": "city"
+      },
+      {
+        "name": "柏林 · 普鲁士",
+        "coords": [
+          13.4,
+          52.52
+        ],
+        "role": "city"
+      }
+    ],
+    "arrows": [
+      {
+        "from": "华沙",
+        "to": "斯摩棱斯克",
+        "label": "东征",
+        "curvature": -0.28
+      },
+      {
+        "from": "斯摩棱斯克",
+        "to": "莫斯科",
+        "label": "",
+        "curvature": -0.14
+      }
+    ]
+  }
+}

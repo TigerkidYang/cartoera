@@ -1,6 +1,6 @@
 {
   "name": "@cartoera/cli",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "description": "Command-line interface for CartoEra historical map generation",
   "bin": {
@@ -12,7 +12,9 @@
     "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
   },
   "dependencies": {
-    "@cartoera/core": "workspace:*"
+    "@cartoera/core": "workspace:*",
+    "@resvg/resvg-js": "^2.6.2",
+    "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@types/node": "^22.14.0"

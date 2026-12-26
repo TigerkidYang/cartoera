@@ -1,0 +1,34 @@
+specVersion: "0.2"
+title: CartoEra   /   制图符号图鉴
+subtitle: 10 种点位符号     /     8 种路线样式     /     4 种区域标记
+year: 1812
+theme: editorial-atlas
+region: {bbox: [-10, 34, 38, 56]}
+basemap: {preset: clean-minimal}
+note: 底图为 1812 年欧洲。符号、路线与区域按图鉴排布，均为样式示例，不表示历史事实。
+layers:
+  pins:
+    - {coords: [-21.9699,51.5947], kind: capital, label: "首都   capital", style: {size: 24}}
+    - {coords: [-20.4576,49.5213], kind: major-city, label: "大城   major-city", style: {size: 24}}
+    - {coords: [-19.0605,47.4373], kind: city, label: "城市   city", style: {size: 24}}
+    - {coords: [-17.7668,45.3414], kind: town, label: "城镇   town", style: {size: 24}}
+    - {coords: [-16.5659,43.2322], kind: battle, label: "战役   battle", style: {size: 24}}
+    - {coords: [-15.4486,41.1083], kind: treaty, label: "条约   treaty", style: {size: 24}}
+    - {coords: [-14.4069,38.9683], kind: religious, label: "宗教   religious", style: {size: 24}}
+    - {coords: [-13.4337,36.8109], kind: port, label: "港口   port", style: {size: 24}}
+    - {coords: [-12.5226,34.6346], kind: ruin, label: "遗址   ruin", style: {size: 24}}
+    - {coords: [-11.6682,32.4379], kind: pass, label: "山口   pass", style: {size: 24}}
+  arrows:
+    - {from: [-0.8718,54.9325], to: [25.3174,55.2673], kind: campaign, label: "进军   campaign"}
+    - {from: [-0.0333,52.1246], to: [24.6738,52.4377], kind: retreat, label: "撤退   retreat"}
+    - {from: [0.7165,49.3316], to: [24.0991,49.6265], kind: migration, style: {curvature: 0.11}, label: "迁徙   migration"}
+    - {from: [1.3908,46.545], to: [23.5829,46.8243], kind: trade, label: "贸易   trade"}
+    - {from: [2.0005,43.7577], to: [23.1166,44.0235], kind: maritime, style: {curvature: 0.09}, label: "海路   maritime"}
+    - {from: [2.5543,40.9636], to: [22.6935,41.2178], kind: blocked, label: "受阻   blocked"}
+    - {from: [3.0595,38.1573], to: [22.3077,38.4014], kind: expansion, label: "扩张   expansion"}
+    - {from: [3.5222,35.3339], to: [21.9547,35.5691], kind: rail, label: "铁路   rail"}
+  zones:
+    - {kind: disputed, label: "争议区   disputed", polygon: [[33.7723,55.7232], [50.0369,52.2781], [47.4421,48.659], [32.2241,51.8252]]}
+    - {kind: sphere, label: "势力范围   sphere", polygon: [[31.6782,50.2978], [46.5151,47.226], [44.3658,43.5594], [30.4261,46.4226]]}
+    - {kind: occupied, label: "占领区   occupied", polygon: [[29.98,44.8963], [43.5923,42.1048], [41.7874,38.3764], [28.9474,41.0077]]}
+    - {kind: region-label, label: "区域名   region-label", axis: [[28.1303,37.5104], [40.3449,34.9995]]}

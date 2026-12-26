@@ -1,7 +1,7 @@
 {
   "name": "cartoera",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "CartoEra — Historical Map as Code. Deterministic, publication-grade historical map engine for humans and AI agents.",
   "packageManager": "pnpm@12.30.1",
   "engines": {
@@ -10,7 +10,8 @@
   "scripts": {
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
-    "clean": "pnpm -r clean"
+    "clean": "pnpm -r clean",
+    "test": "node --test packages/core/atlas.test.mjs packages/core/framework.test.mjs packages/mcp/tools.test.mjs packages/cli/cli.test.mjs"
   },
   "devDependencies": {
     "typescript": "^5.8.2"

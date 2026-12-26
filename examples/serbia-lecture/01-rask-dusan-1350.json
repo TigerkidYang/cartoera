@@ -1,0 +1,99 @@
+{
+  "title": "从老拉斯到斯科普里",
+  "subtitle": "杜尚时期的南向扩张   /   从山地腹地进入瓦尔达尔河谷，逼近爱琴海",
+  "note": "底库将杜尚时期的塞尔维亚记作 Kingdom of Serbia。乌罗舍瓦茨为今地名，箭头示扩张方向。",
+  "theme": "editorial-atlas",
+  "region": {
+    "bbox": [
+      16,
+      38.65,
+      27,
+      46
+    ]
+  },
+  "layers": {
+    "highlight": [
+      {
+        "polity": "Kingdom of Serbia",
+        "label": "杜尚时期的塞尔维亚",
+        "color": "#d77750"
+      },
+      {
+        "polity": "Second Bulgarian Empire",
+        "label": "保加利亚第二帝国",
+        "color": "#dbb665"
+      },
+      {
+        "polity": "Byzantine Empire",
+        "label": "拜占庭帝国",
+        "color": "#64a19b"
+      },
+      {
+        "polity": "Banate of Bosnia",
+        "label": "波斯尼亚",
+        "color": "#9a93b8"
+      }
+    ],
+    "pins": [
+      {
+        "name": "老拉斯",
+        "coords": [
+          20.42,
+          43.13
+        ],
+        "role": "city",
+        "label": "老拉斯 · 发源地"
+      },
+      {
+        "name": "乌罗舍瓦茨",
+        "coords": [
+          21.16,
+          42.37
+        ],
+        "role": "city"
+      },
+      {
+        "name": "斯科普里",
+        "coords": [
+          21.43,
+          42
+        ],
+        "role": "capital",
+        "label": "斯科普里 · 都城"
+      },
+      {
+        "name": "塞萨洛尼基",
+        "coords": [
+          22.94,
+          40.64
+        ],
+        "role": "city"
+      },
+      {
+        "name": "贝尔格莱德",
+        "coords": [
+          20.46,
+          44.81
+        ],
+        "role": "city",
+        "label": "贝尔格莱德 · 当时不属塞尔维亚",
+        "color": "#62686b"
+      }
+    ],
+    "arrows": [
+      {
+        "from": "老拉斯",
+        "to": [
+          21.65,
+          39.65
+        ],
+        "label": "向南扩张",
+        "curvature": 0.46,
+        "style": "solid",
+        "color": "#8e2d20"
+      }
+    ],
+    "zones": []
+  },
+  "year": 1350
+}

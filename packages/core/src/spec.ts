@@ -1,102 +1,269 @@
-export type ThemeId = "editorial-atlas" | "editorial-brief" | "dark-presentation";
-
-export type LonLat = [lon: number, lat: number];
-export type BBox = [minLon: number, minLat: number, maxLon: number, maxLat: number];
-
-export interface RegionSpec {
-  /** Auto-fit viewport to the union bounding box of these polity names or IDs. */
-  fit?: string[];
-  /** Explicit bounding box [minLon, minLat, maxLon, maxLat]. */
-  bbox?: BBox;
-  /** Viewport padding (e.g. "15%" or 0.15). Defaults to 0.15. */
-  padding?: string | number;
-}
-
-export interface HighlightPolity {
-  polity: string;
-  color?: string;
-  label?: string;
-  emphasis?: "primary" | "secondary";
-}
-
-export type PinRole = "capital" | "city" | "battle" | "treaty" | "religious" | "landmark";
-
-export interface MapPin {
-  name: string;
-  coords?: LonLat;
-  role?: PinRole;
-  label?: string;
-}
-
-export interface MapArrow {
-  from: string | LonLat;
-  to: string | LonLat;
-  label?: string;
-  style?: "solid" | "dashed";
-  color?: string;
-  curvature?: number;
-}
-
-export interface ApproximateZone {
-  label?: string;
-  /** Polygon ring in [lon, lat] coordinates for estimated or disputed territories. */
-  polygon: LonLat[];
-  style?: "dashed" | "hatched";
-  color?: string;
-}
-
-export interface LayersSpec {
-  terrain?: boolean;
-  rivers?: boolean;
-  highlight?: HighlightPolity[];
-  pins?: MapPin[];
-  arrows?: MapArrow[];
-  zones?: ApproximateZone[];
-}
-
-export interface CartoEraSpec {
-  title?: string;
-  subtitle?: string;
-  /** Single target year (negative for BCE, e.g. -221). */
-  year?: number;
-  /** Multiple target years for side-by-side historical evolution grids. */
-  years?: number[];
-  region: RegionSpec;
-  theme?: ThemeId;
-  size?: {
-    width: number;
-    height: number;
-  };
-  layers?: LayersSpec;
-}
-
+import { z } from "zod";
+import {
+  arrowSchema,
+  defaultRegistry,
+  reliefSchema,
+  gridSchema,
+} from "./registry.js";
+export type ThemeId =
+  "editorial-atlas" | "editorial-brief" | "dark-presentation";
+export type LonLat = [number, number];
+export type BBox = [number, number, number, number];
+const id = z
+    .string()
+    .min(1)
+    .refine((v) => v.trim() === v),
+  str = z.string(),
+  color = str.regex(/^#[0-9a-f]{6}$/i);
+const year = z.int().refine((y) => y !== 0),
+  lon = z.number().min(-180).max(180),
+  lat = z.number().min(-90).max(90);
+const point = z.tuple([lon, lat]),
+  size = z.number().positive().max(200),
+  unit = z.number().min(0).max(1);
+const lang = z.enum(["zh-Hans", "zh-Hant", "en"]);
+const label = z.union([str, z.partialRecord(lang, str)]);
+const feature = {
+  id: id.optional(),
+  when: z.array(year).optional(),
+  label: label.optional(),
+  color: color.optional(),
+};
+const endpoint = z.union([
+  id,
+  point,
+  z.strictObject({ pin: id }),
+  z.strictObject({ name: id }),
+  z.strictObject({ place: id }),
+]);
+const pin = z
+  .strictObject({
+    ...feature,
+    name: id.optional(),
+    place: id.optional(),
+    coords: point.optional(),
+    role: id.optional(),
+    kind: id.optional(),
+    tier: z.literal([1, 2, 3]).optional(),
+    style: z
+      .strictObject({
+        symbol: id,
+        size,
+        fill: color,
+        offset: z.tuple([z.number(), z.number()]),
+      })
+      .partial()
+      .optional(),
+  })
+  .refine(
+    (p) => (p.coords ? !p.place : !!(p.place || p.name)),
+    "Provide coordinates or place",
+  );
+const arrow = z.strictObject({
+  ...feature,
+  from: endpoint,
+  to: endpoint,
+  waypoints: z.array(endpoint).optional(),
+  kind: id.optional(),
+  curvature: z.number().min(-2).max(2).optional(),
+  style: z
+    .union([
+      z.enum(["dashed", "solid"]),
+      arrowSchema.extend({ preset: id, color }).partial(),
+    ])
+    .optional(),
+});
+const zone = z
+  .strictObject({
+    ...feature,
+    kind: id.optional(),
+    polygon: z.array(point).min(3).optional(),
+    axis: z.array(point).min(2).optional(),
+    style: z
+      .union([
+        z.enum(["hatched", "dashed"]),
+        z.strictObject({ pattern: id, color, opacity: unit, size }).partial(),
+      ])
+      .optional(),
+  })
+  .refine(
+    (v) =>
+      v.kind === "region-label"
+        ? !!(v.label && (v.axis || v.polygon))
+        : !!v.polygon,
+    "Missing polygon or label axis",
+  );
+const highlight = z.strictObject({
+  ...feature,
+  polity: id,
+  year: year.optional(),
+  role: z
+    .enum(["primary", "secondary", "ally", "rival", "vassal", "context"])
+    .optional(),
+  emphasis: z.enum(["primary", "secondary"]).optional(),
+  paletteSlot: z.int().nonnegative().optional(),
+  style: z
+    .strictObject({ fill: color, opacity: unit, borderWidth: size })
+    .partial()
+    .optional(),
+});
+const bool = z.boolean();
+const schema = z
+  .strictObject({
+    specVersion: z.literal("0.2"),
+    title: str,
+    subtitle: str,
+    note: str,
+    panelTitles: z.array(str),
+    year,
+    years: z.array(year).min(1).max(36),
+    theme: id,
+    timePolicy: z.enum(["snap", "strict"]),
+    locale: z.union([lang, z.literal("bilingual")]),
+    languages: z.tuple([lang, lang]),
+    compass: bool,
+    size: z.strictObject({
+      width: z.int().positive().max(8192),
+      height: z.int().positive().max(8192),
+    }),
+    basemap: z
+      .strictObject({
+        preset: id,
+        relief: z.union([bool, reliefSchema.partial()]),
+        rivers: bool,
+        lakes: bool,
+        coastline: bool,
+        graticule: z.union([bool, gridSchema.partial()]),
+      })
+      .partial(),
+    layout: z
+      .strictObject({
+        mode: z.enum(["single", "comparison"]),
+        columns: z.int().positive(),
+        legend: z.enum(["auto", "outside", "off"]),
+        scaleBar: bool,
+        northArrow: bool,
+        compass: bool,
+        yearBadge: bool,
+        notes: z.array(str),
+      })
+      .partial(),
+    layers: z
+      .strictObject({
+        terrain: bool,
+        graticule: z.union([unit, z.literal(false)]),
+        rivers: bool,
+        highlight: z.array(highlight),
+        pins: z.array(pin),
+        arrows: z.array(arrow),
+        zones: z.array(zone),
+      })
+      .partial(),
+  })
+  .partial()
+  .extend({
+    region: z
+      .strictObject({
+        bbox: z
+          .tuple([lon, lat, lon, lat])
+          .refine(([a, b, c, d]) => a < c && b < d),
+        fit: z.array(id).min(1),
+        padding: z.union([
+          unit.lt(0.5),
+          str.regex(/^\d+(\.\d+)?%$/).refine((s) => parseFloat(s) < 50),
+        ]),
+      })
+      .partial()
+      .refine((r) => !!r.bbox !== !!r.fit),
+  });
+export type CartoEraSpec = z.infer<typeof schema>;
+export type SpecV2 = CartoEraSpec & { specVersion: "0.2" };
+export type RegionSpec = CartoEraSpec["region"];
+export type LayersSpec = NonNullable<CartoEraSpec["layers"]>;
+export type MapPin = z.infer<typeof pin>;
+export type MapArrow = z.infer<typeof arrow>;
+export type ApproximateZone = z.infer<typeof zone>;
+export type HighlightPolity = z.infer<typeof highlight>;
+export type PinRole = string;
 export interface ValidationIssue {
   path: string;
   message: string;
 }
-
-export function validateSpec(spec: unknown): { valid: boolean; issues: ValidationIssue[] } {
-  const issues: ValidationIssue[] = [];
-  if (!spec || typeof spec !== "object") {
-    return { valid: false, issues: [{ path: "", message: "Spec must be an object." }] };
-  }
-
-  const s = spec as Partial<CartoEraSpec>;
-  const hasYear = typeof s.year === "number" && Number.isFinite(s.year);
-  const hasYears = Array.isArray(s.years) && s.years.length > 0 && s.years.every((y) => typeof y === "number");
-
-  if (!hasYear && !hasYears) {
-    issues.push({ path: "year", message: "Either `year` or non-empty `years` must be specified." });
-  }
-  if (hasYear && hasYears) {
-    issues.push({ path: "years", message: "Specify either `year` or `years`, not both." });
-  }
-
-  if (!s.region || typeof s.region !== "object") {
-    issues.push({ path: "region", message: "`region` is required (provide `fit` or `bbox`)." });
-  } else if (!s.region.fit?.length && !s.region.bbox) {
-    issues.push({ path: "region", message: "`region` must define either `fit` or `bbox`." });
-  }
-
-  return { valid: issues.length === 0, issues };
+export function validateSpec(input: unknown, r = defaultRegistry) {
+  const result = schema.safeParse(input);
+  if (!result.success)
+    return {
+      valid: false,
+      issues: result.error.issues.map((i) => ({
+        path: "/" + i.path.join("/"),
+        message: i.message,
+      })),
+    };
+  const s = result.data,
+    l = s.layers,
+    issues: ValidationIssue[] = [];
+  const issue = (path: string, message: string) =>
+    issues.push({ path, message });
+  if (s.layout?.mode === "single" && (s.years?.length ?? 0) > 1)
+    issue("/layout/mode", "Multiple years require comparison mode");
+  if (
+    (s.year !== undefined) === !!s.years ||
+    new Set(s.years).size !== (s.years?.length ?? 0)
+  )
+    issue("/year", "Expected one year or distinct years");
+  if (
+    s.languages &&
+    (s.locale !== "bilingual" || s.languages[0] === s.languages[1])
+  )
+    issue("/languages", "Expected two different languages in bilingual mode");
+  const check = (
+    type: Parameters<typeof r.get>[0],
+    name: string | undefined,
+    path: string,
+  ) => {
+    if (name && !r.get(type, name)) issue(path, "Unknown " + type + " " + name);
+  };
+  check("theme", s.theme, "/theme");
+  check("basemap", s.basemap?.preset, "/basemap/preset");
+  const ids = new Set<string>();
+  l?.pins?.forEach((p, i) => {
+    if (p.id && ids.has(p.id)) issue("/layers/pins/" + i, "Duplicate pin ID");
+    if (p.id) ids.add(p.id);
+    check(
+      "pin",
+      p.kind ?? (p.role === "landmark" ? undefined : p.role),
+      "/layers/pins/" + i + "/kind",
+    );
+    check("pin", p.style?.symbol, "/layers/pins/" + i + "/style/symbol");
+  });
+  l?.arrows?.forEach((a, i) => {
+    if (s.specVersion && Math.abs(a.curvature ?? 0) > 0.5)
+      issue(
+        "/layers/arrows/" + i + "/curvature",
+        "Expected curvature in [-0.5,0.5]",
+      );
+    check("arrow", a.kind, "/layers/arrows/" + i + "/kind");
+    if (typeof a.style === "object")
+      check("arrow", a.style.preset, "/layers/arrows/" + i + "/style/preset");
+  });
+  l?.zones?.forEach((a, i) => {
+    check("pattern", a.kind, "/layers/zones/" + i + "/kind");
+    if (typeof a.style === "object")
+      check(
+        "pattern",
+        a.style.pattern,
+        "/layers/zones/" + i + "/style/pattern",
+      );
+  });
+  const count =
+    r.get("theme", s.theme ?? "editorial-atlas")?.value.colors.accentPalette
+      .length ?? 0;
+  l?.highlight?.forEach((a, i) => {
+    if ((a.paletteSlot ?? 0) >= count)
+      issue(
+        "/layers/highlight/" + i + "/paletteSlot",
+        "Palette slot out of range",
+      );
+  });
+  return { valid: !issues.length, issues };
 }
