@@ -6,7 +6,9 @@ The [data survey](../docs/DATA_SURVEY.md) covers future gazetteers, regional sou
 
 ## Reproduce the regional packs
 
-Run from the repository root with Python 3.10+, Shapely 2.1+, Pillow and pnpm. Install workspace dependencies with pnpm install first. The initial download populates ignored data/raw/. Rebuild offline afterward. Keep generated packs in ignored data/cache/. Omit --bbox for global coverage or specify west, south, east, north with extra room for projection and aspect ratio.
+Run from the repository root with Python 3.10+, Shapely 2.1+, Pillow and pnpm. Install workspace dependencies with pnpm install first. The initial download populates ignored data/raw/. Rebuild offline afterward. Keep generated packs in ignored data/cache/. Supply `--bbox west,south,east,north` in degrees. The default and maximum extent is `-180,-85,180,85`. Progress goes to stderr. The summary on stdout lists distinct polity name counts and polygon counts by year, the output path and file size.
+
+Conical and azimuthal projections can expose land beyond the requested box near the upper corners. The builder extends Natural Earth land, lakes, rivers and shaded relief by 15 degrees on each side, capped at 180 degrees east or west and 85 degrees north or south. Places, polity clipping and declared coverage keep the original box. Use `--pad 0` to disable padding or increase it (for example, `--pad 25`) for unusually wide panels. No fixed margin covers every projection and aspect ratio.
 
 ~~~sh
 python data/scripts/build-pack.py --years 1350,1690,1878,1913,1919,1995 --bbox 4,33,37,54 --out data/cache/lecture

@@ -6,10 +6,18 @@ from pathlib import Path
 import shapely as sh
 from shapely.geometry import mapping, shape
 
-clip = runpy.run_path(str(Path(__file__).with_name("build-pack.py")))["clip"]
+builder = runpy.run_path(str(Path(__file__).with_name("build-pack.py")))
+clip = builder["clip"]
 
 
 class MaskTest(unittest.TestCase):
+    def test_projection_padding(self):
+        pad = builder["padded_bounds"]
+        bounds = [4, 33, 37, 54]
+        self.assertEqual(pad(bounds, 15), [-11, 18, 52, 69])
+        self.assertEqual(pad(bounds, 0), bounds)
+        self.assertEqual(pad([-175, -80, 175, 80], 15), [-180, -85, 180, 85])
+
     def test_coast_and_inland_border(self):
         land = sh.Polygon([(0, 0), (5, 0), (6, 5), (0, 5)])
         island = sh.box(6.1, 2, 6.2, 2.1)

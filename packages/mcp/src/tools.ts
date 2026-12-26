@@ -4,35 +4,38 @@ import {
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
 import { Resvg } from "@resvg/resvg-js";
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import {
   type CartoEraSpec,
   type MapProvider,
+  InMemoryDataProvider,
   renderMap,
   listCapabilities,
   validateSpec,
 } from "@cartoera/core";
-const year = z.int().refine((n) => n !== 0);
-const spec = z.record(z.string(), z.unknown());
+const yearDescription = "Requested year, negative for BCE. Year zero is invalid.";
+const year = z.int().refine((n) => n !== 0).describe(yearDescription);
+const spec = z.record(z.string(), z.unknown()).describe("Parsed CartoEra map spec object.");
 const inputs = {
   list_capabilities: z.strictObject({}),
   list_polities: z.strictObject({
     year,
     region: z
       .tuple([z.number(), z.number(), z.number(), z.number()])
-      .optional(),
+      .optional()
+      .describe("WGS84 longitude-first bounding box [minLon, minLat, maxLon, maxLat] in degrees."),
   }),
   resolve_place: z.strictObject({
-    name: z.string().min(1),
-    year: year.optional(),
+    name: z.string().min(1).describe("Place name to look up in the pack."),
+    year: year.optional().describe(yearDescription),
   }),
   validate_spec: z.strictObject({ spec }),
   render_map: z.strictObject({
     spec,
-    format: z.enum(["svg", "png"]).default("svg"),
+    format: z.enum(["svg", "png"]).default("svg").describe("Inline SVG (default) or PNG file on the server."),
   }),
 };
 export const MCP_TOOL_CATALOG = Object.entries(inputs).map(
@@ -41,10 +44,34 @@ export const MCP_TOOL_CATALOG = Object.entries(inputs).map(
     inputSchema: z.toJSONSchema(schema, { io: "input", target: "draft-7" }),
   }),
 );
-export function createTools(provider: MapProvider | undefined, output: string) {
+type DataSource = MapProvider | string | undefined;
+
+export function createTools(source: DataSource, output: string) {
+  let pending: Promise<MapProvider> | undefined;
+  async function load() {
+    if (source && typeof source !== "string") return source;
+    const dir = source || "data/cache/lecture";
+    const path = join(dir, "pack.json");
+    if (source) {
+      try {
+        return new InMemoryDataProvider(JSON.parse(await readFile(path, "utf8")));
+      } catch (error) {
+        const code = (error as NodeJS.ErrnoException).code;
+        if (code !== "ENOENT" && code !== "ENOTDIR") throw error;
+      }
+    }
+    throw Error(
+      (source ? `Missing ${path}. ` : "CARTOERA_DATA is unset. ") +
+      "Build a pack from the repository root, for example: " +
+      `python data/scripts/build-pack.py --years 1913,1919 --bbox 4,33,37,54 --out "${dir}"\n` +
+      "Set CARTOERA_DATA to the output directory and restart only if the setting changes.",
+    );
+  }
   function db() {
-    if (!provider) throw Error("Set CARTOERA_DATA to a pack directory");
-    return provider;
+    return (pending ??= load().catch((error) => {
+      pending = undefined;
+      throw error;
+    }));
   }
   return async function call(name: string, args: unknown = {}) {
     switch (name) {
@@ -53,17 +80,17 @@ export function createTools(provider: MapProvider | undefined, output: string) {
         return listCapabilities();
       case "list_polities": {
         const { year, region } = inputs.list_polities.parse(args);
-        return db().listPolities(year, region);
+        return (await db()).listPolities(year, region);
       }
       case "resolve_place": {
         const { name, year } = inputs.resolve_place.parse(args);
-        return db().resolvePlace(name, year);
+        return (await db()).resolvePlace(name, year);
       }
       case "validate_spec":
         return validateSpec(inputs.validate_spec.parse(args).spec);
       case "render_map": {
         const { spec, format } = inputs.render_map.parse(args);
-        const result = await renderMap(spec as CartoEraSpec, db());
+        const result = await renderMap(spec as CartoEraSpec, await db());
         if (format === "svg") return result;
         const { width, height, diagnostics } = result;
         if (width * height > 4000000) throw Error("PNG exceeds pixel budget");
@@ -82,7 +109,7 @@ export function createTools(provider: MapProvider | undefined, output: string) {
   };
 }
 export function createServer(
-  provider: MapProvider | undefined,
+  provider: DataSource,
   output: string,
 ) {
   const server = new Server(

@@ -77,4 +77,28 @@ region:
 - **arrows** connect endpoints with optional waypoints, curvature and labels. Use semantic kinds such as migration or trade. Legacy solid and dashed styles remain available.
 - **zones** show estimated or disputed polygons with hatching or dashed edges. Use region-label for text along an axis.
 
-Use `when` to restrict a feature to requested panel years. Run `node packages/cli/dist/index.js validate examples/serbia-1913.yaml` after building. Validation checks the spec. Render with the intended pack to check data coverage and layout.
+### Panel filters
+
+Set either `year` or `years` at the top level. On entries in `layers.pins`, `layers.arrows`, `layers.zones` and `layers.highlight`, use an array of nonzero integer years such as `when: [1913]` or `when: [1913, 1919]`. Matching uses the requested panel year even when borders snap to a nearby year. Omit `when` for all panels or use `when: []` for none.
+
+Only a highlight also accepts a scalar `year: 1913`. If both filters are present, both must match. Pins, arrows and zones reject `year`.
+
+### Arrows with waypoints
+
+This example draws an illustrative route from Venice to Corfu in the 1913 panel. The arrow visits each `[longitude, latitude]` pair in order before reaching `to`.
+
+```yaml
+specVersion: "0.2"
+years: [1913, 1919]
+region:
+  bbox: [11, 38, 22, 47]
+layers:
+  arrows:
+    - kind: "maritime"
+      when: [1913]
+      from: [12.33, 45.44]
+      waypoints: [[14.5, 43.5], [17.8, 41.5], [19.1, 40.2]]
+      to: [19.92, 39.62]
+```
+
+Run `node packages/cli/dist/index.js validate examples/serbia-1913.yaml` after building. Validation checks the spec. Render with the intended pack to check data coverage and layout.

@@ -3,6 +3,7 @@ import argparse
 import base64
 import io
 import json
+import math
 import sys
 from pathlib import Path
 from urllib.request import urlretrieve
@@ -16,9 +17,20 @@ raw = Path("data/raw")
 raw.mkdir(parents=True, exist_ok=True)
 
 
+def progress(message):
+    print(message, file=sys.stderr, flush=True)
+
+
+def padded_bounds(bounds, pad):
+    west, south, east, north = bounds
+    return [max(-180, west-pad), max(-85, south-pad),
+            min(180, east+pad), min(85, north+pad)]
+
+
 def fetch(name, url):
     path = raw / name
     if not path.exists():
+        progress(f"Downloading {name} ...")
         urlretrieve(url, path)
     return path
 
@@ -66,18 +78,24 @@ def shade(bounds):
         return dict(origin=[x, y], png=base64.b64encode(buf.getvalue()).decode())
 
 
-def build(years, bounds, out):
+def build(years, bounds, out, pad=15):
+    physical = padded_bounds(bounds, pad)
+    progress(f"Cropping relief to {physical} ...")
+    basemap = sh.box(*physical)
     window = sh.box(*bounds)
-    pack = dict(source="Cliopatria", basemapSource="Natural Earth 50m (Public Domain)", bbox=bounds, polities={y: [] for y in years}, places=[], shade=shade(bounds))
+    pack = dict(source="Cliopatria", basemapSource="Natural Earth 50m (Public Domain)", bbox=bounds, polities={y: [] for y in years}, places=[], shade=shade(physical))
     for key, name in dict(land="land", lakes="lakes", rivers="rivers_lake_centerlines").items():
+        progress(f"Clipping {key} ...")
         pack[key] = [part for f in natural(name) for part in clip(
-            f, {"rank": f["properties"].get("scalerank", 0)}, window, line=key == "rivers")]
+            f, {"rank": f["properties"].get("scalerank", 0)}, basemap, line=key == "rivers")]
     mask = sh.STRtree([sh.set_precision(shape(f["geometry"]), .001) for f in pack["land"]])
+    progress("Selecting places ...")
     for f in natural("populated_places_simple"):
         if window.intersects(shape(f["geometry"])):
             pack["places"].append(dict(name=f["properties"]["name"], coords=f["geometry"]["coordinates"],
                                        source="Natural Earth 50m (modern)"))
     archive = fetch("cliopatria.geojson.zip", "https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip")
+    progress("Clipping polities for years " + ", ".join(map(str, years)) + " ...")
     with ZipFile(archive).open("cliopatria.geojson") as stream:
         for line in stream:
             if not line.startswith(b'{ "type": "Feature"'):
@@ -90,17 +108,27 @@ def build(years, bounds, out):
                 for y in dates:
                     pack["polities"][y].extend(rows)
     out.mkdir(exist_ok=True, parents=True)
-    (out / "pack.json").write_text(json.dumps(pack, separators=(",", ":")), encoding="utf8")
+    path = out / "pack.json"
+    progress(f"Writing pack manifest {path} ...")
+    path.write_text(json.dumps(pack, separators=(",", ":")), encoding="utf8")
+    for year, rows in pack["polities"].items():
+        names = {row["properties"]["Name"] for row in rows}
+        print(f"{year}: {len(names)} distinct polity names, {len(rows)} polygons", flush=True)
+    print(f"Built {path.resolve()} ({path.stat().st_size:,} bytes)", flush=True)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--years", required=True)
-    parser.add_argument("--bbox", default="-180,-90,180,90")
+    parser.add_argument("--bbox", default="-180,-85,180,85")
+    parser.add_argument("--pad", type=float, default=15,
+                        help="Extra degrees around physical layers (default: 15)")
     parser.add_argument("--out", type=Path, required=True)
     args = parser.parse_args([v if not v.startswith("-") or v.startswith("--") or "," not in v else " "+v for v in sys.argv[1:]])
     a, b, c, d = map(float, args.bbox.split(","))
-    if not (-180 <= a < c <= 180 and -90 <= b < d <= 90):
-        parser.error("Invalid bbox")
-    build(sorted(set(map(int, args.years.split(",")))), [a,b,c,d], args.out)
+    if not (-180 <= a < c <= 180 and -85 <= b < d <= 85):
+        parser.error("Expected west,south,east,north within -180,-85,180,85")
+    if not math.isfinite(args.pad) or args.pad < 0:
+        parser.error("--pad must be a finite nonnegative number")
+    build(sorted(set(map(int, args.years.split(",")))), [a, b, c, d], args.out, args.pad)
 

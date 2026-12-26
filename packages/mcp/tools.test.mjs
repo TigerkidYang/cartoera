@@ -7,7 +7,7 @@ import { createTools } from "./dist/tools.js";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { mkdtemp, rm, readFile } from "node:fs/promises";
+import { mkdir, mkdtemp, rm, readFile, writeFile } from "node:fs/promises";
 test("MCP handlers query and render within the host directory", async (t) => {
   const dir = await mkdtemp(join(tmpdir(), "cartoera-"));
   t.after(() => rm(dir, { recursive: true }));
@@ -38,19 +38,38 @@ test("MCP handlers query and render within the host directory", async (t) => {
   assert.equal((await readFile(result.path)).readUInt32BE(16), 2400);
   assert.ok(result.diagnostics.warningDetails);
 });
-test("stdio handshake, discovery and invocation", async (t) => {
+test("stdio discovery, missing pack error and recovery", async (t) => {
+  const root = await mkdtemp(join(tmpdir(), "cartoera-"));
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const dir = join(root, "missing");
   const client = new Client({ name: "test", version: "1" });
   t.after(() => client.close());
   await client.connect(
     new StdioClientTransport({
       command: process.execPath,
+      env: { CARTOERA_DATA: dir },
       args: [fileURLToPath(new URL("./dist/index.js", import.meta.url))],
     }),
   );
-  assert.equal((await client.listTools()).tools.length, 5);
+  const { tools } = await client.listTools();
+  assert.equal(tools.length, 5);
+  const polities = tools.find((tool) => tool.name === "list_polities");
+  assert.match(polities.inputSchema.properties.region.description, /WGS84.*minLon, minLat, maxLon, maxLat/);
   assert.equal(
     (await client.callTool({ name: "list_capabilities", arguments: {} }))
       .structuredContent.arrows.length,
     8,
   );
+  const spec = { year: 1913, region: { bbox: [4, 33, 37, 54] } };
+  const query = { name: "list_polities", arguments: { year: 1913 } };
+  const missing = await client.callTool(query);
+  assert.equal(missing.isError, true);
+  assert.match(missing.content[0].text, /python data\/scripts\/build-pack\.py/);
+  const check = await client.callTool({ name: "validate_spec", arguments: { spec } });
+  assert.equal(check.structuredContent.valid, true);
+  await mkdir(dir);
+  await writeFile(join(dir, "pack.json"), JSON.stringify({
+    land: [], places: [], polities: { 1913: [] },
+  }));
+  assert.equal((await client.callTool(query)).structuredContent.resolvedYear, 1913);
 });

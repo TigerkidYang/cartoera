@@ -81,7 +81,7 @@ cd cartoera
 pnpm install
 pnpm build
 python -m pip install "shapely>=2.1" Pillow
-python data/scripts/build-pack.py --years 1913 --bbox 4,33,37,54 --out data/cache/lecture
+python data/scripts/build-pack.py --years 1913,1919 --bbox 4,33,37,54 --out data/cache/lecture
 ```
 
 The first build downloads source files. Subsequent builds reuse the local cache. The `cartoera` CLI runs directly from the checkout with Node.
@@ -113,6 +113,9 @@ Add `@cartoera/mcp` to an agent that supports local stdio servers. Replace all t
   }
 }
 ```
+
+After `pnpm build`, run `node --test packages/mcp/tools.test.mjs` for a stdio smoke test.
+It checks discovery, validation without data and recovery when a pack appears in the configured directory.
 
 Try asking your agent to **list the polities in the 1913 pack, find Belgrade and render Serbia with its neighbors**. The agent can call `list_capabilities`, `list_polities` and `resolve_place`, then pass a parsed spec to `validate_spec` and `render_map`.
 
