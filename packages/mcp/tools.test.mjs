@@ -15,7 +15,9 @@ test("MCP handlers query and render within the host directory", async (t) => {
     new InMemoryDataProvider({
       land: [],
       polities: { 750: [] },
-      places: [{ name: "X", coords: [1, 2], source: "test" }],
+      places: [{ name: "X", coords: [1, 2], source: "test", alternateNames: ["Y"],
+        names: [{ lang: "en", text: "Old", usage: "period", valid: [1, 999] }] },
+        { name: "Y", coords: [0, 0] }, { name: "Y", coords: [2, 0] }],
     }),
     dir,
   );
@@ -27,6 +29,9 @@ test("MCP handlers query and render within the host directory", async (t) => {
   assert.ok(caps.legendStyles.includes("academic-box"));
   assert.equal((await call("list_polities", { year: 751 })).resolvedYear, 750);
   assert.equal((await call("resolve_place", { name: "X" })).found, true);
+  assert.equal((await call("resolve_place", { name: "X", year: 750 })).place.historicalName, "Old");
+  assert.equal((await call("resolve_place", { name: "Y" })).candidates.length, 2);
+  await assert.rejects(call("list_events", { year: 750, windowYears: -1 }));
   assert.equal((await call("resolve_place", { name: "missing" })).found, false);
   assert.equal((await call("validate_spec", { spec: {} })).valid, false);
   assert.match((await call("render_map", { spec })).svg, /^<svg/);
@@ -52,7 +57,7 @@ test("stdio discovery, missing pack error and recovery", async (t) => {
     }),
   );
   const { tools } = await client.listTools();
-  assert.equal(tools.length, 5);
+  assert.equal(tools.length, 6);
   const polities = tools.find((tool) => tool.name === "list_polities");
   assert.match(polities.inputSchema.properties.region.description, /WGS84.*minLon, minLat, maxLon, maxLat/);
   assert.equal(
@@ -62,6 +67,8 @@ test("stdio discovery, missing pack error and recovery", async (t) => {
   );
   const spec = { year: 1913, region: { bbox: [4, 33, 37, 54] } };
   const query = { name: "list_polities", arguments: { year: 1913 } };
+  const events = { name: "list_events", arguments: { year: 1913, region: [0, 0, 10, 10] } };
+  assert.equal((await client.callTool(events)).isError, true);
   const missing = await client.callTool(query);
   assert.equal(missing.isError, true);
   assert.match(missing.content[0].text, /python data\/scripts\/build-pack\.py/);
@@ -70,6 +77,9 @@ test("stdio discovery, missing pack error and recovery", async (t) => {
   await mkdir(dir);
   await writeFile(join(dir, "pack.json"), JSON.stringify({
     land: [], places: [], polities: { 1913: [] },
+    events: [{ id: "a", year: 1918, coords: [1, 1], name: "A" },
+      { id: "b", year: 1913, coords: [20, 1], name: "B" }],
   }));
+  assert.deepEqual((await client.callTool(events)).structuredContent.events.map(e => e.id), ["a"]);
   assert.equal((await client.callTool(query)).structuredContent.resolvedYear, 1913);
 });

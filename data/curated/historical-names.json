@@ -1,0 +1,503 @@
+{
+  "license": "MIT",
+  "places": [
+    {
+      "geonames": "745044",
+      "pleiades": [
+        "520985",
+        "520998",
+        "77402394"
+      ],
+      "localizedNames": {
+        "en": "Istanbul",
+        "zh-Hans": "伊斯坦布尔",
+        "zh-Hant": "伊斯坦堡"
+      },
+      "names": [
+        {
+          "fromYear": -657,
+          "toYear": 329,
+          "en": "Byzantium",
+          "zh-Hans": "拜占庭",
+          "zh-Hant": "拜占庭"
+        },
+        {
+          "fromYear": 330,
+          "toYear": 1929,
+          "en": "Constantinople",
+          "zh-Hans": "君士坦丁堡",
+          "zh-Hant": "君士坦丁堡"
+        },
+        {
+          "fromYear": 1930,
+          "en": "Istanbul",
+          "zh-Hans": "伊斯坦布尔",
+          "zh-Hant": "伊斯坦堡"
+        }
+      ]
+    },
+    {
+      "geonames": "1790630",
+      "localizedNames": {
+        "en": "Xi'an",
+        "zh-Hans": "西安",
+        "zh-Hant": "西安"
+      },
+      "names": [
+        {
+          "fromYear": 618,
+          "toYear": 904,
+          "en": "Chang'an",
+          "zh-Hans": "长安",
+          "zh-Hant": "長安"
+        },
+        {
+          "fromYear": 1369,
+          "en": "Xi'an",
+          "zh-Hans": "西安",
+          "zh-Hant": "西安"
+        }
+      ]
+    },
+    {
+      "geonames": "1801792",
+      "localizedNames": {
+        "en": "Luoyang",
+        "zh-Hans": "洛阳",
+        "zh-Hant": "洛陽"
+      }
+    },
+    {
+      "geonames": "1799962",
+      "localizedNames": {
+        "en": "Nanjing",
+        "zh-Hans": "南京",
+        "zh-Hant": "南京"
+      },
+      "names": [
+        {
+          "fromYear": 313,
+          "toYear": 588,
+          "en": "Jiankang",
+          "zh-Hans": "建康",
+          "zh-Hant": "建康"
+        },
+        {
+          "en": "Jinling",
+          "zh-Hans": "金陵",
+          "zh-Hant": "金陵"
+        },
+        {
+          "fromYear": 1368,
+          "toYear": 1420,
+          "en": "Nanjing",
+          "zh-Hans": "南京",
+          "zh-Hant": "南京"
+        }
+      ]
+    },
+    {
+      "geonames": "1816670",
+      "localizedNames": {
+        "en": "Beijing",
+        "zh-Hans": "北京",
+        "zh-Hant": "北京"
+      },
+      "names": [
+        {
+          "fromYear": 1272,
+          "toYear": 1367,
+          "en": "Dadu",
+          "zh-Hans": "大都",
+          "zh-Hant": "大都"
+        },
+        {
+          "fromYear": 1368,
+          "toYear": 1402,
+          "en": "Beiping",
+          "zh-Hans": "北平",
+          "zh-Hant": "北平"
+        },
+        {
+          "fromYear": 1403,
+          "toYear": 1927,
+          "en": "Beijing",
+          "zh-Hans": "北京",
+          "zh-Hant": "北京"
+        },
+        {
+          "fromYear": 1928,
+          "toYear": 1936,
+          "en": "Beiping",
+          "zh-Hans": "北平",
+          "zh-Hant": "北平"
+        },
+        {
+          "fromYear": 1937,
+          "toYear": 1944,
+          "en": "Beijing",
+          "zh-Hans": "北京",
+          "zh-Hant": "北京"
+        },
+        {
+          "fromYear": 1945,
+          "toYear": 1948,
+          "en": "Beiping",
+          "zh-Hans": "北平",
+          "zh-Hant": "北平"
+        },
+        {
+          "fromYear": 1949,
+          "en": "Beijing",
+          "zh-Hans": "北京",
+          "zh-Hant": "北京"
+        }
+      ]
+    },
+    {
+      "geonames": "1529531",
+      "localizedNames": {
+        "en": "Dunhuang",
+        "zh-Hans": "敦煌",
+        "zh-Hant": "敦煌"
+      }
+    },
+    {
+      "geonames": "1529363",
+      "localizedNames": {
+        "en": "Kucha",
+        "zh-Hans": "龟兹",
+        "zh-Hant": "龜茲"
+      }
+    },
+    {
+      "geonames": "1280737",
+      "localizedNames": {
+        "en": "Lhasa",
+        "zh-Hans": "拉萨",
+        "zh-Hant": "拉薩"
+      },
+      "names": [
+        {
+          "en": "Lhasa",
+          "zh-Hans": "逻些",
+          "zh-Hant": "邏些"
+        }
+      ]
+    },
+    {
+      "geonames": "498817",
+      "localizedNames": {
+        "en": "Saint Petersburg",
+        "zh-Hans": "圣彼得堡",
+        "zh-Hant": "聖彼得堡"
+      },
+      "names": [
+        {
+          "fromYear": 1703,
+          "toYear": 1913,
+          "en": "Saint Petersburg",
+          "zh-Hans": "圣彼得堡",
+          "zh-Hant": "聖彼得堡"
+        },
+        {
+          "fromYear": 1914,
+          "toYear": 1923,
+          "en": "Petrograd",
+          "zh-Hans": "彼得格勒",
+          "zh-Hant": "彼得格勒"
+        },
+        {
+          "fromYear": 1924,
+          "toYear": 1990,
+          "en": "Leningrad",
+          "zh-Hans": "列宁格勒",
+          "zh-Hant": "列寧格勒"
+        },
+        {
+          "fromYear": 1991,
+          "en": "Saint Petersburg",
+          "zh-Hans": "圣彼得堡",
+          "zh-Hant": "聖彼得堡"
+        }
+      ]
+    },
+    {
+      "geonames": "1850147",
+      "localizedNames": {
+        "en": "Tokyo",
+        "zh-Hans": "东京",
+        "zh-Hant": "東京"
+      },
+      "names": [
+        {
+          "fromYear": 1603,
+          "toYear": 1867,
+          "en": "Edo",
+          "zh-Hans": "江户",
+          "zh-Hant": "江戶"
+        },
+        {
+          "fromYear": 1868,
+          "en": "Tokyo",
+          "zh-Hans": "东京",
+          "zh-Hant": "東京"
+        }
+      ]
+    },
+    {
+      "geonames": "1857910",
+      "localizedNames": {
+        "en": "Kyoto",
+        "zh-Hans": "京都",
+        "zh-Hant": "京都"
+      },
+      "names": [
+        {
+          "fromYear": 794,
+          "toYear": 1184,
+          "en": "Heian-kyo",
+          "zh-Hans": "平安京",
+          "zh-Hant": "平安京"
+        }
+      ]
+    },
+    {
+      "id": "stari-ras",
+      "coords": [
+        20.41556,
+        43.12833
+      ],
+      "localizedNames": {
+        "en": "Stari Ras",
+        "zh-Hans": "老拉斯",
+        "zh-Hant": "老拉斯"
+      }
+    },
+    {
+      "geonames": "787157",
+      "localizedNames": {
+        "en": "Peć",
+        "zh-Hans": "佩奇",
+        "zh-Hant": "佩奇"
+      },
+      "pleiades": [
+        "481950"
+      ]
+    },
+    {
+      "geonames": "789228",
+      "localizedNames": {
+        "en": "Kosovo Polje",
+        "zh-Hans": "科索沃原野",
+        "zh-Hant": "科索沃原野"
+      }
+    },
+    {
+      "geonames": "792680",
+      "pleiades": [
+        "207443"
+      ],
+      "localizedNames": {
+        "en": "Belgrade",
+        "zh-Hans": "贝尔格莱德",
+        "zh-Hant": "貝爾格萊德"
+      }
+    },
+    {
+      "geonames": "785842",
+      "localizedNames": {
+        "en": "Skopje",
+        "zh-Hans": "斯科普里",
+        "zh-Hant": "斯科普里"
+      }
+    },
+    {
+      "geonames": "3191281",
+      "localizedNames": {
+        "en": "Sarajevo",
+        "zh-Hans": "萨拉热窝",
+        "zh-Hant": "薩拉熱窩"
+      }
+    },
+    {
+      "geonames": "734077",
+      "pleiades": [
+        "491741"
+      ],
+      "localizedNames": {
+        "en": "Thessaloniki",
+        "zh-Hans": "塞萨洛尼基",
+        "zh-Hant": "塞薩洛尼基"
+      }
+    },
+    {
+      "geonames": "2463679",
+      "pleiades": [
+        "530834"
+      ],
+      "localizedNames": {
+        "en": "Corfu",
+        "zh-Hans": "科孚岛",
+        "zh-Hant": "科孚島"
+      }
+    },
+    {
+      "geonames": "3169070",
+      "pleiades": [
+        "423025"
+      ],
+      "localizedNames": {
+        "en": "Rome",
+        "zh-Hans": "罗马",
+        "zh-Hant": "羅馬"
+      }
+    },
+    {
+      "geonames": "361058",
+      "pleiades": [
+        "727070"
+      ],
+      "localizedNames": {
+        "en": "Alexandria",
+        "zh-Hans": "亚历山大",
+        "zh-Hant": "亞歷山大"
+      }
+    },
+    {
+      "geonames": "2468245",
+      "pleiades": [
+        "314921"
+      ],
+      "localizedNames": {
+        "en": "Carthage",
+        "zh-Hans": "迦太基",
+        "zh-Hant": "迦太基"
+      }
+    },
+    {
+      "geonames": "264371",
+      "pleiades": [
+        "579885"
+      ],
+      "localizedNames": {
+        "en": "Athens",
+        "zh-Hans": "雅典",
+        "zh-Hant": "雅典"
+      }
+    },
+    {
+      "geonames": "323779",
+      "pleiades": [
+        "658381"
+      ],
+      "localizedNames": {
+        "en": "Antakya",
+        "zh-Hans": "安塔基亚",
+        "zh-Hant": "安塔基亞"
+      },
+      "names": [
+        {
+          "en": "Antioch",
+          "zh-Hans": "安条克",
+          "zh-Hant": "安條克"
+        }
+      ]
+    },
+    {
+      "geonames": "1216265",
+      "pleiades": [
+        "59915"
+      ],
+      "localizedNames": {
+        "en": "Samarkand",
+        "zh-Hans": "撒马尔罕",
+        "zh-Hant": "撒馬爾罕"
+      }
+    },
+    {
+      "geonames": "98182",
+      "localizedNames": {
+        "en": "Baghdad",
+        "zh-Hans": "巴格达",
+        "zh-Hant": "巴格達"
+      }
+    },
+    {
+      "geonames": "170654",
+      "pleiades": [
+        "678106"
+      ],
+      "localizedNames": {
+        "en": "Damascus",
+        "zh-Hans": "大马士革",
+        "zh-Hant": "大馬士革"
+      }
+    },
+    {
+      "geonames": "281184",
+      "pleiades": [
+        "687928"
+      ],
+      "localizedNames": {
+        "en": "Jerusalem",
+        "zh-Hans": "耶路撒冷",
+        "zh-Hant": "耶路撒冷"
+      }
+    },
+    {
+      "geonames": "2761369",
+      "pleiades": [
+        "128537"
+      ],
+      "localizedNames": {
+        "en": "Vienna",
+        "zh-Hans": "维也纳",
+        "zh-Hant": "維也納"
+      }
+    },
+    {
+      "geonames": "2988507",
+      "pleiades": [
+        "109126"
+      ],
+      "localizedNames": {
+        "en": "Paris",
+        "zh-Hans": "巴黎",
+        "zh-Hant": "巴黎"
+      }
+    },
+    {
+      "geonames": "524901",
+      "localizedNames": {
+        "en": "Moscow",
+        "zh-Hans": "莫斯科",
+        "zh-Hant": "莫斯科"
+      }
+    },
+    {
+      "geonames": "756135",
+      "localizedNames": {
+        "en": "Warsaw",
+        "zh-Hans": "华沙",
+        "zh-Hant": "華沙"
+      }
+    },
+    {
+      "geonames": "491687",
+      "localizedNames": {
+        "en": "Smolensk",
+        "zh-Hans": "斯摩棱斯克",
+        "zh-Hant": "斯摩棱斯克"
+      }
+    },
+    {
+      "geonames": "2950159",
+      "localizedNames": {
+        "en": "Berlin",
+        "zh-Hans": "柏林",
+        "zh-Hant": "柏林"
+      }
+    }
+  ]
+}

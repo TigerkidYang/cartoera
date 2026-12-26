@@ -1,5 +1,8 @@
 """Run with python data/scripts/test_pack.py from the repository root."""
 import runpy
+import tempfile
+from unittest.mock import patch
+from zipfile import ZipFile
 import unittest
 from pathlib import Path
 
@@ -8,6 +11,41 @@ from shapely.geometry import mapping, shape
 
 builder = runpy.run_path(str(Path(__file__).with_name("build-pack.py")))
 clip = builder["clip"]
+
+
+class GazetteerTest(unittest.TestCase):
+    def test_curated_join_and_dates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "cities.zip"
+            with ZipFile(path, "w") as archive:
+                fields = ["745044", "İstanbul", "Istanbul", "Stamboul", "41", "29",
+                          "P", "PPLA", "TR", "", "", "", "", "", "100"]
+                archive.writestr("cities15000.txt", "\t".join(fields).encode())
+            rows = dict(places=[dict(id="520985", title="Byzantium", reprLong="29",
+                                     reprLat="41", minDate="-750", maxDate="640")],
+                        names=[dict(pid="/places/520985", nameAttested="", nameLanguage="grc",
+                                    nameTransliterated="Byzantion", minDate="-750", maxDate="640")])
+            read = builder["gazetteer"]
+            with patch.dict(read.__globals__, fetch=lambda *_: path, classical_rows=rows.get):
+                place, = read([28, 40, 30, 42], [117])
+                self.assertEqual(place["population"], 100)
+                self.assertIn("Stamboul", place["alternateNames"])
+                names = {n["text"]: n for n in place["names"]}
+                self.assertEqual(names["Byzantion"]["toYear"], 640)
+                self.assertEqual(names["君士坦丁堡"]["fromYear"], 330)
+                self.assertFalse(read([0, 0, 1, 1], [117], False))
+
+    def test_events(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "events.csv"
+            path.write_text("slug,title,war_slug,year,lat,lng,coord_precision\n"
+                            "a,A,w,1917,2,1,exact\nb,B,w,1918,2,1,exact\n"
+                            "c,C,w,1917,,1,exact\nd,D,w,1917,2,9,exact\n")
+            read = builder["battles"]
+            with patch.dict(read.__globals__, fetch=lambda *_: path):
+                event, = read([0, 0, 4, 4], [1912], 5)
+                self.assertEqual(event["coords"], [1, 2])
+                self.assertEqual(event["id"], "a")
 
 
 class MaskTest(unittest.TestCase):

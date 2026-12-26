@@ -11,6 +11,7 @@ Thumbs.db
 coverage/
 data/raw/
 data/cache/
+data/scripts/__pycache__/
 .codex-last-message.md
 
 examples/**/output/

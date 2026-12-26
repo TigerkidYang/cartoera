@@ -36,3 +36,50 @@ test("list-presets advertises map chrome and styles", () => {
   assert.ok(caps.titleStyles.includes("caption-below"));
   assert.ok(caps.legendStyles.includes("compact-inline"));
 });
+
+test("query commands emit structured historical places and filtered events", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "cartoera-cli-"));
+  t.after(() => rm(dir, { recursive: true }));
+  const run = (...args) =>
+    spawnSync(process.execPath, [
+      "packages/cli/dist/index.js",
+      ...args,
+      "--data",
+      dir,
+    ]);
+  const events = ["list-events", "--year", "1917"];
+  assert.equal(run(...events).status, 1);
+  await writeFile(
+    join(dir, "pack.json"),
+    JSON.stringify({
+      places: [
+        {
+          name: "Istanbul",
+          names: [
+            {
+              lang: "en",
+              usage: "period",
+              text: "Constantinople",
+              valid: [330, 1929],
+            },
+          ],
+        },
+      ],
+      events: [
+        { name: "A", year: 1917, coords: [2, 3] },
+        { name: "B", year: 1918, coords: [2, 3] },
+      ],
+    }),
+  );
+  assert.equal(
+    JSON.parse(run("resolve-place", "Istanbul", "--year", "1450").stdout).place
+      .historicalName,
+    "Constantinople",
+  );
+  assert.equal(
+    JSON.parse(run(...events, "--window", "0", "--bbox", "0,0,3,4").stdout)
+      .events.length,
+    1,
+  );
+  assert.equal(run(...events, "--bbox", "1,2").status, 1);
+});

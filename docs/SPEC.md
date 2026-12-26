@@ -102,3 +102,12 @@ layers:
 ```
 
 Run `node packages/cli/dist/index.js validate examples/serbia-1913.yaml` after building. Validation checks the spec. Render with the intended pack to check data coverage and layout.
+
+## Historical queries
+
+These provider calls are separate from map specs. See [pack preparation and attribution](../data/README.md#historical-data-and-attribution) for GeoNames (CC BY 4.0), Pleiades (CC BY 3.0), CartoEra names (MIT) and The War Atlas (CC BY 4.0).
+
+- `resolvePlace(name, year?)`, CLI `resolve-place <name> [--year <year>] --data <dir>`, MCP `resolve_place` with `name` and optional `year`. Lookup ignores case, surrounding whitespace, Latin combining accents and common apostrophes. IDs rank first, followed by active names, primary or localized labels, other named entries and aliases. An active period label takes priority for display. Integer `fromYear` and `toYear` are inclusive. Undated aliases alone provide no evidence of historical usage.
+- Success returns `{query, found: true, place}` with longitude-first `coords`, `source`, and optional `historicalName` and `localizedNames`. A miss returns `found: false` with `missingReason: "missing"`. Equal top matches return `missingReason: "Ambiguous place name"` and `candidates` ordered by descending population then name, ID and coordinates. Retry with a selected ID.
+- `listEvents(year, region?, windowYears = 5)`, CLI `list-events --year <year> [--window <n>] [--bbox west,south,east,north] --data <dir>`, MCP `list_events` with `year`, optional `region` and `windowYears`. Region is an inclusive WGS84 array [west, south, east, north]. The nonnegative integer window counts years in both directions, skipping year zero. Zero selects the target year alone.
+- The result contains `requestedYear`, `windowYears` and `events` sorted by absolute year distance, name and ID. Each event has `id`, `name`, `year`, `war` (slug), `coords`, `precision` and `source`. Queries never snap to border slices. Empty results can reflect missing coverage, including legacy packs without events.

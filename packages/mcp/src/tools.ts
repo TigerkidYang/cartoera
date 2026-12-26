@@ -19,14 +19,20 @@ import {
 const yearDescription = "Requested year, negative for BCE. Year zero is invalid.";
 const year = z.int().refine((n) => n !== 0).describe(yearDescription);
 const spec = z.record(z.string(), z.unknown()).describe("Parsed CartoEra map spec object.");
+const region = z
+  .tuple([z.number(), z.number(), z.number(), z.number()])
+  .optional()
+  .describe("WGS84 longitude-first bounding box [minLon, minLat, maxLon, maxLat] in degrees.");
 const inputs = {
   list_capabilities: z.strictObject({}),
   list_polities: z.strictObject({
     year,
-    region: z
-      .tuple([z.number(), z.number(), z.number(), z.number()])
-      .optional()
-      .describe("WGS84 longitude-first bounding box [minLon, minLat, maxLon, maxLat] in degrees."),
+    region,
+  }),
+  list_events: z.strictObject({
+    year,
+    region,
+    windowYears: z.int().nonnegative().default(5).describe("Inclusive years before and after the target year (default 5)."),
   }),
   resolve_place: z.strictObject({
     name: z.string().min(1).describe("Place name to look up in the pack."),
@@ -81,6 +87,10 @@ export function createTools(source: DataSource, output: string) {
       case "list_polities": {
         const { year, region } = inputs.list_polities.parse(args);
         return (await db()).listPolities(year, region);
+      }
+      case "list_events": {
+        const { year, region, windowYears } = inputs.list_events.parse(args);
+        return (await db()).listEvents(year, region, windowYears);
       }
       case "resolve_place": {
         const { name, year } = inputs.resolve_place.parse(args);

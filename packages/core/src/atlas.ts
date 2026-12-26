@@ -16,11 +16,8 @@ export interface MapDataset {
   land: Feature[];
   bbox?: import("./spec.js").BBox;
   shade?: { origin: LonLat; png: string };
-  places?: (import("./data.js").PlaceRecord & {
-    fromYear?: number;
-    toYear?: number;
-  })[];
-
+  places?: import("./data.js").PlaceRecord[];
+  events?: import("./data.js").EventRecord[];
   rivers?: Feature[];
   lakes?: Feature[];
   polities: Record<number, Feature[]>;

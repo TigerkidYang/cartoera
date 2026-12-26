@@ -1,5 +1,7 @@
 """Run from repository root with Python 3.10+, shapely>=2.1 and Pillow."""
 import argparse
+import csv
+import gzip
 import base64
 import io
 import json
@@ -31,7 +33,9 @@ def fetch(name, url):
     path = raw / name
     if not path.exists():
         progress(f"Downloading {name} ...")
-        urlretrieve(url, path)
+        temp = path.with_suffix(path.suffix + ".part")
+        urlretrieve(url, temp)
+        temp.replace(path)
     return path
 
 
@@ -78,7 +82,119 @@ def shade(bounds):
         return dict(origin=[x, y], png=base64.b64encode(buf.getvalue()).decode())
 
 
-def build(years, bounds, out, pad=15):
+
+GEONAMES = "GeoNames (CC BY 4.0)"
+PLEIADES = "Pleiades (CC BY 3.0)"
+WAR = "The War Atlas (CC BY 4.0)"
+CURATED = "CartoEra (MIT)"
+
+
+def point(lon, lat, bounds):
+    try:
+        x, y = float(lon), float(lat)
+    except (TypeError, ValueError):
+        return
+    a, b, c, d = bounds
+    if a <= x <= c and b <= y <= d:
+        return [x, y]
+
+
+def interval(row):
+    return {key: int(row[field]) for key, field in
+            [('fromYear', 'minDate'), ('toYear', 'maxDate')] if row[field]}
+
+
+def classical_rows(kind):
+    name = f"pleiades-{kind}-latest.csv.gz"
+    path = fetch(name, "https://atlantides.org/downloads/pleiades/dumps/" + name)
+    with gzip.open(path, "rt", encoding="utf-8-sig", newline="") as stream:
+        yield from csv.DictReader(stream)
+
+
+def gazetteer(bounds, years, pleiades=True):
+    progress("Reading GeoNames cities ...")
+    cities = fetch("cities15000.zip", "https://download.geonames.org/export/dump/cities15000.zip")
+    places = {}
+    with ZipFile(cities) as archive, archive.open("cities15000.txt") as stream:
+        for line in stream:
+            r = line.decode().split("\t")
+            coords = point(r[5], r[4], bounds)
+            if coords:
+                places[r[0]] = dict(id="geonames:" + r[0], name=r[1], coords=coords,
+                                    countryCode=r[8], population=int(r[14] or 0),
+                                    alternateNames=sorted(set([r[2], *r[3].split(",")]) - {"", r[1]}),
+                                    source=GEONAMES)
+    links = {}
+    curated = Path(__file__).resolve().parents[1] / "curated/historical-names.json"
+    for row in json.loads(curated.read_bytes())["places"]:
+        if "geonames" in row:
+            place = places.get(row["geonames"])
+            if not place:
+                continue
+            place["source"] += " + " + CURATED
+        elif point(*row["coords"], bounds):
+            place = places[row["id"]] = dict(id=row["id"], coords=row["coords"], source=CURATED)
+        else:
+            continue
+        local = row["localizedNames"]
+        if "name" in place and place["name"] != local["en"]:
+            place["alternateNames"].append(place["name"])
+        place.update(name=local["en"], localizedNames=local, names=[])
+        for entry in row.get("names", []):
+            dates = {k: entry[k] for k in ("fromYear", "toYear") if k in entry}
+            for lang in local:
+                place["names"].append(dict(lang=lang, text=entry[lang], preferred=True,
+                                           usage="period" if dates else "original", **dates))
+        for pid in row.get("pleiades", []):
+            links[pid] = place
+    if pleiades:
+        progress("Joining Pleiades places and names ...")
+        selected = {}
+        for r in classical_rows("places"):
+            coords = point(r["reprLong"], r["reprLat"], bounds)
+            dates = interval(r)
+            if not coords or not any(dates.get("fromYear", -math.inf) <= y <= dates.get("toYear", math.inf)
+                                     for y in years):
+                continue
+            pid = r["id"]
+            key = "pleiades:" + pid
+            if pid in links:
+                place = links[pid]
+                if PLEIADES not in place["source"]:
+                    place["source"] += " + " + PLEIADES
+                place.setdefault("classicalSites", []).append(dict(id=key, name=r["title"], coords=coords, **dates))
+                place["alternateNames"].append(r["title"])
+            else:
+                place = places[key] = dict(id=key, name=r["title"], names=[], source=PLEIADES,
+                                           coords=coords, **dates)
+            selected[pid] = place
+        for r in classical_rows("names"):
+            pid = r["pid"].split("/")[-1]
+            if pid in selected:
+                variants = [r["nameAttested"], *r["nameTransliterated"].split(", ")]
+                for text in dict.fromkeys(variants):
+                    if text:
+                        selected[pid]["names"].append(dict(text=text, lang=r["nameLanguage"] or "und",
+                                                           usage="original", source="pleiades:" + pid,
+                                                           **interval(r)))
+    return list(places.values())
+
+
+def battles(bounds, years, radius):
+    progress("Filtering The War Atlas battles ...")
+    path = fetch("battles.csv", "https://raw.githubusercontent.com/Purcell-Analytics/war_atlas_data/HEAD/battles.csv")
+    targets = [y + (y < 0) for y in years]
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        for r in csv.DictReader(stream):
+            coords = point(r["lng"], r["lat"], bounds)
+            if coords and r["year"]:
+                year = int(r["year"])
+                if year and any(abs(year + (year < 0) - t) <= radius for t in targets):
+                    yield dict(id=r["slug"], name=r["title"], year=year, war=r["war_slug"],
+                               coords=coords, precision=r["coord_precision"], source=WAR)
+
+
+def build(years, bounds, out, pad=15, pleiades=True, include_battles=True, radius=5):
     physical = padded_bounds(bounds, pad)
     progress(f"Cropping relief to {physical} ...")
     basemap = sh.box(*physical)
@@ -89,11 +205,9 @@ def build(years, bounds, out, pad=15):
         pack[key] = [part for f in natural(name) for part in clip(
             f, {"rank": f["properties"].get("scalerank", 0)}, basemap, line=key == "rivers")]
     mask = sh.STRtree([sh.set_precision(shape(f["geometry"]), .001) for f in pack["land"]])
-    progress("Selecting places ...")
-    for f in natural("populated_places_simple"):
-        if window.intersects(shape(f["geometry"])):
-            pack["places"].append(dict(name=f["properties"]["name"], coords=f["geometry"]["coordinates"],
-                                       source="Natural Earth 50m (modern)"))
+    pack["places"] = gazetteer(physical, years, pleiades)
+    pack["events"] = list(battles(bounds, years, radius)) if include_battles else []
+    progress(f"Selected {len(pack['places'])} places and {len(pack['events'])} battles")
     archive = fetch("cliopatria.geojson.zip", "https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip")
     progress("Clipping polities for years " + ", ".join(map(str, years)) + " ...")
     with ZipFile(archive).open("cliopatria.geojson") as stream:
@@ -110,7 +224,7 @@ def build(years, bounds, out, pad=15):
     out.mkdir(exist_ok=True, parents=True)
     path = out / "pack.json"
     progress(f"Writing pack manifest {path} ...")
-    path.write_text(json.dumps(pack, separators=(",", ":")), encoding="utf8")
+    path.write_text(json.dumps(pack, ensure_ascii=False, allow_nan=False, separators=(",", ":")), encoding="utf8")
     for year, rows in pack["polities"].items():
         names = {row["properties"]["Name"] for row in rows}
         print(f"{year}: {len(names)} distinct polity names, {len(rows)} polygons", flush=True)
@@ -124,11 +238,17 @@ if __name__ == "__main__":
     parser.add_argument("--pad", type=float, default=15,
                         help="Extra degrees around physical layers (default: 15)")
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--no-pleiades", action="store_true")
+    parser.add_argument("--no-battles", action="store_true")
+    parser.add_argument("--event-window", type=int, default=5)
     args = parser.parse_args([v if not v.startswith("-") or v.startswith("--") or "," not in v else " "+v for v in sys.argv[1:]])
     a, b, c, d = map(float, args.bbox.split(","))
     if not (-180 <= a < c <= 180 and -85 <= b < d <= 85):
         parser.error("Expected west,south,east,north within -180,-85,180,85")
     if not math.isfinite(args.pad) or args.pad < 0:
         parser.error("--pad must be a finite nonnegative number")
-    build(sorted(set(map(int, args.years.split(",")))), [a, b, c, d], args.out, args.pad)
+    if args.event_window < 0:
+        parser.error("Expected nonnegative --event-window")
+    build(sorted(set(map(int, args.years.split(",")))), [a, b, c, d], args.out, args.pad,
+          not args.no_pleiades, not args.no_battles, args.event_window)
 

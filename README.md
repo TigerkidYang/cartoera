@@ -119,13 +119,29 @@ It checks discovery, validation without data and recovery when a pack appears in
 
 Try asking your agent to **list the polities in the 1913 pack, find Belgrade and render Serbia with its neighbors**. The agent can call `list_capabilities`, `list_polities` and `resolve_place`, then pass a parsed spec to `validate_spec` and `render_map`.
 
+## Historical lookups
+
+Build an [enriched pack](data/README.md) and run the CLI from the repository root.
+
+~~~sh
+python data/scripts/build-pack.py --years 117,750,1450,1917 --bbox=-10,20,125,62 --out data/cache/enriched-test
+node packages/cli/dist/index.js resolve-place Istanbul --year 1450 --data data/cache/enriched-test
+node packages/cli/dist/index.js list-events --year 1917 --window 5 --bbox 10,40,20,50 --data data/cache/enriched-test
+~~~
+
+With `CARTOERA_DATA` pointing to that directory, call MCP `resolve_place` with `{"name":"Istanbul","year":1450}` for Constantinople or `list_events` with `{"year":1917,"windowYears":5,"region":[10,40,20,50]}`. Inspect candidates before choosing coordinates for an ambiguous place. [Query semantics](docs/SPEC.md#historical-queries) cover dates and missing records.
+
 ## Data sources and licensing
 
 | Source | Role | Terms |
 | --- | --- | --- |
 | [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria) | Historical polity geometry selected by year, clipped and simplified for regional packs | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the creators, link the license and identify changes. |
-| [Natural Earth](https://www.naturalearthdata.com/) | Modern land, rivers, lakes, places and shaded relief | [Public domain](https://www.naturalearthdata.com/about/terms-of-use/) |
-| Planned thematic packs | Pleiades, OpenHistoricalMap and regional collections | Review each source and feature before redistribution. |
+| [Natural Earth](https://www.naturalearthdata.com/) | Modern land, rivers, lakes and shaded relief | [Public domain](https://www.naturalearthdata.com/about/terms-of-use/) |
+| [GeoNames](https://www.geonames.org/) | Filtered cities and aliases | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Pleiades contributors](https://pleiades.stoa.org/downloads) | Joined classical sites and name evidence | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
+| [The War Atlas](https://github.com/Purcell-Analytics/war_atlas_data) | Filtered and reformatted battle records | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [CartoEra curated names](data/curated/historical-names.json) | Multilingual labels and dated preferences | MIT |
+| Planned thematic packs | OpenHistoricalMap and regional collections | Review each source and feature before redistribution. |
 | Planned bring-your-own data | Local CHGIS and CShapes adapters | Obtain the original data separately and follow its use and redistribution restrictions. |
 
 The [data survey](docs/DATA_SURVEY.md) records coverage probes and licensing constraints. Modern rivers and coastlines provide geographic context. Historical courses require separate evidence.

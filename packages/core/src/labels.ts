@@ -4,7 +4,7 @@ import {
   type LonLat,
   type LayersSpec,
 } from "./spec.js";
-import { type NameEntry, type PlaceRecord, nearestYear } from "./data.js";
+import { type NameEntry, type PlaceRecord, activeName, nearestYear } from "./data.js";
 import type { MapDataset } from "./atlas.js";
 export function displayName(
   spec: CartoEraSpec,
@@ -19,17 +19,7 @@ export function displayName(
     spec.locale === "bilingual"
       ? (spec.languages ?? (["zh-Hans", "en"] as const))
       : ([spec.locale ?? "en"] as const);
-  const active = (n: NameEntry) => {
-    if (!n.valid) return false;
-    const [start, end] = n.valid;
-    const first = parseInt(String(start));
-    return (
-      (first < year ||
-        (first === year &&
-          (typeof start === "number" || start.endsWith("-01-01")))) &&
-      (typeof end === "number" ? year <= end : year < parseInt(end))
-    );
-  };
+  const active = (n: NameEntry) => activeName(n, year);
   const sorted = names
     .slice()
     .sort(

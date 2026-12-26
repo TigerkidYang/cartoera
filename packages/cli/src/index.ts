@@ -10,6 +10,7 @@ import {
   listCapabilities,
   validateSpec,
   type CartoEraSpec,
+  type BBox,
 } from "@cartoera/core";
 
 function printHelp(): void {
@@ -17,6 +18,7 @@ function printHelp(): void {
 
 Usage:
   cartoera list-polities --year <year> --data <pack-dir>
+  cartoera list-events --year <year> [--window <years>] [--bbox minLon,minLat,maxLon,maxLat] --data <pack-dir>
   cartoera list-presets
   cartoera resolve-place <name> [--year <year>] --data <pack-dir>
   cartoera validate <spec.json|spec.yaml>
@@ -56,14 +58,30 @@ async function main() {
     console.log(JSON.stringify(listCapabilities()));
     return;
   }
-  if (command === "list-polities" || command === "resolve-place") {
+  if (["list-polities", "resolve-place", "list-events"].includes(command)) {
     const y = option("--year"),
       year = y === undefined ? undefined : Number(y);
     if (
-      (command === "list-polities" || y !== undefined) &&
+      (command !== "resolve-place" || y !== undefined) &&
       (!year || !Number.isInteger(year))
     )
       throw Error("Expected nonzero --year");
+    if (command === "list-events") {
+      const region = option("--bbox")
+        ?.split(",")
+        .map((v) => (v.trim() ? Number(v) : NaN));
+      const windowYears = Number(option("--window") ?? 5);
+      console.log(
+        JSON.stringify(
+          await load().listEvents(
+            year!,
+            region as BBox | undefined,
+            windowYears,
+          ),
+        ),
+      );
+      return;
+    }
     const name = option("--name") ?? args[1];
     if (command === "resolve-place" && (!name || name.startsWith("--")))
       throw Error("Expected place name");

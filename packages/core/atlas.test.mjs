@@ -338,3 +338,77 @@ test("horizontal legends share a row and empty bands collapse", () => {
   );
   assert.deepEqual(createRegistry().list(), listPresets());
 });
+
+test("curated names resolve by period without mutating the modern name", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const table = JSON.parse(
+    await readFile(
+      new URL("../../data/curated/historical-names.json", import.meta.url),
+    ),
+  );
+  const places = table.places.map((row) => ({
+    name: row.localizedNames.en,
+    localizedNames: row.localizedNames,
+    names: (row.names ?? []).flatMap(({ fromYear, toYear, ...names }) =>
+      Object.entries(names).map(([lang, text]) => ({
+        lang,
+        text,
+        fromYear,
+        toYear,
+        usage: "period",
+      })),
+    ),
+  }));
+  const db = new InMemoryDataProvider({ ...pack, places });
+  for (const [query, year, expected, zh] of [
+    [" Istanbul ", 1450, "Constantinople", "君士坦丁堡"],
+    ["Byzantium", 117, "Byzantium", "拜占庭"],
+    ["长安", 750, "Chang'an", "长安"],
+    ["Changan", 750, "Chang'an", "长安"],
+    ["Petrograd", 1917, "Petrograd", "彼得格勒"],
+    ["Leningrad", 1942, "Leningrad", "列宁格勒"],
+  ]) {
+    const { place } = await db.resolvePlace(query, year);
+    assert.equal(place.historicalName, expected);
+    assert.equal(place.localizedNames["zh-Hans"], zh);
+  }
+  assert.equal((await db.resolvePlace("Pec")).place.name, "Peć");
+  assert.equal(
+    (await db.resolvePlace("Istanbul")).place.localizedNames.en,
+    "Istanbul",
+  );
+});
+
+test("equal evidence preserves candidates and population only orders them", async () => {
+  const places = [1, 3].map((population) => ({
+    name: "Town",
+    population,
+    coords: [population, 0],
+  }));
+  const hit = await new InMemoryDataProvider({ ...pack, places }).resolvePlace(
+    "town",
+  );
+  assert.equal(hit.found, false);
+  assert.equal(hit.missingReason, "Ambiguous place name");
+  assert.deepEqual(
+    hit.candidates.map((p) => p.population),
+    [3, 1],
+  );
+});
+
+test("events skip year zero, filter bounds and sort by distance then name", async () => {
+  const events = [
+    ["B", -1],
+    ["A", 2],
+    ["C", 1],
+    ["D", 7],
+  ].map(([name, year]) => ({ name, year, coords: [1, 2] }));
+  const db = new InMemoryDataProvider({ ...pack, events });
+  assert.deepEqual(
+    (await db.listEvents(1)).events.map((e) => e.name),
+    ["C", "A", "B"],
+  );
+  assert.equal((await db.listEvents(1, [2, 2, 4, 4])).events.length, 0);
+  assert.equal((await db.listEvents(1, undefined, 0)).events.length, 1);
+  await assert.rejects(db.listEvents(1, undefined, -1));
+});
