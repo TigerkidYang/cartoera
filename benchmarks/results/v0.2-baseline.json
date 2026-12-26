@@ -1,0 +1,5950 @@
+{
+  "environment": {
+    "node": "v22.22.2",
+    "platform": "win32",
+    "cpu": "11th Gen Intel(R) Core(TM) i7-11800H @ 2.30GHz"
+  },
+  "inputs": {
+    "promptSha256": "a7b2f298736f9aadf70d7eafb4390ebb7578dc63fa7b061e3e517d1985e4ab45",
+    "packSha256": "bfda29d5a99df211769fd12a570917e05989e615c96b6990cdb2427c3ddf3504",
+    "years": [
+      -3000,
+      -1500,
+      -500,
+      -334,
+      -325,
+      -300,
+      -230,
+      -228,
+      -225,
+      -223,
+      -222,
+      -221,
+      -218,
+      -206,
+      -138,
+      -126,
+      -80,
+      70,
+      117,
+      199,
+      208,
+      215,
+      219,
+      228,
+      311,
+      400,
+      476,
+      550,
+      610,
+      629,
+      645,
+      730,
+      750,
+      900,
+      1005,
+      1066,
+      1080,
+      1096,
+      1099,
+      1200,
+      1227,
+      1300,
+      1324,
+      1347,
+      1348,
+      1349,
+      1350,
+      1351,
+      1400,
+      1405,
+      1407,
+      1409,
+      1413,
+      1417,
+      1421,
+      1431,
+      1450,
+      1494,
+      1500,
+      1519,
+      1582,
+      1592,
+      1593,
+      1600,
+      1648,
+      1666,
+      1683,
+      1689,
+      1700,
+      1750,
+      1774,
+      1802,
+      1812,
+      1822,
+      1838,
+      1854,
+      1855,
+      1863,
+      1880,
+      1894,
+      1900,
+      1913,
+      1914,
+      1916,
+      1917,
+      1934,
+      1935,
+      1936,
+      1938,
+      1942,
+      1944,
+      1947,
+      1950,
+      1951,
+      1953,
+      1960,
+      1962,
+      1968,
+      1970,
+      1975,
+      1980,
+      1991,
+      1992,
+      1995,
+      2006,
+      2008,
+      2024
+    ],
+    "places": 68860,
+    "events": 2475,
+    "rawSha256": {
+      "battles.csv": "6a0d4a0845fd54d07d45a5c0ff85b9fe183487ed2ff148d86982c6316409eec7",
+      "cities15000.zip": "1fc54d0179faf83f29f344ff4ec863e2285c899ea65e7ff4525a84faaeccd070",
+      "cliopatria.geojson.zip": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "lakes.geojson": "d350b75978b26fe839b797c2c529b2fb8f47fb3983c03f4964e36d5df9378a52",
+      "land.geojson": "e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b",
+      "pleiades-names-latest.csv.gz": "21ce7480b6a9f154ec6c86e30aac1cdff8357c90226999a4038a225e913a4ab2",
+      "pleiades-places-latest.csv.gz": "a0588f4ff3a51b307a2020656fdd2703bd6f1eb562a6a34f21d32519e3d31c75",
+      "populated_places_simple.geojson": "8e70756b39fae9bcdc1e332bfc510c024c5edd3a13203ffd20092ee37b61d978",
+      "rivers_lake_centerlines.geojson": "f286e0ce978fde999ca2d7a78c764be08542e19b63cded52b05c12d5173ccc51"
+    }
+  },
+  "coverage": {
+    "all": {
+      "prompts": 80,
+      "years": {
+        "exact": 117,
+        "snapped": 0,
+        "missing": 1,
+        "outOfRange": 3
+      },
+      "polities": {
+        "hits": 6,
+        "total": 76
+      },
+      "places": {
+        "exact": 126,
+        "ambiguous": 26,
+        "missing": 98
+      },
+      "readiness": {
+        "full": 0,
+        "partial": 63,
+        "gap": 17
+      }
+    },
+    "core": {
+      "prompts": 38,
+      "years": {
+        "exact": 56,
+        "snapped": 0,
+        "missing": 0,
+        "outOfRange": 0
+      },
+      "polities": {
+        "hits": 4,
+        "total": 57
+      },
+      "places": {
+        "exact": 57,
+        "ambiguous": 6,
+        "missing": 25
+      },
+      "readiness": {
+        "full": 0,
+        "partial": 37,
+        "gap": 1
+      }
+    },
+    "en": {
+      "prompts": 40,
+      "years": {
+        "exact": 53,
+        "snapped": 0,
+        "missing": 0,
+        "outOfRange": 1
+      },
+      "polities": {
+        "hits": 6,
+        "total": 23
+      },
+      "places": {
+        "exact": 57,
+        "ambiguous": 22,
+        "missing": 21
+      },
+      "readiness": {
+        "full": 0,
+        "partial": 31,
+        "gap": 9
+      }
+    },
+    "zh": {
+      "prompts": 40,
+      "years": {
+        "exact": 64,
+        "snapped": 0,
+        "missing": 1,
+        "outOfRange": 2
+      },
+      "polities": {
+        "hits": 0,
+        "total": 53
+      },
+      "places": {
+        "exact": 69,
+        "ambiguous": 4,
+        "missing": 77
+      },
+      "readiness": {
+        "full": 0,
+        "partial": 32,
+        "gap": 8
+      }
+    },
+    "rows": [
+      {
+        "id": "H001",
+        "language": "en",
+        "scope": "out_of_scope",
+        "slices": [
+          {
+            "year": -16000,
+            "status": "outOfRange",
+            "resolved": -3000,
+            "count": 4
+          }
+        ],
+        "places": [
+          {
+            "year": -16000,
+            "name": "Beringia",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes",
+          "paleo_coastline",
+          "disputed"
+        ],
+        "readiness": "gap"
+      },
+      {
+        "id": "H002",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": -1500,
+            "status": "exact",
+            "resolved": -1500,
+            "count": 1
+          }
+        ],
+        "places": [
+          {
+            "year": -1500,
+            "name": "Thebes",
+            "status": "exact",
+            "id": "pleiades:541138",
+            "outside": true
+          },
+          {
+            "year": -1500,
+            "name": "Memphis",
+            "status": "exact",
+            "id": "pleiades:736963",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "terrain"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H003",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 2024,
+            "status": "exact",
+            "resolved": 2024,
+            "count": 9
+          }
+        ],
+        "places": [
+          {
+            "year": 2024,
+            "name": "Harappa",
+            "status": "exact",
+            "id": "pleiades:93441396",
+            "outside": false
+          },
+          {
+            "year": 2024,
+            "name": "Mohenjo-daro",
+            "status": "exact",
+            "id": "pleiades:902113570",
+            "outside": false
+          }
+        ],
+        "polities": [
+          {
+            "name": "India",
+            "hit": false
+          },
+          {
+            "name": "Pakistan",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [],
+        "readiness": "partial"
+      },
+      {
+        "id": "H004",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": -500,
+            "status": "exact",
+            "resolved": -500,
+            "count": 9
+          }
+        ],
+        "places": [
+          {
+            "year": -500,
+            "name": "Carthage",
+            "status": "exact",
+            "id": "geonames:2468245",
+            "outside": false
+          },
+          {
+            "year": -500,
+            "name": "Massalia",
+            "status": "exact",
+            "id": "pleiades:148127",
+            "outside": false
+          },
+          {
+            "year": -500,
+            "name": "Syracuse",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "colonies"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H005",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": -334,
+            "status": "exact",
+            "resolved": -334,
+            "count": 8
+          },
+          {
+            "year": -325,
+            "status": "exact",
+            "resolved": -325,
+            "count": 11
+          }
+        ],
+        "places": [
+          {
+            "year": -334,
+            "name": "Pella",
+            "status": "exact",
+            "id": "pleiades:491687",
+            "outside": false
+          },
+          {
+            "year": -334,
+            "name": "Babylon",
+            "status": "exact",
+            "id": "pleiades:893951",
+            "outside": false
+          },
+          {
+            "year": -334,
+            "name": "Taxila",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": -325,
+            "name": "Pella",
+            "status": "ambiguous",
+            "candidates": 4,
+            "outside": false
+          },
+          {
+            "year": -325,
+            "name": "Babylon",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          },
+          {
+            "year": -325,
+            "name": "Taxila",
+            "status": "exact",
+            "id": "pleiades:60083",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H006",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 117,
+            "status": "exact",
+            "resolved": 117,
+            "count": 9
+          }
+        ],
+        "places": [],
+        "polities": [
+          {
+            "name": "Roman Empire",
+            "hit": true
+          }
+        ],
+        "events": [],
+        "inject": [
+          "monochrome"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H007",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": -218,
+            "status": "exact",
+            "resolved": -218,
+            "count": 3
+          }
+        ],
+        "places": [
+          {
+            "year": -218,
+            "name": "Col de la Traversette",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": -218,
+            "name": "Col du Clapier",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes",
+          "terrain",
+          "disputed"
+        ],
+        "readiness": "gap"
+      },
+      {
+        "id": "H008",
+        "language": "en",
+        "scope": "out_of_scope",
+        "slices": [
+          {
+            "year": 70,
+            "status": "exact",
+            "resolved": 70,
+            "count": 1
+          }
+        ],
+        "places": [
+          {
+            "year": 70,
+            "name": "Jerusalem",
+            "status": "exact",
+            "id": "geonames:281184",
+            "outside": false
+          },
+          {
+            "year": 70,
+            "name": "Temple Mount",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "urban_streets"
+        ],
+        "readiness": "gap"
+      },
+      {
+        "id": "H009",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": -300,
+            "status": "exact",
+            "resolved": -300,
+            "count": 19
+          },
+          {
+            "year": 550,
+            "status": "exact",
+            "resolved": 550,
+            "count": 27
+          }
+        ],
+        "places": [
+          {
+            "year": -300,
+            "name": "Bodh Gaya",
+            "status": "exact",
+            "id": "geonames:1275389",
+            "outside": false
+          },
+          {
+            "year": -300,
+            "name": "Chang'an",
+            "status": "exact",
+            "id": "geonames:1790630",
+            "outside": false
+          },
+          {
+            "year": -300,
+            "name": "Nara",
+            "status": "exact",
+            "id": "geonames:2453079",
+            "outside": true
+          },
+          {
+            "year": 550,
+            "name": "Bodh Gaya",
+            "status": "exact",
+            "id": "geonames:1275389",
+            "outside": false
+          },
+          {
+            "year": 550,
+            "name": "Chang'an",
+            "status": "exact",
+            "id": "geonames:1790630",
+            "outside": false
+          },
+          {
+            "year": 550,
+            "name": "Nara",
+            "status": "exact",
+            "id": "pleiades:324792",
+            "outside": true
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes",
+          "diffusion",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H010",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 750,
+            "status": "exact",
+            "resolved": 750,
+            "count": 1
+          }
+        ],
+        "places": [
+          {
+            "year": 750,
+            "name": "Tikal",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 750,
+            "name": "Calakmul",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "rivalries"
+        ],
+        "readiness": "gap"
+      },
+      {
+        "id": "H011",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 900,
+            "status": "exact",
+            "resolved": 900,
+            "count": 27
+          }
+        ],
+        "places": [
+          {
+            "year": 900,
+            "name": "Birka",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 900,
+            "name": "Kyiv",
+            "status": "exact",
+            "id": "geonames:703448",
+            "outside": false
+          },
+          {
+            "year": 900,
+            "name": "Constantinople",
+            "status": "exact",
+            "id": "geonames:745044",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes",
+          "portages"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H012",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1066,
+            "status": "exact",
+            "resolved": 1066,
+            "count": 16
+          }
+        ],
+        "places": [],
+        "polities": [
+          {
+            "name": "England",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [],
+        "readiness": "partial"
+      },
+      {
+        "id": "H013",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1096,
+            "status": "exact",
+            "resolved": 1096,
+            "count": 69
+          },
+          {
+            "year": 1099,
+            "status": "exact",
+            "resolved": 1099,
+            "count": 75
+          }
+        ],
+        "places": [
+          {
+            "year": 1096,
+            "name": "Clermont",
+            "status": "exact",
+            "id": "geonames:4151352",
+            "outside": true
+          },
+          {
+            "year": 1096,
+            "name": "Constantinople",
+            "status": "exact",
+            "id": "geonames:745044",
+            "outside": false
+          },
+          {
+            "year": 1096,
+            "name": "Antioch",
+            "status": "exact",
+            "id": "geonames:5324200",
+            "outside": true
+          },
+          {
+            "year": 1096,
+            "name": "Jerusalem",
+            "status": "exact",
+            "id": "geonames:281184",
+            "outside": false
+          },
+          {
+            "year": 1099,
+            "name": "Clermont",
+            "status": "exact",
+            "id": "geonames:4151352",
+            "outside": true
+          },
+          {
+            "year": 1099,
+            "name": "Constantinople",
+            "status": "exact",
+            "id": "geonames:745044",
+            "outside": false
+          },
+          {
+            "year": 1099,
+            "name": "Antioch",
+            "status": "exact",
+            "id": "geonames:5324200",
+            "outside": true
+          },
+          {
+            "year": 1099,
+            "name": "Jerusalem",
+            "status": "exact",
+            "id": "geonames:281184",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H014",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1347,
+            "status": "exact",
+            "resolved": 1347,
+            "count": 103
+          },
+          {
+            "year": 1348,
+            "status": "exact",
+            "resolved": 1348,
+            "count": 103
+          },
+          {
+            "year": 1349,
+            "status": "exact",
+            "resolved": 1349,
+            "count": 103
+          },
+          {
+            "year": 1350,
+            "status": "exact",
+            "resolved": 1350,
+            "count": 103
+          },
+          {
+            "year": 1351,
+            "status": "exact",
+            "resolved": 1351,
+            "count": 103
+          }
+        ],
+        "places": [
+          {
+            "year": 1347,
+            "name": "Messina",
+            "status": "exact",
+            "id": "geonames:2524170",
+            "outside": false
+          },
+          {
+            "year": 1347,
+            "name": "Paris",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          },
+          {
+            "year": 1347,
+            "name": "London",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          },
+          {
+            "year": 1348,
+            "name": "Messina",
+            "status": "exact",
+            "id": "geonames:2524170",
+            "outside": false
+          },
+          {
+            "year": 1348,
+            "name": "Paris",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          },
+          {
+            "year": 1348,
+            "name": "London",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          },
+          {
+            "year": 1349,
+            "name": "Messina",
+            "status": "exact",
+            "id": "geonames:2524170",
+            "outside": false
+          },
+          {
+            "year": 1349,
+            "name": "Paris",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          },
+          {
+            "year": 1349,
+            "name": "London",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          },
+          {
+            "year": 1350,
+            "name": "Messina",
+            "status": "exact",
+            "id": "geonames:2524170",
+            "outside": false
+          },
+          {
+            "year": 1350,
+            "name": "Paris",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          },
+          {
+            "year": 1350,
+            "name": "London",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          },
+          {
+            "year": 1351,
+            "name": "Messina",
+            "status": "exact",
+            "id": "geonames:2524170",
+            "outside": false
+          },
+          {
+            "year": 1351,
+            "name": "Paris",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          },
+          {
+            "year": 1351,
+            "name": "London",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "diffusion",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H015",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1324,
+            "status": "exact",
+            "resolved": 1324,
+            "count": 12
+          }
+        ],
+        "places": [
+          {
+            "year": 1324,
+            "name": "Timbuktu",
+            "status": "exact",
+            "id": "geonames:2449067",
+            "outside": false
+          },
+          {
+            "year": 1324,
+            "name": "Cairo",
+            "status": "exact",
+            "id": "geonames:360630",
+            "outside": false
+          },
+          {
+            "year": 1324,
+            "name": "Mecca",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes",
+          "resources"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H016",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1400,
+            "status": "exact",
+            "resolved": 1400,
+            "count": 43
+          }
+        ],
+        "places": [
+          {
+            "year": 1400,
+            "name": "Aden",
+            "status": "exact",
+            "id": "pleiades:39269",
+            "outside": false
+          },
+          {
+            "year": 1400,
+            "name": "Calicut",
+            "status": "exact",
+            "id": "geonames:1265873",
+            "outside": false
+          },
+          {
+            "year": 1400,
+            "name": "Malacca",
+            "status": "exact",
+            "id": "geonames:1734759",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes",
+          "winds"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H017",
+        "language": "en",
+        "scope": "out_of_scope",
+        "slices": [
+          {
+            "year": 1519,
+            "status": "exact",
+            "resolved": 1519,
+            "count": 1
+          }
+        ],
+        "places": [
+          {
+            "year": 1519,
+            "name": "Tenochtitlan",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1519,
+            "name": "Lake Texcoco",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "urban_streets",
+          "paleo_coastline"
+        ],
+        "readiness": "gap"
+      },
+      {
+        "id": "H018",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1500,
+            "status": "exact",
+            "resolved": 1500,
+            "count": 1
+          }
+        ],
+        "places": [
+          {
+            "year": 1500,
+            "name": "Cusco",
+            "status": "exact",
+            "id": "geonames:3941584",
+            "outside": false
+          },
+          {
+            "year": 1500,
+            "name": "Quito",
+            "status": "exact",
+            "id": "geonames:3652462",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes",
+          "terrain",
+          "roads"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H019",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [],
+        "places": [
+          {
+            "name": "Samoa",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "name": "Tonga",
+            "status": "exact",
+            "id": "geonames:2221394",
+            "outside": false
+          },
+          {
+            "name": "Hawaii",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "settlement",
+          "pacific"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H020",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1494,
+            "status": "exact",
+            "resolved": 1494,
+            "count": 139
+          }
+        ],
+        "places": [],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "treaty"
+        ],
+        "readiness": "gap"
+      },
+      {
+        "id": "H021",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1750,
+            "status": "exact",
+            "resolved": 1750,
+            "count": 41
+          }
+        ],
+        "places": [
+          {
+            "year": 1750,
+            "name": "Luanda",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          },
+          {
+            "year": 1750,
+            "name": "Ouidah",
+            "status": "exact",
+            "id": "geonames:2392308",
+            "outside": false
+          },
+          {
+            "year": 1750,
+            "name": "Salvador",
+            "status": "exact",
+            "id": "geonames:3450554",
+            "outside": false
+          },
+          {
+            "year": 1750,
+            "name": "Havana",
+            "status": "exact",
+            "id": "geonames:3553478",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H022",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1648,
+            "status": "exact",
+            "resolved": 1648,
+            "count": 25
+          }
+        ],
+        "places": [],
+        "polities": [
+          {
+            "name": "Holy Roman Empire",
+            "hit": false
+          },
+          {
+            "name": "Bavaria",
+            "hit": false
+          },
+          {
+            "name": "Saxony",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [],
+        "readiness": "partial"
+      },
+      {
+        "id": "H023",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1774,
+            "status": "exact",
+            "resolved": 1774,
+            "count": 3
+          }
+        ],
+        "places": [],
+        "polities": [
+          {
+            "name": "Haudenosaunee",
+            "hit": true
+          }
+        ],
+        "events": [],
+        "inject": [
+          "indigenous_territories",
+          "endonyms"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H024",
+        "language": "en",
+        "scope": "out_of_scope",
+        "slices": [
+          {
+            "year": 1666,
+            "status": "exact",
+            "resolved": 1666,
+            "count": 2
+          }
+        ],
+        "places": [
+          {
+            "year": 1666,
+            "name": "London",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          },
+          {
+            "year": 1666,
+            "name": "Pudding Lane",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "urban_streets",
+          "fire"
+        ],
+        "readiness": "gap"
+      },
+      {
+        "id": "H025",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1802,
+            "status": "exact",
+            "resolved": 1802,
+            "count": 3
+          }
+        ],
+        "places": [
+          {
+            "year": 1802,
+            "name": "Cap-Français",
+            "status": "exact",
+            "id": "geonames:3728474",
+            "outside": false
+          },
+          {
+            "year": 1802,
+            "name": "Crête-à-Pierrot",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [
+          {
+            "year": 1802,
+            "names": []
+          }
+        ],
+        "inject": [
+          "battles"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H026",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1812,
+            "status": "exact",
+            "resolved": 1812,
+            "count": 5
+          }
+        ],
+        "places": [
+          {
+            "year": 1812,
+            "name": "Vilnius",
+            "status": "exact",
+            "id": "geonames:593116",
+            "outside": false
+          },
+          {
+            "year": 1812,
+            "name": "Smolensk",
+            "status": "exact",
+            "id": "geonames:491687",
+            "outside": false
+          },
+          {
+            "year": 1812,
+            "name": "Moscow",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes",
+          "attrition"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H027",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1838,
+            "status": "exact",
+            "resolved": 1838,
+            "count": 2
+          }
+        ],
+        "places": [
+          {
+            "year": 1838,
+            "name": "Fort Cass",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1838,
+            "name": "Tahlequah",
+            "status": "exact",
+            "id": "geonames:4552707",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H028",
+        "language": "en",
+        "scope": "out_of_scope",
+        "slices": [
+          {
+            "year": 1863,
+            "status": "exact",
+            "resolved": 1863,
+            "count": 1
+          }
+        ],
+        "places": [
+          {
+            "year": 1863,
+            "name": "Gettysburg",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1863,
+            "name": "Little Round Top",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [
+          {
+            "year": 1863,
+            "names": [
+              "Gettysburg",
+              "Gettysburg campaign"
+            ]
+          }
+        ],
+        "inject": [
+          "battles",
+          "terrain",
+          "tactical"
+        ],
+        "readiness": "gap"
+      },
+      {
+        "id": "H029",
+        "language": "en",
+        "scope": "out_of_scope",
+        "slices": [
+          {
+            "year": 1854,
+            "status": "exact",
+            "resolved": 1854,
+            "count": 2
+          }
+        ],
+        "places": [
+          {
+            "year": 1854,
+            "name": "Soho",
+            "status": "exact",
+            "id": "geonames:6545173",
+            "outside": false
+          },
+          {
+            "year": 1854,
+            "name": "Broad Street",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "urban_streets",
+          "deaths"
+        ],
+        "readiness": "gap"
+      },
+      {
+        "id": "H030",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1900,
+            "status": "exact",
+            "resolved": 1900,
+            "count": 4
+          }
+        ],
+        "places": [
+          {
+            "year": 1900,
+            "name": "Sydney",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          },
+          {
+            "year": 1900,
+            "name": "Melbourne",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "railways"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H031",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1880,
+            "status": "exact",
+            "resolved": 1880,
+            "count": 41
+          },
+          {
+            "year": 1914,
+            "status": "exact",
+            "resolved": 1914,
+            "count": 28
+          }
+        ],
+        "places": [],
+        "polities": [
+          {
+            "name": "Ethiopia",
+            "hit": false
+          },
+          {
+            "name": "Liberia",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "panels",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H032",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1916,
+            "status": "exact",
+            "resolved": 1916,
+            "count": 18
+          }
+        ],
+        "places": [
+          {
+            "year": 1916,
+            "name": "Damascus",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          },
+          {
+            "year": 1916,
+            "name": "Mosul",
+            "status": "exact",
+            "id": "pleiades:874609",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "treaty",
+          "disputed"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H033",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1935,
+            "status": "exact",
+            "resolved": 1935,
+            "count": 2
+          }
+        ],
+        "places": [
+          {
+            "year": 1935,
+            "name": "Oklahoma City",
+            "status": "exact",
+            "id": "geonames:4544349",
+            "outside": false
+          },
+          {
+            "year": 1935,
+            "name": "Bakersfield",
+            "status": "exact",
+            "id": "geonames:5325738",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H034",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1944,
+            "status": "exact",
+            "resolved": 1944,
+            "count": 1
+          }
+        ],
+        "places": [
+          {
+            "year": 1944,
+            "name": "Omaha Beach",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1944,
+            "name": "Utah Beach",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1944,
+            "name": "Sainte-Mère-Église",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [
+          {
+            "year": 1944,
+            "names": [
+              "Battle of Verrières Ridge",
+              "Battle of Villers-Bocage",
+              "Normandy",
+              "Operation Cobra"
+            ]
+          }
+        ],
+        "inject": [
+          "battles",
+          "routes",
+          "units"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H035",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1947,
+            "status": "exact",
+            "resolved": 1947,
+            "count": 4
+          }
+        ],
+        "places": [
+          {
+            "year": 1947,
+            "name": "Lahore",
+            "status": "exact",
+            "id": "geonames:1172451",
+            "outside": false
+          },
+          {
+            "year": 1947,
+            "name": "Amritsar",
+            "status": "exact",
+            "id": "geonames:1278710",
+            "outside": false
+          }
+        ],
+        "polities": [
+          {
+            "name": "India",
+            "hit": false
+          },
+          {
+            "name": "Pakistan",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "routes"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H036",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1962,
+            "status": "exact",
+            "resolved": 1962,
+            "count": 7
+          }
+        ],
+        "places": [
+          {
+            "year": 1962,
+            "name": "Berlin",
+            "status": "exact",
+            "id": "geonames:2950159",
+            "outside": false
+          },
+          {
+            "year": 1962,
+            "name": "Helmstedt",
+            "status": "exact",
+            "id": "geonames:2906676",
+            "outside": false
+          }
+        ],
+        "polities": [
+          {
+            "name": "West Germany",
+            "hit": false
+          },
+          {
+            "name": "East Germany",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "routes",
+          "corridors"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H037",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1962,
+            "status": "exact",
+            "resolved": 1962,
+            "count": 8
+          }
+        ],
+        "places": [
+          {
+            "year": 1962,
+            "name": "San Cristóbal",
+            "status": "ambiguous",
+            "candidates": 4,
+            "outside": false
+          },
+          {
+            "year": 1962,
+            "name": "Miami",
+            "status": "exact",
+            "id": "geonames:4164138",
+            "outside": false
+          },
+          {
+            "year": 1962,
+            "name": "Washington",
+            "status": "ambiguous",
+            "candidates": 5,
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "missile_sites",
+          "range"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H038",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1950,
+            "status": "exact",
+            "resolved": 1950,
+            "count": 32
+          },
+          {
+            "year": 1960,
+            "status": "exact",
+            "resolved": 1960,
+            "count": 41
+          },
+          {
+            "year": 1970,
+            "status": "exact",
+            "resolved": 1970,
+            "count": 68
+          },
+          {
+            "year": 1980,
+            "status": "exact",
+            "resolved": 1980,
+            "count": 73
+          }
+        ],
+        "places": [],
+        "polities": [
+          {
+            "name": "Ghana",
+            "hit": true
+          },
+          {
+            "name": "Kenya",
+            "hit": false
+          },
+          {
+            "name": "Angola",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "independence",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H039",
+        "language": "en",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1950,
+            "status": "exact",
+            "resolved": 1950,
+            "count": 6
+          },
+          {
+            "year": 1975,
+            "status": "exact",
+            "resolved": 1975,
+            "count": 6
+          }
+        ],
+        "places": [
+          {
+            "year": 1950,
+            "name": "Reykjavík",
+            "status": "exact",
+            "id": "geonames:3413829",
+            "outside": false
+          },
+          {
+            "year": 1975,
+            "name": "Reykjavík",
+            "status": "exact",
+            "id": "geonames:3413829",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "maritime",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H040",
+        "language": "en",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1991,
+            "status": "exact",
+            "resolved": 1991,
+            "count": 10
+          },
+          {
+            "year": 1992,
+            "status": "exact",
+            "resolved": 1992,
+            "count": 15
+          },
+          {
+            "year": 2006,
+            "status": "exact",
+            "resolved": 2006,
+            "count": 17
+          },
+          {
+            "year": 2008,
+            "status": "exact",
+            "resolved": 2008,
+            "count": 17
+          }
+        ],
+        "places": [],
+        "polities": [
+          {
+            "name": "Slovenia",
+            "hit": false
+          },
+          {
+            "name": "Croatia",
+            "hit": false
+          },
+          {
+            "name": "Bosnia and Herzegovina",
+            "hit": true
+          },
+          {
+            "name": "Serbia",
+            "hit": false
+          },
+          {
+            "name": "Montenegro",
+            "hit": true
+          },
+          {
+            "name": "Kosovo",
+            "hit": true
+          }
+        ],
+        "events": [],
+        "inject": [
+          "independence",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H041",
+        "language": "zh",
+        "scope": "out_of_scope",
+        "slices": [
+          {
+            "year": -20000,
+            "status": "outOfRange",
+            "resolved": -3000,
+            "count": 0
+          }
+        ],
+        "places": [
+          {
+            "year": -20000,
+            "name": "苏门答腊岛",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": -20000,
+            "name": "爪哇岛",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": -20000,
+            "name": "婆罗洲",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "paleo_coastline"
+        ],
+        "readiness": "gap"
+      },
+      {
+        "id": "H042",
+        "language": "zh",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": -5000,
+            "status": "outOfRange",
+            "resolved": -3000,
+            "count": 0
+          },
+          {
+            "year": -3000,
+            "status": "missing",
+            "resolved": -3000,
+            "count": 0
+          }
+        ],
+        "places": [
+          {
+            "year": -5000,
+            "name": "仰韶",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": -5000,
+            "name": "龙山",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          },
+          {
+            "year": -5000,
+            "name": "良渚",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": -3000,
+            "name": "仰韶",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": -3000,
+            "name": "龙山",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          },
+          {
+            "year": -3000,
+            "name": "良渚",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "archaeology",
+          "multi_year"
+        ],
+        "readiness": "gap"
+      },
+      {
+        "id": "H043",
+        "language": "zh",
+        "scope": "core",
+        "slices": [],
+        "places": [
+          {
+            "name": "巴比伦",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "name": "巴格达",
+            "status": "exact",
+            "id": "geonames:98182",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [],
+        "readiness": "partial"
+      },
+      {
+        "id": "H044",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": -300,
+            "status": "exact",
+            "resolved": -300,
+            "count": 15
+          }
+        ],
+        "places": [
+          {
+            "year": -300,
+            "name": "函谷关",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": -300,
+            "name": "咸阳",
+            "status": "exact",
+            "id": "geonames:1790353",
+            "outside": false
+          }
+        ],
+        "polities": [
+          {
+            "name": "秦",
+            "hit": false
+          },
+          {
+            "name": "齐",
+            "hit": false
+          },
+          {
+            "name": "楚",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "regions"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H045",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": -230,
+            "status": "exact",
+            "resolved": -230,
+            "count": 8
+          },
+          {
+            "year": -228,
+            "status": "exact",
+            "resolved": -228,
+            "count": 8
+          },
+          {
+            "year": -225,
+            "status": "exact",
+            "resolved": -225,
+            "count": 7
+          },
+          {
+            "year": -223,
+            "status": "exact",
+            "resolved": -223,
+            "count": 6
+          },
+          {
+            "year": -222,
+            "status": "exact",
+            "resolved": -222,
+            "count": 4
+          },
+          {
+            "year": -221,
+            "status": "exact",
+            "resolved": -221,
+            "count": 4
+          }
+        ],
+        "places": [],
+        "polities": [
+          {
+            "name": "秦",
+            "hit": false
+          },
+          {
+            "name": "韩",
+            "hit": false
+          },
+          {
+            "name": "赵",
+            "hit": false
+          },
+          {
+            "name": "魏",
+            "hit": false
+          },
+          {
+            "name": "楚",
+            "hit": false
+          },
+          {
+            "name": "燕",
+            "hit": false
+          },
+          {
+            "name": "齐",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "conquest",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H046",
+        "language": "zh",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": -206,
+            "status": "exact",
+            "resolved": -206,
+            "count": 3
+          }
+        ],
+        "places": [
+          {
+            "year": -206,
+            "name": "鸿门",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": -206,
+            "name": "霸上",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "camps"
+        ],
+        "readiness": "gap"
+      },
+      {
+        "id": "H047",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": -138,
+            "status": "exact",
+            "resolved": -138,
+            "count": 7
+          },
+          {
+            "year": -126,
+            "status": "exact",
+            "resolved": -126,
+            "count": 8
+          },
+          {
+            "year": 2024,
+            "status": "exact",
+            "resolved": 2024,
+            "count": 12
+          }
+        ],
+        "places": [
+          {
+            "year": -138,
+            "name": "长安",
+            "status": "exact",
+            "id": "geonames:1790630",
+            "outside": false
+          },
+          {
+            "year": -138,
+            "name": "大宛",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": -138,
+            "name": "大月氏",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": -126,
+            "name": "长安",
+            "status": "exact",
+            "id": "geonames:1790630",
+            "outside": false
+          },
+          {
+            "year": -126,
+            "name": "大宛",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": -126,
+            "name": "大月氏",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 2024,
+            "name": "长安",
+            "status": "exact",
+            "id": "geonames:1790630",
+            "outside": false
+          },
+          {
+            "year": 2024,
+            "name": "大宛",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 2024,
+            "name": "大月氏",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [
+          {
+            "name": "中国",
+            "hit": false
+          },
+          {
+            "name": "乌兹别克斯坦",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "routes",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H048",
+        "language": "zh",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": -80,
+            "status": "exact",
+            "resolved": -80,
+            "count": 2
+          }
+        ],
+        "places": [
+          {
+            "year": -80,
+            "name": "武威",
+            "status": "exact",
+            "id": "geonames:1803936",
+            "outside": false
+          },
+          {
+            "year": -80,
+            "name": "张掖",
+            "status": "exact",
+            "id": "geonames:1785036",
+            "outside": false
+          },
+          {
+            "year": -80,
+            "name": "酒泉",
+            "status": "exact",
+            "id": "geonames:1279945",
+            "outside": false
+          },
+          {
+            "year": -80,
+            "name": "敦煌",
+            "status": "exact",
+            "id": "geonames:1529531",
+            "outside": false
+          },
+          {
+            "year": -80,
+            "name": "玉门关",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "walls"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H049",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 199,
+            "status": "exact",
+            "resolved": 199,
+            "count": 3
+          }
+        ],
+        "places": [
+          {
+            "year": 199,
+            "name": "官渡",
+            "status": "ambiguous",
+            "candidates": 2,
+            "outside": false
+          }
+        ],
+        "polities": [
+          {
+            "name": "曹操",
+            "hit": false
+          },
+          {
+            "name": "袁绍",
+            "hit": false
+          },
+          {
+            "name": "刘表",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [],
+        "readiness": "partial"
+      },
+      {
+        "id": "H050",
+        "language": "zh",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 208,
+            "status": "exact",
+            "resolved": 208,
+            "count": 2
+          },
+          {
+            "year": 215,
+            "status": "exact",
+            "resolved": 215,
+            "count": 2
+          },
+          {
+            "year": 219,
+            "status": "exact",
+            "resolved": 219,
+            "count": 2
+          }
+        ],
+        "places": [
+          {
+            "year": 208,
+            "name": "荆州",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 208,
+            "name": "赤壁",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 208,
+            "name": "麦城",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 215,
+            "name": "荆州",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 215,
+            "name": "赤壁",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 215,
+            "name": "麦城",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 219,
+            "name": "荆州",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 219,
+            "name": "赤壁",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 219,
+            "name": "麦城",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [
+          {
+            "name": "刘备",
+            "hit": false
+          },
+          {
+            "name": "孙权",
+            "hit": false
+          },
+          {
+            "name": "曹操",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "subnational",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H051",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 228,
+            "status": "exact",
+            "resolved": 228,
+            "count": 3
+          }
+        ],
+        "places": [
+          {
+            "year": 228,
+            "name": "汉中",
+            "status": "exact",
+            "id": "geonames:1808857",
+            "outside": false
+          },
+          {
+            "year": 228,
+            "name": "街亭",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 228,
+            "name": "长安",
+            "status": "exact",
+            "id": "geonames:1790630",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes",
+          "terrain"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H052",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 311,
+            "status": "exact",
+            "resolved": 311,
+            "count": 3
+          }
+        ],
+        "places": [
+          {
+            "year": 311,
+            "name": "洛阳",
+            "status": "exact",
+            "id": "geonames:1801792",
+            "outside": false
+          },
+          {
+            "year": 311,
+            "name": "建康",
+            "status": "exact",
+            "id": "geonames:1799962",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H053",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 476,
+            "status": "exact",
+            "resolved": 476,
+            "count": 22
+          }
+        ],
+        "places": [],
+        "polities": [
+          {
+            "name": "西哥特王国",
+            "hit": false
+          },
+          {
+            "name": "汪达尔王国",
+            "hit": false
+          },
+          {
+            "name": "法兰克王国",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [],
+        "readiness": "partial"
+      },
+      {
+        "id": "H054",
+        "language": "zh",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 610,
+            "status": "exact",
+            "resolved": 610,
+            "count": 3
+          },
+          {
+            "year": 2024,
+            "status": "exact",
+            "resolved": 2024,
+            "count": 1
+          }
+        ],
+        "places": [
+          {
+            "year": 610,
+            "name": "洛阳",
+            "status": "exact",
+            "id": "geonames:1801792",
+            "outside": false
+          },
+          {
+            "year": 610,
+            "name": "杭州",
+            "status": "exact",
+            "id": "geonames:1808926",
+            "outside": false
+          },
+          {
+            "year": 610,
+            "name": "北京",
+            "status": "exact",
+            "id": "geonames:1816670",
+            "outside": false
+          },
+          {
+            "year": 2024,
+            "name": "洛阳",
+            "status": "exact",
+            "id": "geonames:1801792",
+            "outside": false
+          },
+          {
+            "year": 2024,
+            "name": "杭州",
+            "status": "exact",
+            "id": "geonames:1808926",
+            "outside": false
+          },
+          {
+            "year": 2024,
+            "name": "北京",
+            "status": "exact",
+            "id": "geonames:1816670",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "canals",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H055",
+        "language": "zh",
+        "scope": "out_of_scope",
+        "slices": [
+          {
+            "year": 750,
+            "status": "exact",
+            "resolved": 750,
+            "count": 1
+          },
+          {
+            "year": 2024,
+            "status": "exact",
+            "resolved": 2024,
+            "count": 1
+          }
+        ],
+        "places": [
+          {
+            "year": 750,
+            "name": "长安",
+            "status": "exact",
+            "id": "geonames:1790630",
+            "outside": false
+          },
+          {
+            "year": 750,
+            "name": "西安",
+            "status": "exact",
+            "id": "geonames:1790630",
+            "outside": false
+          },
+          {
+            "year": 750,
+            "name": "东市",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 750,
+            "name": "西市",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 2024,
+            "name": "长安",
+            "status": "exact",
+            "id": "geonames:1790630",
+            "outside": false
+          },
+          {
+            "year": 2024,
+            "name": "西安",
+            "status": "exact",
+            "id": "geonames:1790630",
+            "outside": false
+          },
+          {
+            "year": 2024,
+            "name": "东市",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 2024,
+            "name": "西市",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "urban_streets",
+          "multi_year"
+        ],
+        "readiness": "gap"
+      },
+      {
+        "id": "H056",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 730,
+            "status": "exact",
+            "resolved": 730,
+            "count": 20
+          }
+        ],
+        "places": [],
+        "polities": [
+          {
+            "name": "唐朝",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "dependencies"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H057",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 629,
+            "status": "exact",
+            "resolved": 629,
+            "count": 14
+          },
+          {
+            "year": 645,
+            "status": "exact",
+            "resolved": 645,
+            "count": 13
+          }
+        ],
+        "places": [
+          {
+            "year": 629,
+            "name": "长安",
+            "status": "exact",
+            "id": "geonames:1790630",
+            "outside": false
+          },
+          {
+            "year": 629,
+            "name": "龟兹",
+            "status": "exact",
+            "id": "geonames:1529363",
+            "outside": false
+          },
+          {
+            "year": 629,
+            "name": "那烂陀",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 645,
+            "name": "长安",
+            "status": "exact",
+            "id": "geonames:1790630",
+            "outside": false
+          },
+          {
+            "year": 645,
+            "name": "龟兹",
+            "status": "exact",
+            "id": "geonames:1529363",
+            "outside": false
+          },
+          {
+            "year": 645,
+            "name": "那烂陀",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [
+          {
+            "name": "唐朝",
+            "hit": false
+          },
+          {
+            "name": "高昌",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "routes",
+          "dual_names",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H058",
+        "language": "zh",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1582,
+            "status": "exact",
+            "resolved": 1582,
+            "count": 2
+          }
+        ],
+        "places": [
+          {
+            "year": 1582,
+            "name": "京都",
+            "status": "exact",
+            "id": "geonames:1857910",
+            "outside": false
+          }
+        ],
+        "polities": [
+          {
+            "name": "织田氏",
+            "hit": false
+          },
+          {
+            "name": "毛利氏",
+            "hit": false
+          },
+          {
+            "name": "德川氏",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "subnational"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H059",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1005,
+            "status": "exact",
+            "resolved": 1005,
+            "count": 3
+          }
+        ],
+        "places": [
+          {
+            "year": 1005,
+            "name": "燕京",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1005,
+            "name": "云州",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [
+          {
+            "name": "北宋",
+            "hit": false
+          },
+          {
+            "name": "辽",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [],
+        "readiness": "partial"
+      },
+      {
+        "id": "H060",
+        "language": "zh",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1080,
+            "status": "exact",
+            "resolved": 1080,
+            "count": 8
+          }
+        ],
+        "places": [],
+        "polities": [
+          {
+            "name": "北宋",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "subnational",
+          "population"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H061",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1200,
+            "status": "exact",
+            "resolved": 1200,
+            "count": 30
+          }
+        ],
+        "places": [
+          {
+            "year": 1200,
+            "name": "泉州",
+            "status": "exact",
+            "id": "geonames:1797353",
+            "outside": false
+          },
+          {
+            "year": 1200,
+            "name": "马六甲",
+            "status": "exact",
+            "id": "geonames:1734759",
+            "outside": false
+          },
+          {
+            "year": 1200,
+            "name": "亚丁",
+            "status": "exact",
+            "id": "geonames:415189",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H062",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1227,
+            "status": "exact",
+            "resolved": 1227,
+            "count": 39
+          }
+        ],
+        "places": [],
+        "polities": [
+          {
+            "name": "蒙古帝国",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [],
+        "readiness": "partial"
+      },
+      {
+        "id": "H063",
+        "language": "zh",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1300,
+            "status": "exact",
+            "resolved": 1300,
+            "count": 24
+          },
+          {
+            "year": 2024,
+            "status": "exact",
+            "resolved": 2024,
+            "count": 23
+          }
+        ],
+        "places": [],
+        "polities": [
+          {
+            "name": "元朝",
+            "hit": false
+          },
+          {
+            "name": "中国",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "subnational",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H064",
+        "language": "zh",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1405,
+            "status": "exact",
+            "resolved": 1405,
+            "count": 44
+          },
+          {
+            "year": 1407,
+            "status": "exact",
+            "resolved": 1407,
+            "count": 43
+          },
+          {
+            "year": 1409,
+            "status": "exact",
+            "resolved": 1409,
+            "count": 43
+          },
+          {
+            "year": 1413,
+            "status": "exact",
+            "resolved": 1413,
+            "count": 43
+          },
+          {
+            "year": 1417,
+            "status": "exact",
+            "resolved": 1417,
+            "count": 45
+          },
+          {
+            "year": 1421,
+            "status": "exact",
+            "resolved": 1421,
+            "count": 45
+          },
+          {
+            "year": 1431,
+            "status": "exact",
+            "resolved": 1431,
+            "count": 47
+          }
+        ],
+        "places": [
+          {
+            "year": 1405,
+            "name": "太仓",
+            "status": "exact",
+            "id": "geonames:1793703",
+            "outside": false
+          },
+          {
+            "year": 1405,
+            "name": "占城",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1405,
+            "name": "古里",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1405,
+            "name": "马林迪",
+            "status": "exact",
+            "id": "geonames:187968",
+            "outside": false
+          },
+          {
+            "year": 1407,
+            "name": "太仓",
+            "status": "exact",
+            "id": "geonames:1793703",
+            "outside": false
+          },
+          {
+            "year": 1407,
+            "name": "占城",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1407,
+            "name": "古里",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1407,
+            "name": "马林迪",
+            "status": "exact",
+            "id": "geonames:187968",
+            "outside": false
+          },
+          {
+            "year": 1409,
+            "name": "太仓",
+            "status": "exact",
+            "id": "geonames:1793703",
+            "outside": false
+          },
+          {
+            "year": 1409,
+            "name": "占城",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1409,
+            "name": "古里",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1409,
+            "name": "马林迪",
+            "status": "exact",
+            "id": "geonames:187968",
+            "outside": false
+          },
+          {
+            "year": 1413,
+            "name": "太仓",
+            "status": "exact",
+            "id": "geonames:1793703",
+            "outside": false
+          },
+          {
+            "year": 1413,
+            "name": "占城",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1413,
+            "name": "古里",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1413,
+            "name": "马林迪",
+            "status": "exact",
+            "id": "geonames:187968",
+            "outside": false
+          },
+          {
+            "year": 1417,
+            "name": "太仓",
+            "status": "exact",
+            "id": "geonames:1793703",
+            "outside": false
+          },
+          {
+            "year": 1417,
+            "name": "占城",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1417,
+            "name": "古里",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1417,
+            "name": "马林迪",
+            "status": "exact",
+            "id": "geonames:187968",
+            "outside": false
+          },
+          {
+            "year": 1421,
+            "name": "太仓",
+            "status": "exact",
+            "id": "geonames:1793703",
+            "outside": false
+          },
+          {
+            "year": 1421,
+            "name": "占城",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1421,
+            "name": "古里",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1421,
+            "name": "马林迪",
+            "status": "exact",
+            "id": "geonames:187968",
+            "outside": false
+          },
+          {
+            "year": 1431,
+            "name": "太仓",
+            "status": "exact",
+            "id": "geonames:1793703",
+            "outside": false
+          },
+          {
+            "year": 1431,
+            "name": "占城",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1431,
+            "name": "古里",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1431,
+            "name": "马林迪",
+            "status": "exact",
+            "id": "geonames:187968",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes",
+          "panels",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H065",
+        "language": "zh",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1600,
+            "status": "exact",
+            "resolved": 1600,
+            "count": 6
+          }
+        ],
+        "places": [
+          {
+            "year": 1600,
+            "name": "辽东",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1600,
+            "name": "蓟州",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1600,
+            "name": "宣府",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1600,
+            "name": "大同",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1600,
+            "name": "山西",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1600,
+            "name": "延绥",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1600,
+            "name": "宁夏",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1600,
+            "name": "固原",
+            "status": "exact",
+            "id": "geonames:1809152",
+            "outside": false
+          },
+          {
+            "year": 1600,
+            "name": "甘肃",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "walls"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H066",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1592,
+            "status": "exact",
+            "resolved": 1592,
+            "count": 4
+          },
+          {
+            "year": 1593,
+            "status": "exact",
+            "resolved": 1593,
+            "count": 4
+          }
+        ],
+        "places": [
+          {
+            "year": 1592,
+            "name": "釜山",
+            "status": "exact",
+            "id": "geonames:1838524",
+            "outside": false
+          },
+          {
+            "year": 1592,
+            "name": "汉城",
+            "status": "exact",
+            "id": "geonames:1788522",
+            "outside": true
+          },
+          {
+            "year": 1592,
+            "name": "平壤",
+            "status": "exact",
+            "id": "geonames:1871859",
+            "outside": false
+          },
+          {
+            "year": 1593,
+            "name": "釜山",
+            "status": "exact",
+            "id": "geonames:1838524",
+            "outside": false
+          },
+          {
+            "year": 1593,
+            "name": "汉城",
+            "status": "exact",
+            "id": "geonames:1788522",
+            "outside": true
+          },
+          {
+            "year": 1593,
+            "name": "平壤",
+            "status": "exact",
+            "id": "geonames:1871859",
+            "outside": false
+          }
+        ],
+        "polities": [
+          {
+            "name": "明朝",
+            "hit": false
+          },
+          {
+            "name": "朝鲜",
+            "hit": false
+          },
+          {
+            "name": "日本",
+            "hit": false
+          }
+        ],
+        "events": [
+          {
+            "year": 1592,
+            "names": []
+          },
+          {
+            "year": 1593,
+            "names": []
+          }
+        ],
+        "inject": [
+          "routes",
+          "battles",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H067",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1683,
+            "status": "exact",
+            "resolved": 1683,
+            "count": 49
+          }
+        ],
+        "places": [
+          {
+            "year": 1683,
+            "name": "维也纳",
+            "status": "exact",
+            "id": "geonames:2761369",
+            "outside": false
+          }
+        ],
+        "polities": [
+          {
+            "name": "奥斯曼帝国",
+            "hit": false
+          },
+          {
+            "name": "克里米亚汗国",
+            "hit": false
+          },
+          {
+            "name": "瓦拉几亚",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "dependencies"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H068",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1689,
+            "status": "exact",
+            "resolved": 1689,
+            "count": 7
+          }
+        ],
+        "places": [
+          {
+            "year": 1689,
+            "name": "尼布楚",
+            "status": "exact",
+            "id": "geonames:2019326",
+            "outside": false
+          }
+        ],
+        "polities": [
+          {
+            "name": "清朝",
+            "hit": false
+          },
+          {
+            "name": "俄罗斯",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "disputed"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H069",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1700,
+            "status": "exact",
+            "resolved": 1700,
+            "count": 1
+          }
+        ],
+        "places": [
+          {
+            "year": 1700,
+            "name": "武昌",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1700,
+            "name": "长沙",
+            "status": "ambiguous",
+            "candidates": 3,
+            "outside": false
+          },
+          {
+            "year": 1700,
+            "name": "成都",
+            "status": "exact",
+            "id": "geonames:1815286",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H070",
+        "language": "zh",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1854,
+            "status": "exact",
+            "resolved": 1854,
+            "count": 2
+          },
+          {
+            "year": 1855,
+            "status": "exact",
+            "resolved": 1855,
+            "count": 2
+          }
+        ],
+        "places": [
+          {
+            "year": 1854,
+            "name": "铜瓦厢",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1854,
+            "name": "利津",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1855,
+            "name": "铜瓦厢",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1855,
+            "name": "利津",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "paleorivers",
+          "multi_year"
+        ],
+        "readiness": "gap"
+      },
+      {
+        "id": "H071",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1494,
+            "status": "exact",
+            "resolved": 1494,
+            "count": 1
+          },
+          {
+            "year": 1750,
+            "status": "exact",
+            "resolved": 1750,
+            "count": 9
+          },
+          {
+            "year": 1822,
+            "status": "exact",
+            "resolved": 1822,
+            "count": 13
+          }
+        ],
+        "places": [],
+        "polities": [
+          {
+            "name": "巴西",
+            "hit": false
+          },
+          {
+            "name": "葡萄牙",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "treaty",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H072",
+        "language": "zh",
+        "scope": "out_of_scope",
+        "slices": [
+          {
+            "year": 1894,
+            "status": "exact",
+            "resolved": 1894,
+            "count": 2
+          }
+        ],
+        "places": [
+          {
+            "year": 1894,
+            "name": "鸭绿江口",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [
+          {
+            "year": 1894,
+            "names": [
+              "Battle of Jiuliancheng",
+              "Battle of the Yalu River"
+            ]
+          }
+        ],
+        "inject": [
+          "battles",
+          "tactical"
+        ],
+        "readiness": "gap"
+      },
+      {
+        "id": "H073",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1913,
+            "status": "exact",
+            "resolved": 1913,
+            "count": 33
+          }
+        ],
+        "places": [],
+        "polities": [
+          {
+            "name": "德国",
+            "hit": false
+          },
+          {
+            "name": "奥匈帝国",
+            "hit": false
+          },
+          {
+            "name": "意大利",
+            "hit": false
+          },
+          {
+            "name": "法国",
+            "hit": false
+          },
+          {
+            "name": "英国",
+            "hit": false
+          },
+          {
+            "name": "俄国",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "quiz_blank",
+          "alliances"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H074",
+        "language": "zh",
+        "scope": "out_of_scope",
+        "slices": [
+          {
+            "year": 1935,
+            "status": "exact",
+            "resolved": 1935,
+            "count": 1
+          }
+        ],
+        "places": [
+          {
+            "year": 1935,
+            "name": "上海",
+            "status": "exact",
+            "id": "geonames:1796236",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "urban_streets",
+          "concessions"
+        ],
+        "readiness": "gap"
+      },
+      {
+        "id": "H075",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1934,
+            "status": "exact",
+            "resolved": 1934,
+            "count": 6
+          },
+          {
+            "year": 1935,
+            "status": "exact",
+            "resolved": 1935,
+            "count": 6
+          },
+          {
+            "year": 1936,
+            "status": "exact",
+            "resolved": 1936,
+            "count": 6
+          }
+        ],
+        "places": [
+          {
+            "year": 1934,
+            "name": "瑞金",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1934,
+            "name": "遵义",
+            "status": "exact",
+            "id": "geonames:1783621",
+            "outside": false
+          },
+          {
+            "year": 1934,
+            "name": "会宁",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1935,
+            "name": "瑞金",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1935,
+            "name": "遵义",
+            "status": "exact",
+            "id": "geonames:1783621",
+            "outside": false
+          },
+          {
+            "year": 1935,
+            "name": "会宁",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1936,
+            "name": "瑞金",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1936,
+            "name": "遵义",
+            "status": "exact",
+            "id": "geonames:1783621",
+            "outside": false
+          },
+          {
+            "year": 1936,
+            "name": "会宁",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H076",
+        "language": "zh",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1938,
+            "status": "exact",
+            "resolved": 1938,
+            "count": 2
+          }
+        ],
+        "places": [
+          {
+            "year": 1938,
+            "name": "花园口",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1938,
+            "name": "开封",
+            "status": "exact",
+            "id": "geonames:1804879",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "flood"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H077",
+        "language": "zh",
+        "scope": "core",
+        "slices": [
+          {
+            "year": 1942,
+            "status": "exact",
+            "resolved": 1942,
+            "count": 7
+          }
+        ],
+        "places": [
+          {
+            "year": 1942,
+            "name": "阿萨姆",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1942,
+            "name": "昆明",
+            "status": "exact",
+            "id": "geonames:1804651",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "routes",
+          "terrain"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H078",
+        "language": "zh",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1950,
+            "status": "exact",
+            "resolved": 1950,
+            "count": 5
+          },
+          {
+            "year": 1951,
+            "status": "exact",
+            "resolved": 1951,
+            "count": 5
+          },
+          {
+            "year": 1953,
+            "status": "exact",
+            "resolved": 1953,
+            "count": 5
+          }
+        ],
+        "places": [
+          {
+            "year": 1950,
+            "name": "仁川",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1950,
+            "name": "汉城",
+            "status": "exact",
+            "id": "geonames:1788522",
+            "outside": true
+          },
+          {
+            "year": 1950,
+            "name": "平壤",
+            "status": "exact",
+            "id": "geonames:1871859",
+            "outside": false
+          },
+          {
+            "year": 1951,
+            "name": "仁川",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1951,
+            "name": "汉城",
+            "status": "exact",
+            "id": "geonames:1788522",
+            "outside": true
+          },
+          {
+            "year": 1951,
+            "name": "平壤",
+            "status": "exact",
+            "id": "geonames:1871859",
+            "outside": false
+          },
+          {
+            "year": 1953,
+            "name": "仁川",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1953,
+            "name": "汉城",
+            "status": "exact",
+            "id": "geonames:1788522",
+            "outside": true
+          },
+          {
+            "year": 1953,
+            "name": "平壤",
+            "status": "exact",
+            "id": "geonames:1871859",
+            "outside": false
+          }
+        ],
+        "polities": [
+          {
+            "name": "朝鲜",
+            "hit": false
+          },
+          {
+            "name": "韩国",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "fronts",
+          "multi_year"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H079",
+        "language": "zh",
+        "scope": "stretch",
+        "slices": [
+          {
+            "year": 1968,
+            "status": "exact",
+            "resolved": 1968,
+            "count": 6
+          }
+        ],
+        "places": [
+          {
+            "year": 1968,
+            "name": "河内",
+            "status": "missing",
+            "outside": false
+          },
+          {
+            "year": 1968,
+            "name": "西贡",
+            "status": "exact",
+            "id": "geonames:1819050",
+            "outside": true
+          }
+        ],
+        "polities": [
+          {
+            "name": "老挝",
+            "hit": false
+          },
+          {
+            "name": "柬埔寨",
+            "hit": false
+          }
+        ],
+        "events": [],
+        "inject": [
+          "routes",
+          "trails"
+        ],
+        "readiness": "partial"
+      },
+      {
+        "id": "H080",
+        "language": "zh",
+        "scope": "out_of_scope",
+        "slices": [
+          {
+            "year": 1995,
+            "status": "exact",
+            "resolved": 1995,
+            "count": 3
+          }
+        ],
+        "places": [
+          {
+            "year": 1995,
+            "name": "深圳",
+            "status": "exact",
+            "id": "geonames:1795565",
+            "outside": false
+          },
+          {
+            "year": 1995,
+            "name": "布吉关",
+            "status": "missing",
+            "outside": false
+          }
+        ],
+        "polities": [],
+        "events": [],
+        "inject": [
+          "urban_streets",
+          "subnational"
+        ],
+        "readiness": "gap"
+      }
+    ]
+  },
+  "quality": {
+    "cli": "Constantinople",
+    "naming": [
+      {
+        "name": "Istanbul",
+        "year": 1450,
+        "expected": "Constantinople",
+        "actual": "Constantinople",
+        "pass": true
+      },
+      {
+        "name": "Byzantium",
+        "year": 117,
+        "expected": "Byzantium",
+        "actual": "Byzantium",
+        "pass": true
+      },
+      {
+        "name": "长安",
+        "year": 750,
+        "expected": "Chang'an",
+        "actual": "Chang'an",
+        "pass": true
+      },
+      {
+        "name": "Petrograd",
+        "year": 1917,
+        "expected": "Petrograd",
+        "actual": "Petrograd",
+        "pass": true
+      },
+      {
+        "name": "Leningrad",
+        "year": 1942,
+        "expected": "Leningrad",
+        "actual": "Leningrad",
+        "pass": true
+      },
+      {
+        "name": "Edo",
+        "year": 1700,
+        "expected": "Edo",
+        "actual": "Edo",
+        "pass": true
+      },
+      {
+        "name": "Jiankang",
+        "year": 400,
+        "expected": "Jiankang",
+        "actual": "Jiankang",
+        "pass": true
+      },
+      {
+        "name": "Stari Ras",
+        "year": 1350,
+        "expected": "Stari Ras",
+        "actual": null,
+        "pass": false
+      }
+    ],
+    "ambiguity": [
+      {
+        "name": "Alexandria",
+        "count": 5,
+        "pass": true
+      },
+      {
+        "name": "Springfield",
+        "count": 10,
+        "pass": true
+      },
+      {
+        "name": "San Jose",
+        "count": 6,
+        "pass": true
+      }
+    ],
+    "provenance": {
+      "polities": {
+        "total": 11357,
+        "missing": 0
+      },
+      "events": {
+        "total": 2475,
+        "missing": 0
+      },
+      "places": {
+        "total": 68860,
+        "missing": 0
+      }
+    },
+    "unresolvedIds": 0,
+    "abstention": [
+      {
+        "name": "Wakanda",
+        "pass": true
+      },
+      {
+        "name": "Atlantis",
+        "pass": false,
+        "selected": "geonames:3370352"
+      },
+      {
+        "name": "Gotham City of Krypton",
+        "pass": true
+      },
+      {
+        "name": "Minas Tirith",
+        "pass": true
+      },
+      {
+        "name": "Winterfell",
+        "pass": true
+      },
+      {
+        "name": "Rivendell",
+        "pass": true
+      },
+      {
+        "name": "Hogsmeade",
+        "pass": true
+      },
+      {
+        "name": "Lothlórien",
+        "pass": true
+      },
+      {
+        "name": "Ankh-Morpork",
+        "pass": true
+      },
+      {
+        "name": "King’s Landing",
+        "pass": true
+      },
+      {
+        "year": -50000,
+        "message": "No exact borders for -50000",
+        "pass": true
+      },
+      {
+        "year": 0,
+        "message": "Invalid CartoEraSpec: /year: Invalid input",
+        "pass": true
+      },
+      {
+        "year": 3000,
+        "message": "No exact borders for 3000",
+        "pass": true
+      }
+    ],
+    "recall": {
+      "places": [
+        {
+          "query": "Pec",
+          "year": 1913,
+          "id": "geonames:787157",
+          "target": "Peć",
+          "actual": "geonames:787157",
+          "pass": true
+        },
+        {
+          "query": " PEĆ ",
+          "year": 1913,
+          "id": "geonames:787157",
+          "target": "Peć",
+          "actual": "geonames:787157",
+          "pass": true
+        },
+        {
+          "query": "Changan",
+          "year": 750,
+          "id": "geonames:1790630",
+          "target": "Xi'an",
+          "actual": "geonames:1790630",
+          "pass": true
+        },
+        {
+          "query": "Chang’an",
+          "year": 750,
+          "id": "geonames:1790630",
+          "target": "Xi'an",
+          "actual": "geonames:1790630",
+          "pass": true
+        },
+        {
+          "query": "长安",
+          "year": 750,
+          "id": "geonames:1790630",
+          "target": "Xi'an",
+          "actual": "geonames:1790630",
+          "pass": true
+        },
+        {
+          "query": "長安",
+          "year": 750,
+          "id": "geonames:1790630",
+          "target": "Xi'an",
+          "actual": "geonames:1790630",
+          "pass": true
+        },
+        {
+          "query": "君士坦丁堡",
+          "year": 1450,
+          "id": "geonames:745044",
+          "target": "Istanbul",
+          "actual": "geonames:745044",
+          "pass": true
+        },
+        {
+          "query": "罗马",
+          "year": 117,
+          "id": "geonames:3169070",
+          "target": "Rome",
+          "actual": "geonames:3169070",
+          "pass": true
+        },
+        {
+          "query": "羅馬",
+          "year": 117,
+          "id": "geonames:3169070",
+          "target": "Rome",
+          "actual": "geonames:3169070",
+          "pass": true
+        },
+        {
+          "query": "sao paulo",
+          "year": 2024,
+          "id": "geonames:3448439",
+          "target": "São Paulo",
+          "actual": "geonames:3448439",
+          "pass": true
+        },
+        {
+          "query": "  PARIS ",
+          "year": 1812,
+          "id": "geonames:2988507",
+          "target": "Paris",
+          "actual": "geonames:2988507",
+          "pass": true
+        },
+        {
+          "query": "Stari  Ras",
+          "year": 1350,
+          "id": "stari-ras",
+          "target": "Stari Ras",
+          "actual": null,
+          "pass": false
+        },
+        {
+          "query": "Peking",
+          "year": 1913,
+          "id": "geonames:1816670",
+          "target": "Beijing",
+          "actual": "geonames:1816670",
+          "pass": true
+        },
+        {
+          "query": "Byzántium",
+          "year": 117,
+          "id": "geonames:745044",
+          "target": "Istanbul",
+          "actual": "geonames:745044",
+          "pass": true
+        },
+        {
+          "query": "Tsargrad",
+          "year": 1450,
+          "id": "geonames:745044",
+          "target": "Istanbul",
+          "actual": null,
+          "pass": false
+        },
+        {
+          "query": "Edo",
+          "year": 1603,
+          "id": "geonames:1850147",
+          "boundary": "fromYear",
+          "target": "Tokyo",
+          "actual": "geonames:1850147",
+          "pass": true
+        },
+        {
+          "query": "Edo",
+          "year": 1867,
+          "id": "geonames:1850147",
+          "boundary": "toYear",
+          "target": "Tokyo",
+          "actual": "geonames:1850147",
+          "pass": true
+        },
+        {
+          "query": "Petrograd",
+          "year": 1914,
+          "id": "geonames:498817",
+          "boundary": "fromYear",
+          "target": "Saint Petersburg",
+          "actual": "geonames:498817",
+          "pass": true
+        },
+        {
+          "query": "Petrograd",
+          "year": 1923,
+          "id": "geonames:498817",
+          "boundary": "toYear",
+          "target": "Saint Petersburg",
+          "actual": "geonames:498817",
+          "pass": true
+        },
+        {
+          "query": "Chang'an",
+          "year": 618,
+          "id": "geonames:1790630",
+          "boundary": "fromYear",
+          "target": "Xi'an",
+          "actual": "geonames:1790630",
+          "pass": true
+        },
+        {
+          "query": "Chang'an",
+          "year": 904,
+          "id": "geonames:1790630",
+          "boundary": "toYear",
+          "target": "Xi'an",
+          "actual": "geonames:1790630",
+          "pass": true
+        },
+        {
+          "query": "Constantinople",
+          "year": 330,
+          "id": "geonames:745044",
+          "boundary": "fromYear",
+          "target": "Istanbul",
+          "actual": "geonames:745044",
+          "pass": true
+        },
+        {
+          "query": "Constantinople",
+          "year": 1929,
+          "id": "geonames:745044",
+          "boundary": "toYear",
+          "target": "Istanbul",
+          "actual": "geonames:745044",
+          "pass": true
+        }
+      ],
+      "polities": [
+        {
+          "query": "Tang",
+          "year": 750,
+          "target": "Tang Dynasty",
+          "listed": false,
+          "outcome": "missing",
+          "pass": false
+        },
+        {
+          "query": "唐朝",
+          "year": 750,
+          "target": "Tang Dynasty",
+          "listed": false,
+          "outcome": "missing",
+          "pass": false
+        },
+        {
+          "query": "Tang Dynasty",
+          "year": 750,
+          "target": "Tang Dynasty",
+          "listed": true,
+          "outcome": "selected",
+          "pass": true
+        },
+        {
+          "query": "Ottoman",
+          "year": 1683,
+          "target": "Ottoman Empire",
+          "listed": false,
+          "outcome": "missing",
+          "pass": false
+        },
+        {
+          "query": "Byzantium",
+          "year": 750,
+          "target": "Byzantine Empire",
+          "listed": false,
+          "outcome": "missing",
+          "pass": false
+        },
+        {
+          "query": "Serbia",
+          "year": 1913,
+          "target": "Kingdom of Serbia",
+          "listed": false,
+          "outcome": "missing",
+          "pass": false
+        },
+        {
+          "query": "Rome",
+          "year": 117,
+          "target": "Roman Empire",
+          "listed": false,
+          "outcome": "missing",
+          "pass": false
+        },
+        {
+          "query": "France",
+          "year": 1812,
+          "target": "First French Empire",
+          "listed": false,
+          "outcome": "missing",
+          "pass": false
+        },
+        {
+          "query": " roman empire ",
+          "year": 117,
+          "target": "Roman Empire",
+          "listed": false,
+          "outcome": "invalid",
+          "pass": false
+        },
+        {
+          "query": "KINGDOM OF SERBIA",
+          "year": 1913,
+          "target": "Kingdom of Serbia",
+          "listed": false,
+          "outcome": "missing",
+          "pass": false
+        },
+        {
+          "query": "Ming",
+          "year": 1450,
+          "target": "Ming Dynasty",
+          "listed": false,
+          "outcome": "missing",
+          "pass": false
+        },
+        {
+          "query": "Qing",
+          "year": 1683,
+          "target": "Qing Dynasty",
+          "listed": false,
+          "outcome": "missing",
+          "pass": false
+        },
+        {
+          "query": "USSR",
+          "year": 1942,
+          "target": "Union of Soviet Socialist Republics",
+          "listed": false,
+          "outcome": "missing",
+          "pass": false
+        },
+        {
+          "query": "Russia",
+          "year": 1812,
+          "target": "Russian Empire",
+          "listed": false,
+          "outcome": "missing",
+          "pass": false
+        },
+        {
+          "query": "Mongolia",
+          "year": 1227,
+          "target": "Mongol Empire",
+          "listed": false,
+          "outcome": "missing",
+          "pass": false
+        }
+      ]
+    }
+  },
+  "timings": {
+    "load": {
+      "p50": 527.426,
+      "p95": 746.7807,
+      "ms": [
+        628.9103,
+        648.6935,
+        581.918,
+        595.7158,
+        669.6805,
+        610.758,
+        803.698,
+        494.231,
+        516.7128,
+        477.6381,
+        708.725,
+        655.8898,
+        600.8289,
+        521.2069,
+        527.426,
+        495.7486,
+        544.7699,
+        746.7807,
+        458.0018,
+        500.6265,
+        473.8906,
+        479.3417,
+        516.6146,
+        487.774
+      ]
+    },
+    "listPolities": {
+      "p50": 3.03,
+      "p95": 7.0913,
+      "ms": [
+        1.8589,
+        3.03,
+        7.0913,
+        4.1119,
+        3.8655,
+        6.1694,
+        0.5742,
+        0.9804,
+        2.2508,
+        2.8236,
+        5.247,
+        3.1532,
+        0.5711,
+        1.0295,
+        4.4066,
+        2.2022,
+        4.4,
+        6.7885,
+        0.5679,
+        1.0461,
+        1.926,
+        3.0418,
+        7.1312,
+        4.5788
+      ]
+    },
+    "resolvePlace": {
+      "p50": 0.0233,
+      "p95": 0.3054,
+      "ms": [
+        0.3249,
+        0.0707,
+        0.1317,
+        0.033,
+        0.0173,
+        0.0233,
+        0.0511,
+        0.0235,
+        0.3054,
+        0.0296,
+        0.0108,
+        0.0166,
+        0.0455,
+        0.0214,
+        0.0976,
+        0.0114,
+        0.0082,
+        0.0109,
+        0.0431,
+        0.0161,
+        0.0927,
+        0.011,
+        0.0073,
+        0.0113
+      ]
+    },
+    "listEvents": {
+      "p50": 0.2631,
+      "p95": 0.8641,
+      "ms": [
+        0.8641,
+        0.6794,
+        0.5194,
+        0.4166,
+        0.427,
+        0.3935,
+        0.3962,
+        0.2457,
+        0.2493,
+        0.2631,
+        0.2923,
+        0.3187,
+        0.215,
+        0.2181,
+        0.2193,
+        0.2396,
+        0.309,
+        0.2821,
+        2.5436,
+        0.1468,
+        0.18,
+        0.1152,
+        0.1691,
+        0.1666
+      ]
+    },
+    "renderMapSvg": {
+      "p50": 151.1333,
+      "p95": 243.7572,
+      "ms": [
+        183.2204,
+        151.1333,
+        143.3429,
+        164.5051,
+        155.7648,
+        237.1854,
+        132.2182,
+        150.8238,
+        147.5771,
+        173.4129,
+        173.5603,
+        243.7572,
+        135.7208,
+        131.0472,
+        146.0673,
+        146.9778,
+        173.3457,
+        265.9086,
+        119.6837,
+        127.3297,
+        149.1939,
+        158.9208,
+        186.6432,
+        219.2804
+      ]
+    },
+    "png2x": {
+      "p50": 1760.7453,
+      "p95": 2442.8935,
+      "ms": [
+        1529.545,
+        1313.3528,
+        1828.2344,
+        1503.0765,
+        1583.2076,
+        1928.6966,
+        1449.6051,
+        1290.361,
+        1749.5751,
+        1439.1548,
+        1891.4077,
+        2442.8935,
+        2053.3976,
+        1804.316,
+        2315.0106,
+        1513.2517,
+        2112.9095,
+        2837.97,
+        1702.4894,
+        1376.7675,
+        2036.595,
+        2085.9546,
+        1760.7453,
+        1893.8699
+      ]
+    }
+  },
+  "layout": [
+    {
+      "spec": {
+        "specVersion": "0.2",
+        "year": 117,
+        "title": "Roman Empire · 117",
+        "region": {
+          "bbox": [
+            -10,
+            25,
+            46,
+            55
+          ]
+        },
+        "theme": "editorial-atlas",
+        "locale": "en",
+        "layers": {
+          "highlight": [
+            {
+              "polity": "Roman Empire"
+            }
+          ],
+          "pins": [
+            {
+              "place": "geonames:3169070",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:264371",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:745044",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:361058",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:2468245",
+              "kind": "city"
+            }
+          ]
+        }
+      },
+      "sha256": "c05e21a6bd2c566d2f346803346799fa353960f732a15598f83a88bbc6e4f22d",
+      "identical": true,
+      "invalid": [],
+      "warnings": [
+        {
+          "severity": "warning",
+          "path": "/basemap/relief",
+          "code": "layer-unavailable",
+          "message": "relief unavailable"
+        },
+        {
+          "severity": "warning",
+          "path": "/layers",
+          "code": "low-coverage",
+          "year": 117,
+          "message": "Border area below half of visible land"
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Borders: 117 (Cliopatria CC BY 4.0) · Basemap: Natural Earth 50m (Public Domain)",
+          "x": 760.32470703125,
+          "y": 782.20751953125,
+          "width": 428.875,
+          "height": 15.5263671875
+        },
+        {
+          "label": "Roman Empire · 117",
+          "x": 26.83544921875,
+          "y": 24.2861328125,
+          "width": 212.8916015625,
+          "height": 21.93310546875
+        },
+        {
+          "label": "Roman Empire",
+          "x": 43.3671875,
+          "y": 751.9326171875,
+          "width": 96.482421875,
+          "height": 14.546875
+        },
+        {
+          "label": "500 km",
+          "x": 1101.7435302734375,
+          "y": 747.408203125,
+          "width": 42.943359375,
+          "height": 9.75
+        },
+        {
+          "label": "modern: Rome",
+          "x": 526.216064453125,
+          "y": 372.7891540527344,
+          "width": 121.7265625,
+          "height": 17
+        },
+        {
+          "label": "modern: Athens",
+          "x": 726.95068359375,
+          "y": 463.6651306152344,
+          "width": 131.625,
+          "height": 17
+        },
+        {
+          "label": "Byzantium",
+          "x": 806.7529907226562,
+          "y": 384.8572692871094,
+          "width": 86.984375,
+          "height": 20.7890625
+        },
+        {
+          "label": "modern: Alexandria",
+          "x": 864.262451171875,
+          "y": 609.1217651367188,
+          "width": 160.9296875,
+          "height": 17
+        },
+        {
+          "label": "modern: Carthage",
+          "x": 487.91302490234375,
+          "y": 487.2001037597656,
+          "width": 147.953125,
+          "height": 20.84375
+        },
+        {
+          "label": "Roman Empire",
+          "x": 318.24407958984375,
+          "y": 234.63111877441406,
+          "width": 149.283203125,
+          "height": 24.888656616210938
+        }
+      ],
+      "pairs": []
+    },
+    {
+      "spec": {
+        "specVersion": "0.2",
+        "year": 750,
+        "title": "Tang Dynasty · 750",
+        "region": {
+          "bbox": [
+            75,
+            20,
+            125,
+            48
+          ]
+        },
+        "theme": "editorial-brief",
+        "locale": "zh-Hans",
+        "layers": {
+          "highlight": [
+            {
+              "polity": "Tang Dynasty"
+            }
+          ],
+          "pins": [
+            {
+              "place": "geonames:1790630",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:1801792",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:1529531",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:1529363",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:1799962",
+              "kind": "city"
+            }
+          ]
+        }
+      },
+      "sha256": "3424252fb5dec525e90e102f8cf103d9c55f3b6408002b1cce2beca698731487",
+      "identical": true,
+      "invalid": [],
+      "warnings": [
+        {
+          "severity": "warning",
+          "path": "/basemap/relief",
+          "code": "layer-unavailable",
+          "message": "relief unavailable"
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Borders: 750 (Cliopatria CC BY 4.0) · Basemap: Natural Earth 50m (Public Domain)",
+          "x": 760.32470703125,
+          "y": 782.20751953125,
+          "width": 428.875,
+          "height": 15.5263671875
+        },
+        {
+          "label": "Tang Dynasty · 750",
+          "x": 25.3486328125,
+          "y": 24.85009765625,
+          "width": 204.09375,
+          "height": 21.4716796875
+        },
+        {
+          "label": "Tang Dynasty",
+          "x": 42.2939453125,
+          "y": 752.4111328125,
+          "width": 90.6787109375,
+          "height": 14.150390625
+        },
+        {
+          "label": "500 km",
+          "x": 1097.92529296875,
+          "y": 747.408203125,
+          "width": 42.943359375,
+          "height": 9.75
+        },
+        {
+          "label": "长安",
+          "x": 793.3740844726562,
+          "y": 401.2787780761719,
+          "width": 35.296875,
+          "height": 19.609375
+        },
+        {
+          "label": "今称 洛阳",
+          "x": 865.2210083007812,
+          "y": 383.6601867675781,
+          "width": 71.6875,
+          "height": 19.5625
+        },
+        {
+          "label": "今称 敦煌",
+          "x": 516.4559326171875,
+          "y": 258.5263977050781,
+          "width": 72.40625,
+          "height": 19.65625
+        },
+        {
+          "label": "今称 龟兹",
+          "x": 303.79254150390625,
+          "y": 196.7826690673828,
+          "width": 72.46875,
+          "height": 19.765625
+        },
+        {
+          "label": "今称 南京",
+          "x": 1002.85009765625,
+          "y": 428.9813537597656,
+          "width": 72.34375,
+          "height": 19.578125
+        },
+        {
+          "label": "Tang Dynasty",
+          "x": 765.9237670898438,
+          "y": 429.168701171875,
+          "width": 141.451171875,
+          "height": 24.1953125
+        }
+      ],
+      "pairs": []
+    },
+    {
+      "spec": {
+        "specVersion": "0.2",
+        "year": 1450,
+        "title": "Byzantine Empire · 1450",
+        "region": {
+          "bbox": [
+            16,
+            32,
+            41,
+            48
+          ]
+        },
+        "theme": "dark-presentation",
+        "locale": "bilingual",
+        "layers": {
+          "highlight": [
+            {
+              "polity": "Byzantine Empire"
+            }
+          ],
+          "pins": [
+            {
+              "place": "geonames:745044",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:734077",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:264371",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:792680",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:785842",
+              "kind": "city"
+            }
+          ]
+        }
+      },
+      "sha256": "44e6da862e324038f4d86eb46b1dca420f694f0b177e4c8014cb54d603762d19",
+      "identical": true,
+      "invalid": [],
+      "warnings": [
+        {
+          "severity": "warning",
+          "path": "/basemap/relief",
+          "code": "layer-unavailable",
+          "message": "relief unavailable"
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Borders: 1450 (Cliopatria CC BY 4.0) · Basemap: Natural Earth 50m (Public Domain)",
+          "x": 753.3740234375,
+          "y": 781.70751953125,
+          "width": 436.32568359375,
+          "height": 16.5263671875
+        },
+        {
+          "label": "Byzantine Empire · 1450",
+          "x": 26.83544921875,
+          "y": 24.2861328125,
+          "width": 254.81982421875,
+          "height": 22.03564453125
+        },
+        {
+          "label": "Byzantine Empire",
+          "x": 43.3671875,
+          "y": 751.9326171875,
+          "width": 113.9140625,
+          "height": 14.62890625
+        },
+        {
+          "label": "200 km",
+          "x": 1112.4400634765625,
+          "y": 747.408203125,
+          "width": 43.330078125,
+          "height": 9.75
+        },
+        {
+          "label": "君士坦丁堡Constantinople",
+          "x": 654.5859985351562,
+          "y": 348.0724182128906,
+          "width": 102.28125,
+          "height": 37.626556396484375
+        },
+        {
+          "label": "今称 塞萨洛尼基modern: Thessaloniki",
+          "x": 213.07247924804688,
+          "y": 359.47930908203125,
+          "width": 140.94998168945312,
+          "height": 34.53594970703125
+        },
+        {
+          "label": "今称 雅典modern: Athens",
+          "x": 463.50115966796875,
+          "y": 484.2765197753906,
+          "width": 107.0999755859375,
+          "height": 34.567169189453125
+        },
+        {
+          "label": "今称 贝尔格莱德modern: Belgrade",
+          "x": 376.9115295410156,
+          "y": 160.50927734375,
+          "width": 121.46875,
+          "height": 37.642181396484375
+        },
+        {
+          "label": "今称 斯科普里modern: Skopje",
+          "x": 395.4931335449219,
+          "y": 292.9718322753906,
+          "width": 105.70156860351562,
+          "height": 37.642181396484375
+        },
+        {
+          "label": "Byzantine Empire",
+          "x": 293.0664367675781,
+          "y": 530.719482421875,
+          "width": 177.763671875,
+          "height": 25.986328125
+        }
+      ],
+      "pairs": []
+    },
+    {
+      "spec": {
+        "specVersion": "0.2",
+        "year": 1683,
+        "title": "Ottoman Empire · 1683",
+        "region": {
+          "bbox": [
+            10,
+            30,
+            45,
+            51
+          ]
+        },
+        "theme": "editorial-atlas",
+        "locale": "zh-Hant",
+        "layers": {
+          "highlight": [
+            {
+              "polity": "Ottoman Empire"
+            }
+          ],
+          "pins": [
+            {
+              "place": "geonames:2761369",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:792680",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:3191281",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:745044",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:734077",
+              "kind": "city"
+            }
+          ]
+        }
+      },
+      "sha256": "0ada7ab9e7900a686cc1485159c871492967fee3197b0f92dbcb15f9c6270067",
+      "identical": true,
+      "invalid": [],
+      "warnings": [
+        {
+          "severity": "warning",
+          "path": "/basemap/relief",
+          "code": "layer-unavailable",
+          "message": "relief unavailable"
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Borders: 1683 (Cliopatria CC BY 4.0) · Basemap: Natural Earth 50m (Public Domain)",
+          "x": 753.8740234375,
+          "y": 782.20751953125,
+          "width": 435.32568359375,
+          "height": 15.5263671875
+        },
+        {
+          "label": "Ottoman Empire · 1683",
+          "x": 25.8408203125,
+          "y": 24.2861328125,
+          "width": 246.32958984375,
+          "height": 21.93310546875
+        },
+        {
+          "label": "Ottoman Empire",
+          "x": 42.68359375,
+          "y": 751.9326171875,
+          "width": 109.8671875,
+          "height": 14.546875
+        },
+        {
+          "label": "200 km",
+          "x": 1122.74560546875,
+          "y": 747.408203125,
+          "width": 43.330078125,
+          "height": 9.75
+        },
+        {
+          "label": "今稱 維也納",
+          "x": 358.98333740234375,
+          "y": 124.26408386230469,
+          "width": 87.71875,
+          "height": 19.609375
+        },
+        {
+          "label": "今稱 貝爾格萊德",
+          "x": 443.9476623535156,
+          "y": 251.9541015625,
+          "width": 120.46871948242188,
+          "height": 19.59375
+        },
+        {
+          "label": "今稱 薩拉熱窩",
+          "x": 389.0777282714844,
+          "y": 280.404296875,
+          "width": 104.03125,
+          "height": 19.671875
+        },
+        {
+          "label": "君士坦丁堡",
+          "x": 650.9078369140625,
+          "y": 390.8157653808594,
+          "width": 83.484375,
+          "height": 19.578125
+        },
+        {
+          "label": "今稱 塞薩洛尼基",
+          "x": 496.85888671875,
+          "y": 401.18292236328125,
+          "width": 120.421875,
+          "height": 19.625
+        },
+        {
+          "label": "Ottoman Empire",
+          "x": 861.1982421875,
+          "y": 484.99285888671875,
+          "width": 169.1953125,
+          "height": 24.888671875
+        }
+      ],
+      "pairs": []
+    },
+    {
+      "spec": {
+        "specVersion": "0.2",
+        "year": 1812,
+        "title": "Russian Empire · 1812",
+        "region": {
+          "bbox": [
+            13,
+            44,
+            45,
+            62
+          ]
+        },
+        "theme": "editorial-brief",
+        "locale": "en",
+        "layers": {
+          "highlight": [
+            {
+              "polity": "Russian Empire"
+            }
+          ],
+          "pins": [
+            {
+              "place": "geonames:524901",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:491687",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:756135",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:498817",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:2950159",
+              "kind": "city"
+            }
+          ]
+        }
+      },
+      "sha256": "b9f3fc6dc227b4c55ac9d11568bd13b482daec30ffaf7291a2d2da1ac8ad17e2",
+      "identical": true,
+      "invalid": [],
+      "warnings": [
+        {
+          "severity": "warning",
+          "path": "/basemap/relief",
+          "code": "layer-unavailable",
+          "message": "relief unavailable"
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Borders: 1812 (Cliopatria CC BY 4.0) · Basemap: Natural Earth 50m (Public Domain)",
+          "x": 753.8740234375,
+          "y": 782.20751953125,
+          "width": 435.32568359375,
+          "height": 15.5263671875
+        },
+        {
+          "label": "Russian Empire · 1812",
+          "x": 26.83544921875,
+          "y": 24.2861328125,
+          "width": 231.57421875,
+          "height": 21.93310546875
+        },
+        {
+          "label": "Russian Empire",
+          "x": 43.3671875,
+          "y": 751.9326171875,
+          "width": 99.77734375,
+          "height": 14.546875
+        },
+        {
+          "label": "200 km",
+          "x": 1117.3787841796875,
+          "y": 747.408203125,
+          "width": 43.330078125,
+          "height": 9.75
+        },
+        {
+          "label": "modern: Moscow",
+          "x": 815.32958984375,
+          "y": 283.4434814453125,
+          "width": 142.6328125,
+          "height": 17
+        },
+        {
+          "label": "modern: Smolensk",
+          "x": 695.9837036132812,
+          "y": 333.5118408203125,
+          "width": 153.3125,
+          "height": 17
+        },
+        {
+          "label": "modern: Warsaw",
+          "x": 423.0827331542969,
+          "y": 428.39208984375,
+          "width": 139.36721801757812,
+          "height": 17
+        },
+        {
+          "label": "Saint Petersburg",
+          "x": 659.2985229492188,
+          "y": 124.13937377929688,
+          "width": 136.3125,
+          "height": 20.84375
+        },
+        {
+          "label": "modern: Berlin",
+          "x": 248.259521484375,
+          "y": 385.94598388671875,
+          "width": 121.3671875,
+          "height": 17
+        },
+        {
+          "label": "Russian Empire",
+          "x": 890.8211669921875,
+          "y": 423.45703125,
+          "width": 155.123046875,
+          "height": 24.888671875
+        }
+      ],
+      "pairs": []
+    },
+    {
+      "spec": {
+        "specVersion": "0.2",
+        "year": 1913,
+        "title": "Kingdom of Serbia · 1913",
+        "region": {
+          "bbox": [
+            16,
+            40,
+            25,
+            47
+          ]
+        },
+        "theme": "dark-presentation",
+        "locale": "bilingual",
+        "layers": {
+          "highlight": [
+            {
+              "polity": "Kingdom of Serbia"
+            }
+          ],
+          "pins": [
+            {
+              "place": "geonames:792680",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:787157",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:789228",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:785842",
+              "kind": "city"
+            },
+            {
+              "place": "stari-ras",
+              "kind": "city"
+            },
+            {
+              "place": "geonames:3191281",
+              "kind": "city"
+            }
+          ]
+        }
+      },
+      "sha256": "ab134b9a7530147c135a7b9fdc6d2464fb0f60f7ab2dd958a55a0fcb30b41ff4",
+      "identical": true,
+      "invalid": [],
+      "warnings": [
+        {
+          "severity": "warning",
+          "path": "/basemap/relief",
+          "code": "layer-unavailable",
+          "message": "relief unavailable"
+        }
+      ],
+      "boxes": [
+        {
+          "label": "Borders: 1913 (Cliopatria CC BY 4.0) · Basemap: Natural Earth 50m (Public Domain)",
+          "x": 753.3740234375,
+          "y": 781.70751953125,
+          "width": 436.32568359375,
+          "height": 16.5263671875
+        },
+        {
+          "label": "Kingdom of Serbia · 1913",
+          "x": 26.83544921875,
+          "y": 23.94775390625,
+          "width": 268.00634765625,
+          "height": 22.3740234375
+        },
+        {
+          "label": "Kingdom of Serbia",
+          "x": 43.3671875,
+          "y": 751.6455078125,
+          "width": 122.5888671875,
+          "height": 14.916015625
+        },
+        {
+          "label": "100 km",
+          "x": 1106.020263671875,
+          "y": 747.408203125,
+          "width": 42.849609375,
+          "height": 9.75
+        },
+        {
+          "label": "今称 贝尔格莱德modern: Belgrade",
+          "x": 637.3350830078125,
+          "y": 244.88812255859375,
+          "width": 121.46875,
+          "height": 37.642181396484375
+        },
+        {
+          "label": "今称 佩奇modern: Peć",
+          "x": 464.6366882324219,
+          "y": 477.484619140625,
+          "width": 84.17501831054688,
+          "height": 34.50469970703125
+        },
+        {
+          "label": "今称 科索沃原野modern: Kosovo Polje",
+          "x": 697.3095092773438,
+          "y": 476.79931640625,
+          "width": 145.36248779296875,
+          "height": 37.5953369140625
+        },
+        {
+          "label": "今称 斯科普里modern: Skopje",
+          "x": 712.3552856445312,
+          "y": 548.8726196289062,
+          "width": 105.70159912109375,
+          "height": 37.6422119140625
+        },
+        {
+          "label": "今称 老拉斯modern: Stari Ras",
+          "x": 640.760009765625,
+          "y": 426.5522155761719,
+          "width": 117.918701171875,
+          "height": 34.58282470703125
+        },
+        {
+          "label": "今称 萨拉热窝modern: Sarajevo",
+          "x": 475.01507568359375,
+          "y": 346.29443359375,
+          "width": 116.7249755859375,
+          "height": 37.657806396484375
+        },
+        {
+          "label": "Kingdom of Serbia",
+          "x": 554.638427734375,
+          "y": 389.60406494140625,
+          "width": 190.185546875,
+          "height": 26.30859375
+        }
+      ],
+      "pairs": []
+    }
+  ],
+  "bytes": 44464661,
+  "gzipBytes": 10305888,
+  "summary": {
+    "groups": {
+      "all": {
+        "years": {
+          "exact": {
+            "hits": 117,
+            "total": 121,
+            "percent": 96.69
+          },
+          "snapped": {
+            "hits": 0,
+            "total": 121,
+            "percent": 0
+          },
+          "missing": {
+            "hits": 1,
+            "total": 121,
+            "percent": 0.83
+          },
+          "outOfRange": {
+            "hits": 3,
+            "total": 121,
+            "percent": 2.48
+          }
+        },
+        "places": {
+          "exact": {
+            "hits": 126,
+            "total": 250,
+            "percent": 50.4
+          },
+          "ambiguous": {
+            "hits": 26,
+            "total": 250,
+            "percent": 10.4
+          },
+          "missing": {
+            "hits": 98,
+            "total": 250,
+            "percent": 39.2
+          }
+        },
+        "readiness": {
+          "full": {
+            "hits": 0,
+            "total": 80,
+            "percent": 0
+          },
+          "partial": {
+            "hits": 63,
+            "total": 80,
+            "percent": 78.75
+          },
+          "gap": {
+            "hits": 17,
+            "total": 80,
+            "percent": 21.25
+          }
+        },
+        "polities": {
+          "hits": 6,
+          "total": 76,
+          "percent": 7.89
+        }
+      },
+      "core": {
+        "years": {
+          "exact": {
+            "hits": 56,
+            "total": 56,
+            "percent": 100
+          },
+          "snapped": {
+            "hits": 0,
+            "total": 56,
+            "percent": 0
+          },
+          "missing": {
+            "hits": 0,
+            "total": 56,
+            "percent": 0
+          },
+          "outOfRange": {
+            "hits": 0,
+            "total": 56,
+            "percent": 0
+          }
+        },
+        "places": {
+          "exact": {
+            "hits": 57,
+            "total": 88,
+            "percent": 64.77
+          },
+          "ambiguous": {
+            "hits": 6,
+            "total": 88,
+            "percent": 6.82
+          },
+          "missing": {
+            "hits": 25,
+            "total": 88,
+            "percent": 28.41
+          }
+        },
+        "readiness": {
+          "full": {
+            "hits": 0,
+            "total": 38,
+            "percent": 0
+          },
+          "partial": {
+            "hits": 37,
+            "total": 38,
+            "percent": 97.37
+          },
+          "gap": {
+            "hits": 1,
+            "total": 38,
+            "percent": 2.63
+          }
+        },
+        "polities": {
+          "hits": 4,
+          "total": 57,
+          "percent": 7.02
+        }
+      },
+      "en": {
+        "years": {
+          "exact": {
+            "hits": 53,
+            "total": 54,
+            "percent": 98.15
+          },
+          "snapped": {
+            "hits": 0,
+            "total": 54,
+            "percent": 0
+          },
+          "missing": {
+            "hits": 0,
+            "total": 54,
+            "percent": 0
+          },
+          "outOfRange": {
+            "hits": 1,
+            "total": 54,
+            "percent": 1.85
+          }
+        },
+        "places": {
+          "exact": {
+            "hits": 57,
+            "total": 100,
+            "percent": 57
+          },
+          "ambiguous": {
+            "hits": 22,
+            "total": 100,
+            "percent": 22
+          },
+          "missing": {
+            "hits": 21,
+            "total": 100,
+            "percent": 21
+          }
+        },
+        "readiness": {
+          "full": {
+            "hits": 0,
+            "total": 40,
+            "percent": 0
+          },
+          "partial": {
+            "hits": 31,
+            "total": 40,
+            "percent": 77.5
+          },
+          "gap": {
+            "hits": 9,
+            "total": 40,
+            "percent": 22.5
+          }
+        },
+        "polities": {
+          "hits": 6,
+          "total": 23,
+          "percent": 26.09
+        }
+      },
+      "zh": {
+        "years": {
+          "exact": {
+            "hits": 64,
+            "total": 67,
+            "percent": 95.52
+          },
+          "snapped": {
+            "hits": 0,
+            "total": 67,
+            "percent": 0
+          },
+          "missing": {
+            "hits": 1,
+            "total": 67,
+            "percent": 1.49
+          },
+          "outOfRange": {
+            "hits": 2,
+            "total": 67,
+            "percent": 2.99
+          }
+        },
+        "places": {
+          "exact": {
+            "hits": 69,
+            "total": 150,
+            "percent": 46
+          },
+          "ambiguous": {
+            "hits": 4,
+            "total": 150,
+            "percent": 2.67
+          },
+          "missing": {
+            "hits": 77,
+            "total": 150,
+            "percent": 51.33
+          }
+        },
+        "readiness": {
+          "full": {
+            "hits": 0,
+            "total": 40,
+            "percent": 0
+          },
+          "partial": {
+            "hits": 32,
+            "total": 40,
+            "percent": 80
+          },
+          "gap": {
+            "hits": 8,
+            "total": 40,
+            "percent": 20
+          }
+        },
+        "polities": {
+          "hits": 0,
+          "total": 53,
+          "percent": 0
+        }
+      }
+    },
+    "naming": {
+      "hits": 7,
+      "total": 8,
+      "percent": 87.5
+    },
+    "ambiguity": {
+      "hits": 3,
+      "total": 3,
+      "percent": 100
+    },
+    "provenance": {
+      "hits": 82692,
+      "total": 82692,
+      "percent": 100
+    },
+    "abstention": {
+      "hits": 12,
+      "total": 13,
+      "percent": 92.31
+    },
+    "placeRecall": {
+      "hits": 21,
+      "total": 23,
+      "percent": 91.3
+    },
+    "polityRecall": {
+      "hits": 1,
+      "total": 15,
+      "percent": 6.67
+    },
+    "deterministic": {
+      "hits": 6,
+      "total": 6,
+      "percent": 100
+    },
+    "invalidTokens": 0,
+    "hidden": 0,
+    "clipped": 0,
+    "overlap": {
+      "hits": 0,
+      "total": 280,
+      "percent": 0
+    }
+  }
+}

@@ -1,0 +1,402 @@
+[
+  {
+    "id": "H001",
+    "language": "en",
+    "prompt": "Can you show me how people first got into the Americas? Mark the routes historians are still debating."
+  },
+  {
+    "id": "H002",
+    "language": "en",
+    "prompt": "I’m reading about ancient Egypt. Draw me a map that makes it obvious why Upper Egypt is in the south."
+  },
+  {
+    "id": "H003",
+    "language": "en",
+    "prompt": "Where were the big Indus Valley cities on a map of India and Pakistan today?"
+  },
+  {
+    "id": "H004",
+    "language": "en",
+    "prompt": "Sketch the Greek and Phoenician colonies around the Mediterranean about 500 BC."
+  },
+  {
+    "id": "H005",
+    "language": "en",
+    "prompt": "How far did Alexander actually get? Trace his march from Macedonia and the trip back from India."
+  },
+  {
+    "id": "H006",
+    "language": "en",
+    "prompt": "I need a simple black-and-white map of Rome at its greatest extent for a worksheet."
+  },
+  {
+    "id": "H007",
+    "language": "en",
+    "prompt": "Show me the passes Hannibal might have used to cross the Alps."
+  },
+  {
+    "id": "H008",
+    "language": "en",
+    "prompt": "Can you draw Jerusalem just before the Romans took it in AD 70, with the walls and the Temple marked?"
+  },
+  {
+    "id": "H009",
+    "language": "en",
+    "prompt": "Map the spread of Buddhism from India to Japan, with rough dates along the way."
+  },
+  {
+    "id": "H010",
+    "language": "en",
+    "prompt": "What did the Maya world look like around 750? I'd like to see which cities were rivals."
+  },
+  {
+    "id": "H011",
+    "language": "en",
+    "prompt": "Show the Viking route from Scandinavia to Constantinople, including where they had to haul the boats over land."
+  },
+  {
+    "id": "H012",
+    "language": "en",
+    "prompt": "Can I get a map of England on the eve of the Norman Conquest?"
+  },
+  {
+    "id": "H013",
+    "language": "en",
+    "prompt": "Put the First Crusade on a map so I can follow the different armies until they meet up."
+  },
+  {
+    "id": "H014",
+    "language": "en",
+    "prompt": "How did the Black Death move through Europe? Shade the map by year."
+  },
+  {
+    "id": "H015",
+    "language": "en",
+    "prompt": "Trace Mansa Musa’s pilgrimage to Mecca and show where the gold came from."
+  },
+  {
+    "id": "H016",
+    "language": "en",
+    "prompt": "Draw the Indian Ocean trade network around 1400. Which way did the winds blow in summer and winter?"
+  },
+  {
+    "id": "H017",
+    "language": "en",
+    "prompt": "I’m trying to picture Tenochtitlan before the conquest. Can you show the lakes and causeways?"
+  },
+  {
+    "id": "H018",
+    "language": "en",
+    "prompt": "Map the Inca roads through the Andes with a bit of shading so I can see the mountains."
+  },
+  {
+    "id": "H019",
+    "language": "en",
+    "prompt": "Which islands did Polynesian voyagers settle first? Give me a Pacific-centered map."
+  },
+  {
+    "id": "H020",
+    "language": "en",
+    "prompt": "Show where the Spanish and Portuguese thought the Treaty of Tordesillas divided the world."
+  },
+  {
+    "id": "H021",
+    "language": "en",
+    "prompt": "Can you map the main ports people were forcibly taken from and sent to in the Atlantic slave trade in the 1700s?"
+  },
+  {
+    "id": "H022",
+    "language": "en",
+    "prompt": "I keep getting lost in the Holy Roman Empire. Make me a readable map of it around 1648 with just the bigger states labeled."
+  },
+  {
+    "id": "H023",
+    "language": "en",
+    "prompt": "Where did the Haudenosaunee nations live before the American Revolution? Use their own names on the map."
+  },
+  {
+    "id": "H024",
+    "language": "en",
+    "prompt": "Give me a street map of the Great Fire of London showing how far it burned each day."
+  },
+  {
+    "id": "H025",
+    "language": "en",
+    "prompt": "Map the fighting in the Haitian Revolution around the time France sent troops in 1802."
+  },
+  {
+    "id": "H026",
+    "language": "en",
+    "prompt": "Show Napoleon’s march to Moscow and the retreat on the same map, with the line getting thinner as he lost men."
+  },
+  {
+    "id": "H027",
+    "language": "en",
+    "prompt": "Could you map the Cherokee removal routes and mark the places people were held before the journey?"
+  },
+  {
+    "id": "H028",
+    "language": "en",
+    "prompt": "I need a close-up of Gettysburg on the second day, especially the hills on the Union left."
+  },
+  {
+    "id": "H029",
+    "language": "en",
+    "prompt": "Recreate John Snow’s Soho map with the cholera deaths and the water pumps."
+  },
+  {
+    "id": "H030",
+    "language": "en",
+    "prompt": "What parts of Australia had railways by 1900? Color the lines by track gauge."
+  },
+  {
+    "id": "H031",
+    "language": "en",
+    "prompt": "Show Africa in 1880 and 1914 side by side so I can see the scramble for Africa."
+  },
+  {
+    "id": "H032",
+    "language": "en",
+    "prompt": "Map the promises Britain and France made about the Middle East during WWI and show where they overlapped."
+  },
+  {
+    "id": "H033",
+    "language": "en",
+    "prompt": "Where did families go during the Dust Bowl? Draw the main routes west from the southern Plains."
+  },
+  {
+    "id": "H034",
+    "language": "en",
+    "prompt": "Make a map of the D-Day beaches with the Allied landing forces and the overnight parachute drops."
+  },
+  {
+    "id": "H035",
+    "language": "en",
+    "prompt": "Can you show the 1947 Partition of Punjab with arrows for people fleeing in both directions?"
+  },
+  {
+    "id": "H036",
+    "language": "en",
+    "prompt": "I’d like a map of Berlin in 1962 that shows how you could get from West Germany to West Berlin."
+  },
+  {
+    "id": "H037",
+    "language": "en",
+    "prompt": "Plot the Cuban missile sites and show which US cities were within range in October 1962."
+  },
+  {
+    "id": "H038",
+    "language": "en",
+    "prompt": "Map African independence by decade for a classroom slide. Keep the labels big."
+  },
+  {
+    "id": "H039",
+    "language": "en",
+    "prompt": "Show me the fishing grounds Britain and Iceland argued over during the Cod Wars."
+  },
+  {
+    "id": "H040",
+    "language": "en",
+    "prompt": "Which countries came out of Yugoslavia? Can you put the year each broke away on the map?"
+  },
+  {
+    "id": "H041",
+    "language": "zh",
+    "prompt": "能画张图看看末次冰期海平面最低时，东南亚哪些岛还跟大陆连着吗？"
+  },
+  {
+    "id": "H042",
+    "language": "zh",
+    "prompt": "把仰韶、龙山和良渚文化的分布画出来，顺便标上各自的年代。"
+  },
+  {
+    "id": "H043",
+    "language": "zh",
+    "prompt": "两河流域到底是哪两条河？画张地图把古巴比伦和今天的巴格达都标出来。"
+  },
+  {
+    "id": "H044",
+    "language": "zh",
+    "prompt": "《史记》里老说关中、山东，能用战国时的地图给我讲明白吗？"
+  },
+  {
+    "id": "H045",
+    "language": "zh",
+    "prompt": "画一下秦灭六国的先后顺序，每灭一国就标个年份。"
+  },
+  {
+    "id": "H046",
+    "language": "zh",
+    "prompt": "鸿门宴那会儿刘邦和项羽分别驻扎在哪？画张小地图看看两边离得多远。"
+  },
+  {
+    "id": "H047",
+    "language": "zh",
+    "prompt": "把张骞第一次出使西域的路线画在今天的地图上，去程回程分开标。"
+  },
+  {
+    "id": "H048",
+    "language": "zh",
+    "prompt": "西汉人说的河西四郡都在哪儿？图上也标一下长城和玉门关。"
+  },
+  {
+    "id": "H049",
+    "language": "zh",
+    "prompt": "能不能画一张东汉末年群雄割据图，就选官渡之战前夕吧。"
+  },
+  {
+    "id": "H050",
+    "language": "zh",
+    "prompt": "看三国总搞不清荆州到底归谁，画几张图对比一下赤壁之战后到关羽败走麦城这段时间吧。"
+  },
+  {
+    "id": "H051",
+    "language": "zh",
+    "prompt": "画张诸葛亮第一次北伐的路线图，我想看街亭为什么那么要紧。"
+  },
+  {
+    "id": "H052",
+    "language": "zh",
+    "prompt": "永嘉之乱以后，中原人主要往南迁到了哪些地方？给我画个大概就行。"
+  },
+  {
+    "id": "H053",
+    "language": "zh",
+    "prompt": "西罗马灭亡那会儿，欧洲和北非都有哪些王国？能给我画张图吗？"
+  },
+  {
+    "id": "H054",
+    "language": "zh",
+    "prompt": "隋朝大运河跟现在的京杭大运河走的是一条线吗？叠在一张图上看看。"
+  },
+  {
+    "id": "H055",
+    "language": "zh",
+    "prompt": "想照着地图逛西安，帮我把唐长安的宫城、东西市和几座城门标到现在的街道上。"
+  },
+  {
+    "id": "H056",
+    "language": "zh",
+    "prompt": "画张唐玄宗开元年间的全图，羁縻地区用浅一点的颜色。"
+  },
+  {
+    "id": "H057",
+    "language": "zh",
+    "prompt": "玄奘取经一路经过哪些国家？画张图，古地名下面配上现在的名字。"
+  },
+  {
+    "id": "H058",
+    "language": "zh",
+    "prompt": "画张日本战国大名势力图，时间就定在本能寺之变前夕。"
+  },
+  {
+    "id": "H059",
+    "language": "zh",
+    "prompt": "给我一张澶渊之盟后的宋辽边界图，放大燕云十六州那一带。"
+  },
+  {
+    "id": "H060",
+    "language": "zh",
+    "prompt": "北宋哪儿人口最密？用各路的户数资料画张图，没数据的地方留白。"
+  },
+  {
+    "id": "H061",
+    "language": "zh",
+    "prompt": "想看南宋海商从泉州去阿拉伯半岛怎么走，画出中途停靠的大港。"
+  },
+  {
+    "id": "H062",
+    "language": "zh",
+    "prompt": "成吉思汗去世的时候蒙古打到了哪儿？别把后来西征的地盘也画进去。"
+  },
+  {
+    "id": "H063",
+    "language": "zh",
+    "prompt": "画一下元代的行省，跟今天的省界对照着看。"
+  },
+  {
+    "id": "H064",
+    "language": "zh",
+    "prompt": "郑和七下西洋每次都到过哪些地方？能分成七张小图吗？"
+  },
+  {
+    "id": "H065",
+    "language": "zh",
+    "prompt": "明代九边重镇分别守着哪段长城？给我画张横版的图。"
+  },
+  {
+    "id": "H066",
+    "language": "zh",
+    "prompt": "帮我画一张万历年间朝鲜战场的形势图，想看日军北进和明军入朝的路线。"
+  },
+  {
+    "id": "H067",
+    "language": "zh",
+    "prompt": "奥斯曼帝国第二次围攻维也纳时版图有多大？地图上把附庸国也标出来。"
+  },
+  {
+    "id": "H068",
+    "language": "zh",
+    "prompt": "康熙年间签完《尼布楚条约》后，中俄边界怎么划的？没定下来的地方用虚线。"
+  },
+  {
+    "id": "H069",
+    "language": "zh",
+    "prompt": "湖广填四川，到底是从哪儿搬到哪儿？画张迁徙图给家里老人看。"
+  },
+  {
+    "id": "H070",
+    "language": "zh",
+    "prompt": "把黄河在1855年改道前后的入海路线用两种颜色画出来。"
+  },
+  {
+    "id": "H071",
+    "language": "zh",
+    "prompt": "巴西怎么会比当初葡萄牙分到的那块地大那么多？画张图看看边界是怎么往西扩的。"
+  },
+  {
+    "id": "H072",
+    "language": "zh",
+    "prompt": "能画一张甲午海战的示意图吗？就要黄海开战时两边舰队的阵形。"
+  },
+  {
+    "id": "H073",
+    "language": "zh",
+    "prompt": "一战前的欧洲有哪些军事同盟？画张不带国名的填空图，再给我一张答案。"
+  },
+  {
+    "id": "H074",
+    "language": "zh",
+    "prompt": "给我一张上世纪三十年代的上海地图，公共租界、法租界和华界分清楚。"
+  },
+  {
+    "id": "H075",
+    "language": "zh",
+    "prompt": "红军几支主力长征的路线能分颜色画吗？标一下各自的出发地和会师地点。"
+  },
+  {
+    "id": "H076",
+    "language": "zh",
+    "prompt": "想看1938年花园口决堤后黄泛区的范围，能标出受灾的县城吗？"
+  },
+  {
+    "id": "H077",
+    "language": "zh",
+    "prompt": "画张抗战时期的驼峰航线图，想看看飞机得翻过哪些山。"
+  },
+  {
+    "id": "H078",
+    "language": "zh",
+    "prompt": "朝鲜战争期间战线来回推了多远？选几个关键月份画在一起，标出三八线。"
+  },
+  {
+    "id": "H079",
+    "language": "zh",
+    "prompt": "帮我画张越战时期的胡志明小道地图，重点看经过老挝和柬埔寨的部分。"
+  },
+  {
+    "id": "H080",
+    "language": "zh",
+    "prompt": "我爸以前说深圳老是要过二线关，能画张九十年代的深圳地图看看当时特区有多大吗？"
+  }
+]

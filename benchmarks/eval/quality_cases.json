@@ -1,0 +1,66 @@
+{
+  "naming": [
+    [
+      "Istanbul",
+      1450,
+      "Constantinople"
+    ],
+    [
+      "Byzantium",
+      117,
+      "Byzantium"
+    ],
+    [
+      "长安",
+      750,
+      "Chang'an"
+    ],
+    [
+      "Petrograd",
+      1917,
+      "Petrograd"
+    ],
+    [
+      "Leningrad",
+      1942,
+      "Leningrad"
+    ],
+    [
+      "Edo",
+      1700,
+      "Edo"
+    ],
+    [
+      "Jiankang",
+      400,
+      "Jiankang"
+    ],
+    [
+      "Stari Ras",
+      1350,
+      "Stari Ras"
+    ]
+  ],
+  "ambiguity": [
+    "Alexandria",
+    "Springfield",
+    "San Jose"
+  ],
+  "missing": [
+    "Wakanda",
+    "Atlantis",
+    "Gotham City of Krypton",
+    "Minas Tirith",
+    "Winterfell",
+    "Rivendell",
+    "Hogsmeade",
+    "Lothlórien",
+    "Ankh-Morpork",
+    "King’s Landing"
+  ],
+  "strictYears": [
+    -50000,
+    0,
+    3000
+  ]
+}

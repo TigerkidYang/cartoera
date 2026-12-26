@@ -1,0 +1,204 @@
+{
+  "places": [
+    {
+      "query": "Pec",
+      "year": 1913,
+      "id": "geonames:787157"
+    },
+    {
+      "query": " PEĆ ",
+      "year": 1913,
+      "id": "geonames:787157"
+    },
+    {
+      "query": "Changan",
+      "year": 750,
+      "id": "geonames:1790630"
+    },
+    {
+      "query": "Chang’an",
+      "year": 750,
+      "id": "geonames:1790630"
+    },
+    {
+      "query": "长安",
+      "year": 750,
+      "id": "geonames:1790630"
+    },
+    {
+      "query": "長安",
+      "year": 750,
+      "id": "geonames:1790630"
+    },
+    {
+      "query": "君士坦丁堡",
+      "year": 1450,
+      "id": "geonames:745044"
+    },
+    {
+      "query": "罗马",
+      "year": 117,
+      "id": "geonames:3169070"
+    },
+    {
+      "query": "羅馬",
+      "year": 117,
+      "id": "geonames:3169070"
+    },
+    {
+      "query": "sao paulo",
+      "year": 2024,
+      "id": "geonames:3448439"
+    },
+    {
+      "query": "  PARIS ",
+      "year": 1812,
+      "id": "geonames:2988507"
+    },
+    {
+      "query": "Stari  Ras",
+      "year": 1350,
+      "id": "stari-ras"
+    },
+    {
+      "query": "Peking",
+      "year": 1913,
+      "id": "geonames:1816670"
+    },
+    {
+      "query": "Byzántium",
+      "year": 117,
+      "id": "geonames:745044"
+    },
+    {
+      "query": "Tsargrad",
+      "year": 1450,
+      "id": "geonames:745044"
+    },
+    {
+      "query": "Edo",
+      "year": 1603,
+      "id": "geonames:1850147",
+      "boundary": "fromYear"
+    },
+    {
+      "query": "Edo",
+      "year": 1867,
+      "id": "geonames:1850147",
+      "boundary": "toYear"
+    },
+    {
+      "query": "Petrograd",
+      "year": 1914,
+      "id": "geonames:498817",
+      "boundary": "fromYear"
+    },
+    {
+      "query": "Petrograd",
+      "year": 1923,
+      "id": "geonames:498817",
+      "boundary": "toYear"
+    },
+    {
+      "query": "Chang'an",
+      "year": 618,
+      "id": "geonames:1790630",
+      "boundary": "fromYear"
+    },
+    {
+      "query": "Chang'an",
+      "year": 904,
+      "id": "geonames:1790630",
+      "boundary": "toYear"
+    },
+    {
+      "query": "Constantinople",
+      "year": 330,
+      "id": "geonames:745044",
+      "boundary": "fromYear"
+    },
+    {
+      "query": "Constantinople",
+      "year": 1929,
+      "id": "geonames:745044",
+      "boundary": "toYear"
+    }
+  ],
+  "polities": [
+    {
+      "query": "Tang",
+      "year": 750,
+      "target": "Tang Dynasty"
+    },
+    {
+      "query": "唐朝",
+      "year": 750,
+      "target": "Tang Dynasty"
+    },
+    {
+      "query": "Tang Dynasty",
+      "year": 750,
+      "target": "Tang Dynasty"
+    },
+    {
+      "query": "Ottoman",
+      "year": 1683,
+      "target": "Ottoman Empire"
+    },
+    {
+      "query": "Byzantium",
+      "year": 750,
+      "target": "Byzantine Empire"
+    },
+    {
+      "query": "Serbia",
+      "year": 1913,
+      "target": "Kingdom of Serbia"
+    },
+    {
+      "query": "Rome",
+      "year": 117,
+      "target": "Roman Empire"
+    },
+    {
+      "query": "France",
+      "year": 1812,
+      "target": "First French Empire"
+    },
+    {
+      "query": " roman empire ",
+      "year": 117,
+      "target": "Roman Empire"
+    },
+    {
+      "query": "KINGDOM OF SERBIA",
+      "year": 1913,
+      "target": "Kingdom of Serbia"
+    },
+    {
+      "query": "Ming",
+      "year": 1450,
+      "target": "Ming Dynasty"
+    },
+    {
+      "query": "Qing",
+      "year": 1683,
+      "target": "Qing Dynasty"
+    },
+    {
+      "query": "USSR",
+      "year": 1942,
+      "target": "Union of Soviet Socialist Republics"
+    },
+    {
+      "query": "Russia",
+      "year": 1812,
+      "target": "Russian Empire"
+    },
+    {
+      "query": "Mongolia",
+      "year": 1227,
+      "target": "Mongol Empire"
+    }
+  ]
+}
