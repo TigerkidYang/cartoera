@@ -112,10 +112,11 @@ export function renderAtlas(
     years.length,
     spec.layout?.columns ?? Math.ceil(Math.sqrt(years.length)),
   );
-  const w =
-      (width - 2 * tokens.space.margin - (columns - 1) * tokens.space.gutter) /
-      columns,
-    h = (height - (multi ? 166 : 200)) / Math.ceil(years.length / columns) - 10;
+  const rows = Math.ceil(years.length / columns);
+  const gap = 2;
+  const w = (width - gap * (columns - 1)) / columns;
+  const h = (height - gap * (rows - 1)) / rows;
+  const layout = spec.layout ?? {};
   const slots = new Map<string, number>(),
     used = new Set<number>();
   const all = L.highlight ?? [];
@@ -201,28 +202,6 @@ export function renderAtlas(
   const svg = [
     `<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Microsoft YaHei, SimHei, Noto Sans CJK SC, ${xml(theme.typography.labelFont)}"><defs><clipPath id="frame">${rect(0, 0, w, h, "white")}</clipPath><clipPath id="land"><path d="${land}"/></clipPath>${raster ? `<image id="relief" width="${w}" height="${h}" preserveAspectRatio="none" xlink:href="data:image/png;base64,${raster}"/>` : ""}</defs>`,
     rect(0, 0, width, height, paper),
-    rect(24, 22, 5, 58, colors.heading),
-    text(46, 47, spec.title ?? "CartoEra", tokens.type.title, ink, 700),
-    text(
-      46,
-      78,
-      spec.subtitle ?? "",
-      tokens.type.subtitle,
-      colors.textSecondary,
-    ),
-    text(
-      width - 28,
-      62,
-      spec.layout?.yearBadge === false
-        ? ""
-        : multi
-          ? years[0] + " – " + years.at(-1)
-          : String(years[0]),
-      multi ? 30 : tokens.type.badge,
-      colors.heading,
-      700,
-      "end",
-    ),
   ];
   years.forEach((year, i) => {
     const slice = data.polities[resolved[i]],
@@ -245,7 +224,7 @@ export function renderAtlas(
         : colors.accentPalette[slots.get(focus[j].polity)!]);
     const selected = new Set(groups.flat());
     svg.push(
-      `<g transform="translate(${tokens.space.margin + (i % columns) * (w + tokens.space.gutter)} ${99 + Math.floor(i / columns) * (h + 10)})" ><g clip-path="url(#frame)">`,
+      `<g transform="translate(${(i % columns) * (w + gap)} ${Math.floor(i / columns) * (h + gap)})"><g clip-path="url(#frame)">`,
       rect(0, 0, w, h, colors.ocean),
     );
     svg.push(`<path d="${land}" fill="${colors.land}"/>`);
@@ -401,51 +380,56 @@ export function renderAtlas(
       }
       warn("hidden-label", s);
     }
-    const legend = focus.filter((_, j) => groups[j].length);
-    if (multi) {
-      boxes.push([0, h - 43, 230, h]);
-      labels.push(
-        rect(0, h - 43, 230, 43, ink),
-        text(15, h - 14, String(year), 22, paper, 700),
-        text(
-          85,
-          h - 15,
-          spec.panelTitles?.[i] ?? legend[0]?.label ?? "",
-          16,
-          paper,
-        ),
-      );
-    } else if (spec.layout?.legend !== "off") {
-      let offset = 12;
-      const size = Math.max(
-        11,
-        Math.min(
-          tokens.type.legend,
-          (w - 20 - legend.length * 46) /
-            Math.max(
-              1,
-              legend.reduce(
-                (n, a) => n + measure(a.label ?? a.polity, 1) - 10,
-                0,
-              ),
-            ),
-        ),
-      );
-      for (const a of legend) {
-        const name = (a.label || a.polity).replace("\n", " / ");
-        if (offset + measure(name, size) + 29 > w) {
-          warn("hidden-label", "Legend: " + name);
-          continue;
-        }
-        labels.push(
-          rect(offset, h + 16, 20, 13, xml(accent(focus.indexOf(a)))),
-          text(offset + 29, h + 28, name, size),
-        );
-        offset += measure(name, size) + 36;
-      }
+    const card = (x: number, y: number, width: number, height: number) => {
+      boxes.push([x, y, x + width, y + height]);
+      labels.push(rect(x, y, width, height, paper, 'rx="5" fill-opacity=".85"'));
+    };
+    const badge = [year, spec.panelTitles?.[i]].join(" ").trim();
+    const heading = multi
+      ? layout.yearBadge === false ? "" : badge
+      : layout.title === false ? "" : spec.title;
+    const fit = (s: string, max: number, limit: number) =>
+      Math.min(max, Math.max(1, limit) / Math.max(1, measure(s, 1) - 10));
+    if (heading) {
+      const subtitle = multi ? "" : spec.subtitle;
+      const limit = w - (spec.compass || layout.compass || layout.northArrow ? 110 : 52);
+      const size = fit(heading, multi ? 17 : 21, limit);
+      const subSize = fit(subtitle ?? "", 13, limit);
+      const titleWidth = (s: string, em: number) =>
+        measure(s, em) - (s.match(/[a-z .']/g)?.length ?? 0) * em * 0.11;
+      const span = Math.max(titleWidth(heading, size), subtitle ? titleWidth(subtitle, subSize) : 0);
+      card(14, 14, span + 12, (multi ? 34 : 40) + (subtitle ? 19 : 0));
+      labels.push(text(25, multi ? 37 : 41, heading, size, ink, 700));
+      if (subtitle) labels.push(text(25, 60, subtitle, subSize));
     }
-    if (spec.layout?.scaleBar !== false && bbox[2] - bbox[0] < 180) {
-      const desired = (6371 * 100) / projection.scale();
+    const actual = resolved[i];
+    const snapped = year !== actual;
+    const credit = layout.attribution ?? (!multi || snapped);
+    if (credit) {
+      const source = borderSource(data, actual);
+      const date = snapped ? year + " → ~" + actual : year;
+      const line = `Borders: ${date} (${source}${source === "Cliopatria" ? " CC BY 4.0" : ""}) · Basemap: ${physicalSource(data)}`;
+      const size = fit(line, 11, w - 24);
+      boxes.push([w - 12 - measure(line, size), h - 21, w, h]);
+      labels.push(`<g opacity=".83">${text(w - 12, h - 7, line, size, ink, 400, "end", true)}</g>`);
+    }
+    const legend = focus.flatMap((a, j) =>
+      groups[j].length ? [{ name: (a.label || a.polity).replaceAll("\n", " / "), j }] : [],
+    );
+    if (!multi && legend.length && layout.legend !== false && layout.legend !== "off") {
+      const size = Math.min(...legend.map(({ name }) => fit(name, 14, w - 68)));
+      const visible = legend.slice(0, Math.max(0, Math.floor((h - 116) / 21)));
+      const top = h - (credit ? 26 : 14) - visible.length * 21 - 12;
+      if (visible.length)
+        card(14, top, 30 + Math.max(...visible.map(({ name }) => measure(name, size))), visible.length * 21 + 12);
+      visible.forEach(({ name, j }, k) => {
+        const y = top + 11 + k * 21;
+        labels.push(rect(24, y, 11, 11, xml(accent(j)), 'rx="2"'), text(42, y + 11, name, size));
+      });
+      for (const { name } of legend.slice(visible.length)) warn("hidden-label", "Legend: " + name);
+    }
+    if ((layout.scaleBar ?? !multi) && bbox[2] - bbox[0] < 180) {
+      const desired = (6371 * Math.min(100, w * 0.18)) / projection.scale();
       const unit = 10 ** Math.floor(Math.log10(desired));
       const km = Number(
         (
@@ -454,7 +438,8 @@ export function renderAtlas(
           ) * unit
         ).toPrecision(3),
       );
-      const start: LonLat = [w - 24, h - 23];
+      const bottom = h - (credit ? 24 : 12);
+      const start: LonLat = [w - 24, bottom - 12];
       const inverse = projection.invert!;
       let lo = 0,
         hi = Math.min(w * 0.3, 180);
@@ -469,12 +454,13 @@ export function renderAtlas(
         else hi = mid;
       }
       const sx = start[0] - hi;
-      boxes.push([sx - 12, h - 52, w, h]);
-      labels.push(
-        rect(sx - 10, h - 50, hi + 20, 39, paper, 'opacity=".86"'),
-        text(sx + hi / 2, h - 30, km + " km", 13, ink, 700, "middle"),
-        `<path d="M${sx} ${h - 24}v5h${hi}v-5" fill="none" stroke="${ink}" stroke-width="2"/>`,
-      );
+      if (hi < Math.min(w * 0.3, 180)) {
+        card(sx - 10, bottom - 37, hi + 20, 37);
+        labels.push(
+          text(sx + hi / 2, bottom - 19, km + " km", 12, ink, 700, "middle"),
+          `<path d="M${sx} ${bottom - 12}v5h${hi}v-5" fill="none" stroke="${ink}" stroke-width="2"/>`,
+        );
+      }
     }
     if (spec.compass ?? spec.layout?.compass ?? spec.layout?.northArrow) {
       const x = w - 36,
@@ -642,32 +628,12 @@ export function renderAtlas(
       }
       warn("hidden-label", name);
     });
-    svg.push("</g>", ...labels, "</g>");
+    svg.push(...labels, "</g></g>");
   });
   const sources = [...new Set(resolved.map((y) => borderSource(data, y)))];
-  const source = sources
-    .map((s) => (s === "Cliopatria" ? "Cliopatria CC BY 4.0" : s))
-    .join(" / ");
-  const dates = years
-    .map((y, i) => (y === resolved[i] ? y : y + " → ~" + resolved[i]))
-    .join(" / ");
-  svg.push(
-    text(
-      24,
-      height - 39,
-      spec.note ?? spec.layout?.notes?.join(" · ") ?? "",
-      tokens.type.note,
-    ),
-    text(
-      24,
-      height - 15,
-      `Borders: ${dates} (${source}) · Basemap: ${physicalSource(data)}`,
-      tokens.type.credit,
-      colors.textSecondary,
-    ),
-    text(width - 24, height - 16, "CartoEra", 15, ink, 700, "end"),
-    "</svg>",
-  );
+  const note = spec.note ?? layout.notes?.join(" · ");
+  if (note) svg.push(`<desc>${xml(note)}</desc>`);
+  svg.push("</svg>");
   return {
     svg: svg.join("\n"),
     width,

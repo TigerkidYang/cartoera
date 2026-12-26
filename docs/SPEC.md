@@ -18,6 +18,16 @@ Use YAML or JSON to describe a single map or a comparison grid. New maps should 
 |layout|object|Control columns, legend, scale bar, north arrow and notes|
 |layers|LayersSpec|Optional physical and narrative features|
 
+## Full-bleed layout
+
+The map fills the viewport. Single maps show a title card when supplied, a legend for matched highlights, a local scale bar where measurable and a source credit. Each overlay can be switched off independently. For a bare map use
+
+```yaml
+layout: {title: false, legend: false, scaleBar: false, attribution: false, yearBadge: false}
+```
+
+Legacy legend values `auto` and `outside` use the floating legend. `off` is equivalent to false. Notes are stored in the SVG description. Comparison panels share a projection with two SVG units between panels. They show a year and optional `panelTitles` entry by default, plus a source credit for snapped years. Enable `scaleBar` or `attribution` explicitly to show them in every panel. Keep source credits alongside published maps when hiding attribution.
+
 ## Region
 
 Use exact polity names from list-polities to fit the view.

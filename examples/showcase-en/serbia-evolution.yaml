@@ -1,0 +1,17 @@
+title: "Serbia & Yugoslavia (1878\u20131995)"
+theme: editorial-atlas
+region:
+  bbox: [11.7, 39.7, 26.5, 48.1]
+layers:
+  highlight:
+  - {polity: Principality of Serbia, label: Serbia, color: '#d77750', year: 1878}
+  - {polity: Kingdom of Serbia, label: Serbia, color: '#d77750', year: 1913}
+  - {polity: Kingdom of Yugoslavia, label: Yugoslavia, color: '#d77750', year: 1919}
+  - {polity: Serbia-Montenegro, label: FR Yugoslavia, color: '#d77750', year: 1995}
+  pins:
+  - name: Belgrade
+    coords: [20.46, 44.81]
+    role: city
+years: [1878, 1913, 1919, 1995]
+panelTitles: [Principality, Kingdom, Yugoslavia, FR Yugoslavia]
+layout: {columns: 2}

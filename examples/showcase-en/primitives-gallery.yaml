@@ -1,0 +1,113 @@
+specVersion: '0.2'
+title: CartoEra Primitives Reference (1812 Europe)
+year: 1812
+theme: editorial-atlas
+region:
+  bbox: [-10, 34, 38, 56]
+basemap: {preset: clean-minimal}
+note: Symbols and paths illustrate styles only.
+layers:
+  pins:
+  - coords: [-16.00881, 52.44927]
+    kind: capital
+    label: capital
+    style: {size: 24}
+  - coords: [-14.68985, 50.26585]
+    kind: major-city
+    label: major-city
+    style: {size: 24}
+  - coords: [-13.47771, 48.0781]
+    kind: city
+    label: city
+    style: {size: 24}
+  - coords: [-12.3604, 45.88356]
+    kind: town
+    label: town
+    style: {size: 24}
+  - coords: [-11.32757, 43.67998]
+    kind: battle
+    label: battle
+    style: {size: 24}
+  - coords: [-10.3703, 41.46525]
+    kind: treaty
+    label: treaty
+    style: {size: 24}
+  - coords: [-9.48082, 39.23736]
+    kind: religious
+    label: religious
+    style: {size: 24}
+  - coords: [-8.65236, 36.99434]
+    kind: port
+    label: port
+    style: {size: 24}
+  - coords: [-7.87901, 34.73423]
+    kind: ruin
+    label: ruin
+    style: {size: 24}
+  - coords: [-7.15558, 32.45506]
+    kind: pass
+    label: pass
+    style: {size: 24}
+  arrows:
+  - from: [-1.08347, 54.28427]
+    to: [23.63751, 54.77292]
+    kind: campaign
+    label: campaign
+  - from: [-0.22408, 51.41323]
+    to: [23.08156, 51.87016]
+    kind: retreat
+    label: retreat
+  - from: [0.54349, 48.5551]
+    to: [22.58603, 48.98533]
+    kind: migration
+    style: {curvature: 0.11}
+    label: migration
+  - from: [1.23311, 45.70121]
+    to: [22.14161, 46.10871]
+    kind: trade
+    label: trade
+  - from: [1.85599, 42.84436]
+    to: [21.7408, 43.23233]
+    kind: maritime
+    style: {curvature: 0.09}
+    label: maritime
+  - from: [2.4213, 39.97833]
+    to: [21.3775, 40.34938]
+    kind: blocked
+    label: blocked
+  - from: [2.93663, 37.0975]
+    to: [21.04669, 37.45385]
+    kind: expansion
+    label: expansion
+  - from: [3.4083, 34.19668]
+    to: [20.74421, 34.54021]
+    kind: rail
+    label: rail
+  zones:
+  - kind: disputed
+    label: disputed
+    polygon:
+    - [31.74736, 55.11555]
+    - [44.37478, 52.83576]
+    - [42.28426, 49.35591]
+    - [30.45563, 51.45972]
+  - kind: sphere
+    label: sphere
+    polygon:
+    - [29.90747, 49.73909]
+    - [41.38934, 47.70667]
+    - [39.66533, 44.20311]
+    - [28.85907, 46.10437]
+  - kind: occupied
+    label: occupied
+    polygon:
+    - [28.40963, 44.38514]
+    - [38.92142, 42.53792]
+    - [37.47792, 38.99141]
+    - [27.54232, 40.73821]
+  - kind: region-label
+    label: region-label
+    axis:
+    - [26.92194, 36.73991]
+    - [36.3562, 35.89733]
+layout: {scaleBar: false}

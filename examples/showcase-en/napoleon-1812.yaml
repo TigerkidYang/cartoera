@@ -1,0 +1,31 @@
+title: Napoleon's 1812 Campaign
+year: 1812
+theme: editorial-brief
+region:
+  bbox: [-10, 40, 43, 62]
+layers:
+  highlight:
+  - {polity: First French Empire, color: '#dc7055'}
+  - {polity: Russian Empire, color: '#6097ba'}
+  - {polity: Austrian Empire, color: '#d4ae52'}
+  - {polity: United Kingdom, color: '#629c88'}
+  - {polity: Duchy of Warsaw, color: '#aa8cb4'}
+  pins:
+  - name: Paris
+    coords: [2.35, 48.86]
+    role: capital
+  - name: Warsaw
+    coords: [21.01, 52.23]
+    role: city
+  - name: Smolensk
+    coords: [32.05, 54.78]
+    role: city
+  - name: Moscow
+    coords: [37.62, 55.75]
+    role: city
+  - name: Berlin
+    coords: [13.4, 52.52]
+    role: city
+  arrows:
+  - {from: Warsaw, to: Smolensk, curvature: -0.28, kind: campaign}
+  - {from: Smolensk, to: Moscow, curvature: -0.14, kind: campaign}

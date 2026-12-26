@@ -52,18 +52,17 @@ export function renderMapSvg(
   const width = spec.size?.width ?? 1200;
   const height = spec.size?.height ?? 800;
   const years = spec.years ?? [spec.year as number];
-  const title = spec.title ?? `Historical Map (${years.join(", ")})`;
+  const title = spec.layout?.title === false ? undefined : spec.title;
   const attribution = `CartoEra v0.2 · Borders: pending basemap pack (${years.join(" / ")})`;
 
   const svg = [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`,
     `  <rect width="100%" height="100%" fill="${theme.colors.ocean}" />`,
-    `  <rect x="32" y="32" width="${width - 64}" height="${height - 64}" rx="4" fill="${theme.colors.land}" stroke="${theme.colors.border}" stroke-width="1" />`,
-    `  <text x="64" y="92" fill="${theme.colors.textPrimary}" font-family="${escapeXml(theme.typography.titleFont)}" font-size="32" font-weight="600">${escapeXml(title)}</text>`,
-    spec.subtitle
-      ? `  <text x="64" y="124" fill="${theme.colors.textSecondary}" font-family="${escapeXml(theme.typography.labelFont)}" font-size="16">${escapeXml(spec.subtitle)}</text>`
+    title && `  <text x="18" y="35" fill="${theme.colors.textPrimary}" font-family="${escapeXml(theme.typography.titleFont)}" font-size="21" font-weight="600">${escapeXml(title)}</text>`,
+    title && spec.subtitle
+      ? `  <text x="18" y="56" fill="${theme.colors.textSecondary}" font-family="${escapeXml(theme.typography.labelFont)}" font-size="16">${escapeXml(spec.subtitle)}</text>`
       : "",
-    `  <text x="${width - 56}" y="${height - 48}" text-anchor="end" fill="${theme.colors.attribution}" font-family="${escapeXml(theme.typography.monoFont)}" font-size="12">${escapeXml(attribution)}</text>`,
+    spec.layout?.attribution !== false && `  <text x="${width - 12}" y="${height - 10}" text-anchor="end" fill="${theme.colors.attribution}" font-family="${escapeXml(theme.typography.monoFont)}" font-size="12">${escapeXml(attribution)}</text>`,
     `</svg>`,
   ]
     .filter(Boolean)

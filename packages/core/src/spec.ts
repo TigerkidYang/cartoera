@@ -140,7 +140,9 @@ const schema = z
       .strictObject({
         mode: z.enum(["single", "comparison"]),
         columns: z.int().positive(),
-        legend: z.enum(["auto", "outside", "off"]),
+        title: bool,
+        attribution: bool,
+        legend: z.union([bool, z.enum(["auto", "outside", "off"])]),
         scaleBar: bool,
         northArrow: bool,
         compass: bool,

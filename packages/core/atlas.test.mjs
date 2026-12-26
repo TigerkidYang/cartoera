@@ -125,3 +125,48 @@ test("clipped pins, missing records and hidden labels are reported", () => {
   for (const code of ["clipped-label", "missing-polity", "hidden-label"])
     assert.ok(r.diagnostics.warningDetails.some((w) => w.code === code));
 });
+
+test("full-bleed overlays are independent and optional", () => {
+  const spec = {
+    title: "Sample",
+    subtitle: "Context",
+    year: 100,
+    region: { bbox: [-1, -1, 5, 5] },
+    layers: { highlight: [{ polity: "A" }] },
+  };
+  const draw = (layout) => renderMapSvg({ ...spec, layout }, pack).svg;
+  const svg = draw({});
+  assert.match(svg, /id="frame"><rect x="0" y="0" width="1200" height="800"/);
+  assert.match(svg, />Sample</);
+  assert.match(svg, />Context</);
+  assert.match(svg, /Borders: 100/);
+  assert.match(svg, / km</);
+  assert.equal(svg.match(/>A</g).length, 2);
+  assert.equal(draw({ legend: false }).match(/>A</g).length, 1);
+  assert.equal(draw({ legend: false }), draw({ legend: "off" }));
+  assert.doesNotMatch(draw({ title: false }), /Sample|Context/);
+  assert.doesNotMatch(draw({ attribution: false }), /Borders:/);
+  assert.doesNotMatch(draw({ scaleBar: false }), / km</);
+  const layout = { title: false, legend: false, attribution: false, scaleBar: false };
+  for (const data of [pack, undefined]) {
+    const bare = renderMapSvg({ ...spec, layers: {}, layout }, data).svg;
+    assert.doesNotMatch(bare, /<text|rx="/);
+  }
+});
+
+test("comparison cells touch the edges and only show year badges by default", () => {
+  const spec = {
+    title: "Comparison",
+    years: [100, 200, 300, 400],
+    region: { bbox: [-1, -1, 5, 5] },
+    layout: { columns: 2 },
+  };
+  const data = { ...pack, polities: { ...pack.polities, 300: [a], 400: [b] } };
+  const { svg } = renderMapSvg(spec, data);
+  assert.match(svg, /id="frame"><rect x="0" y="0" width="599" height="399"/);
+  assert.match(svg, /translate\(601 401\)/);
+  assert.equal(svg.match(/<text /g).length, 4);
+  assert.doesNotMatch(svg, /Comparison|Borders:| km</);
+  const bare = renderMapSvg({ ...spec, layout: { yearBadge: false } }, data);
+  assert.doesNotMatch(bare.svg, /<text/);
+});

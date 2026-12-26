@@ -1,0 +1,46 @@
+specVersion: '0.2'
+title: Tang China & the Western Regions (750)
+year: 750
+theme: dark-presentation
+locale: en
+basemap: {preset: terrain-heavy}
+region:
+  bbox: [74, 20, 125, 51]
+layers:
+  highlight:
+  - {polity: Tang Dynasty}
+  - {polity: Tibetan Empire, role: rival}
+  - {polity: Uyghur Khaganate, role: secondary}
+  pins:
+  - id: capital
+    coords: [108.94, 34.26]
+    kind: capital
+    label: Chang'an
+  - coords: [112.45, 34.62]
+    kind: major-city
+    label: Luoyang
+  - id: oasis
+    coords: [94.66, 40.14]
+    kind: city
+    tier: 2
+    label: Dunhuang
+  - coords: [91.13, 29.65]
+    kind: city
+    label: Lhasa
+  - id: kucha
+    coords: [82.96, 41.72]
+    kind: town
+    tier: 3
+    label: Kucha
+  arrows:
+  - kind: trade
+    label: Silk Road
+    from: capital
+    waypoints:
+    - [103.8, 36.1]
+    - [100.45, 38.93]
+    - oasis
+    - [89.2, 42.9]
+    to: kucha
+    style: {width: 3}
+layout: {legend: false}

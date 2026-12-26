@@ -8,9 +8,9 @@ A deterministic, publication-grade historical map engine for humans and AI agent
 
 [Quickstart](#quickstart) · [Map spec](docs/SPEC.md) · [Reproduce the gallery](examples/framework-showcase/README.md) · [Data survey](docs/DATA_SURVEY.md)
 
-[![Tang China and the Western Regions in 750, with bilingual labels over dark relief](docs/assets/hero-tang-750-dark.png)](examples/framework-showcase/01-dark-bilingual-tang.yaml)
+[![Tang China and the Western Regions in 750, with English labels over dark relief](docs/assets/hero-tang-750-dark.png)](examples/showcase-en/tang-750-dark.yaml)
 
-**Tang China, 750** · [View the YAML](examples/framework-showcase/01-dark-bilingual-tang.yaml) · [Full resolution](docs/assets/hero-tang-750-dark.png)
+**Tang China, 750** · [View the YAML](examples/showcase-en/tang-750-dark.yaml) · [Full resolution](docs/assets/hero-tang-750-dark.png)
 
 ## Why CartoEra?
 
@@ -22,15 +22,15 @@ When a year is missing, CartoEra shows which year it used. Choose `timePolicy: s
 
 ## Gallery
 
-**Serbia through time** · Compare boundaries at a common scale. [Lecture examples](examples/serbia-lecture/)
+**Serbia & Yugoslavia, 1878–1995** · Compare four years at a common scale. The 1995 shading follows Cliopatria’s Serbia-Montenegro record and includes parts of Bosnia and Herzegovina. [YAML source](examples/showcase-en/serbia-evolution.yaml)
 
 ![A sequence of maps showing changes in Serbia and neighboring territories](docs/assets/hero-serbia-evolution.png)
 
-**Napoleon’s campaign, 1812** · Trace movement across a continent. [JSON source](examples/showcase/napoleon-1812.json)
+**Napoleon’s campaign, 1812** · Follow the schematic advance from Warsaw through Smolensk to Moscow. [YAML source](examples/showcase-en/napoleon-1812.yaml)
 
 ![Napoleon’s 1812 campaign with annotated routes and geographic context](docs/assets/hero-napoleon-1812.png)
 
-**Cartographic primitives** · Choose a symbol by meaning. [YAML source](examples/framework-showcase/03-primitives-gallery.yaml)
+**Cartographic primitives** · Explore 10 markers, 8 routes and 4 zone styles arranged for illustration over 1812 Europe. [YAML source](examples/showcase-en/primitives-gallery.yaml)
 
 ![Reference sheet for point symbols, route styles and zone treatments](docs/assets/hero-primitives-gallery.png)
 
