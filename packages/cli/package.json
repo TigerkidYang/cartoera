@@ -2,7 +2,25 @@
   "name": "@cartoera/cli",
   "version": "0.2.0",
   "type": "module",
-  "description": "Command-line interface for CartoEra historical map generation",
+  "description": "Validate CartoEra specs, query local data packs and export historical maps as SVG or PNG.",
+  "license": "MIT",
+  "homepage": "https://github.com/TigerkidYang/cartoera#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TigerkidYang/cartoera.git",
+    "directory": "packages/cli"
+  },
+  "bugs": {
+    "url": "https://github.com/TigerkidYang/cartoera/issues"
+  },
+  "keywords": [
+    "cartography",
+    "historical-maps",
+    "geospatial",
+    "cli",
+    "yaml",
+    "png"
+  ],
   "bin": {
     "cartoera": "./dist/index.js"
   },

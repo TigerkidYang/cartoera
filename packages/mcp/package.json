@@ -2,7 +2,25 @@
   "name": "@cartoera/mcp",
   "version": "0.2.0",
   "type": "module",
-  "description": "Model Context Protocol (MCP) server for AI-driven historical cartography with CartoEra",
+  "description": "Local Model Context Protocol server for querying historical geography and rendering CartoEra maps.",
+  "license": "MIT",
+  "homepage": "https://github.com/TigerkidYang/cartoera#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TigerkidYang/cartoera.git",
+    "directory": "packages/mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/TigerkidYang/cartoera/issues"
+  },
+  "keywords": [
+    "cartography",
+    "historical-maps",
+    "geospatial",
+    "mcp",
+    "mcp-server",
+    "ai-agents"
+  ],
   "bin": {
     "cartoera-mcp": "./dist/index.js"
   },

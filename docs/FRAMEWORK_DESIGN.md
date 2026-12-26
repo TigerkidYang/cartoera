@@ -1,59 +1,59 @@
-# CartoEra 框架架构与抽象设计
+# CartoEra framework design
 
-**状态**　设计提案，基线为 `main@4eee1c0`。下文接口和 YAML 是目标契约，当前可用性见第 9 节。文中 `demo/*` 与切片年份组合仅作测试夹具，不能据此推断数据覆盖或史实。
+**Design proposal based on `main@4eee1c0`.** Interfaces and YAML describe target contracts. Section 9 records the migration plan. See the [showcase guide](../examples/framework-showcase/README.md) for shipped v0.2 behavior. Treat demo/* IDs and slice years as fixtures only.
 
-**核心决策**　把一张地图分成可审阅的事实选择、可替换的视觉配方和一次性的画幅输入。一次查询生成可锁定的切片引用，一次编译生成带证据和布局的绘制计划。替换主题可以引起文字重新排版，不能改变年份、政权身份、路线节点或证据等级。下文用七节描述调研和六个单元，另列边界总图与迁移清单。
+Separate reviewable facts, replaceable visual recipes and per-map inputs. A query yields a lockable slice reference. Compilation produces a drawing plan with evidence and layout. A theme may reflow labels but must preserve dates, identities, route nodes and evidence grades.
 
-## 1. 行业参考与取舍
+## 1. Design precedents
 
-| 体系与一手资料 | 可验证的机制 | CartoEra 采用方式与应避免的做法 |
+|System|Mechanism|Application and limits|
 | --- | --- | --- |
-| Grammar of Graphics 的 [ggplot2 layer](https://ggplot2.tidyverse.org/reference/layer.html)、Vega-Lite [Mark](https://vega.github.io/vega-lite/docs/mark.html) 与 [Config](https://vega.github.io/vega-lite/docs/config.html) | layer 分开数据、映射和几何，可继承全局映射。mark 可简写为类型或展开为对象，config 提供跨图默认值 | 用 `kind: retreat` 同时选线、头和图例，展开时仅改宽度。不要让模型为每条路线复制完整绘制参数，也不要把事实推断藏在视觉编码中 |
-| MapLibre [Layers](https://maplibre.org/maplibre-style-spec/layers/)、[Expressions](https://maplibre.org/maplibre-style-spec/expressions/)、[Sprite](https://maplibre.org/maplibre-style-spec/sprite/) | source 可被多个有序图层引用。symbol 的 layout 处理图标与文字放置，paint 处理外观。图集索引让 `icon-image` 按名引用资源 | 同一拓扑生成面、边、标签，符号 ID 编译为 SVG defs。借用有限的 get、match、coalesce 语义，暂不开放任意表达式或自由重排证据层 |
-| Mermaid [Flowchart](https://mermaid.js.org/syntax/flowchart.html) 与 [Theming](https://mermaid.js.org/config/theming.html) | 节点 ID 与显示文字可分离，classDef 复用样式，base 主题可经 themeVariables 派生颜色 | 路线引用稳定点 ID，主题只传令牌。避免用第几条边作覆写键或把 CSS 选择器暴露给 AI |
-| QGIS [栅格渲染](https://docs.qgis.org/latest/en/docs/user_manual/working_with_raster/raster_properties.html) 与 [矢量渲染](https://docs.qgis.org/latest/en/docs/user_manual/working_with_vector/vector_properties.html)、[CartoCSS](https://cartocss.readthedocs.io/en/latest/styling_concepts.html) | hillshade 可设光照参数，categorized、graduated、rule-based 分别表达类别、分级和条件，CartoCSS 可按 zoom 分组 | 离线固定光照，运行期控制混合。城市种类与等级分开，按输出尺度选规则。避免把交互缩放级别或桌面工程文件当作印刷尺寸 |
-| 专业制图 [Axis Maps 视觉层级](https://www.axismaps.com/guide/visual-hierarchy) 与 [Natural Earth 分档数据](https://www.naturalearthdata.com/downloads/) | 对比和显著性组织阅读顺序，地理数据有 1:110m、1:50m、1:10m 三档 | 先保主角、事件和关键地名，再配低对比地形。共享弧统一化简，避免各面分别简化导致裂缝。数据档位不代表历史精度 |
+|Grammar of Graphics [ggplot2 layer](https://ggplot2.tidyverse.org/reference/layer.html), Vega-Lite [Mark](https://vega.github.io/vega-lite/docs/mark.html) and [Config](https://vega.github.io/vega-lite/docs/config.html)|Layers separate data, mappings and geometry and inherit global mappings. Marks expand from types to objects. Config supplies shared defaults|Use kind: retreat to select stroke, head and legend together. Override width alone. Avoid duplicated parameters and factual inference through encoding|
+|MapLibre [Layers](https://maplibre.org/maplibre-style-spec/layers/), [Expressions](https://maplibre.org/maplibre-style-spec/expressions/), [Sprite](https://maplibre.org/maplibre-style-spec/sprite/)|Ordered layers share sources. Symbol layout places text and icons, paint styles them and icon-image resolves named sprites|Derive faces, edges and labels from one topology. Compile symbol IDs to SVG defs. Limit expressions to get, match and coalesce semantics. Protect evidence order|
+|Mermaid [Flowchart](https://mermaid.js.org/syntax/flowchart.html) and [Theming](https://mermaid.js.org/config/theming.html)|Separate node IDs from text, reuse classDef and derive base colors with themeVariables|Reference stable pin IDs and pass tokens only. Avoid edge indices and agent-authored CSS|
+|QGIS [raster](https://docs.qgis.org/latest/en/docs/user_manual/working_with_raster/raster_properties.html) and [vector rendering](https://docs.qgis.org/latest/en/docs/user_manual/working_with_vector/vector_properties.html), [CartoCSS](https://cartocss.readthedocs.io/en/latest/styling_concepts.html)|Configurable hillshade lighting, categorized, graduated and rule-based styling, zoom groups|Fix lighting offline and blend at runtime. Separate city type and tier. Use output scale independently of zoom and desktop project files|
+|[Axis Maps visual hierarchy](https://www.axismaps.com/guide/visual-hierarchy) and [Natural Earth scales](https://www.naturalearthdata.com/downloads/)|Contrast directs attention. Data comes at 1:110m, 1:50m and 1:10m|Prioritize subjects, events and key names over subdued relief. Simplify shared arcs together to prevent cracks. Scale cannot establish historical accuracy|
 
-例如 MapLibre 可写 `["coalesce",["get","name:zh-Hans"],["get","name:zh"],["get","name"]]`。这些键是源数据约定，规范不保证存在，空串也不等同 null。导入时先清空白、映射语言键，再按有效期筛选。直接对现代瓦片做回退无法证明古名。
+MapLibre might use `["coalesce",["get","name:zh-Hans"],["get","name:zh"],["get","name"]]`. Sources may omit these keys. Empty strings differ from null. Trim whitespace, normalize language keys and filter by validity. Modern tiles cannot authenticate historical names.
 
-### 五条设计原则
+### Five design principles
 
-1. **语义优先，默认可见。** AI 只需写对象和关系，编译器可导出每个默认值及其来源。
-2. **身份、时间和证据独立于表现。** ID 负责引用，名称负责阅读。查无记录保持缺失，作者注入单独记账。
-3. **组合有边界。** 底图决定画什么，主题决定视觉尺度，样式决定画法。每个覆写字段只有一条优先链。
-4. **扩展是版本化的数据。** 新视觉资产通过可验证的描述符加入，实例不能上传脚本。新增几何算法须显式升级能力版本。
-5. **确定性结果可复查。** 锁定依赖、稳定排序、统一字体度量。机器收到路径和修复选项，读者看到不可隐藏的来源和不确定性。
+1. **Expose defaults.** Agents specify entities and relations. The compiler can explain every default and its origin.
+2. **Preserve identity, time and evidence.** Use IDs for references and names for display. Keep gaps visible and track author additions separately.
+3. **Define precedence.** Basemaps select content, themes set visual scales and styles specify drawing rules. Give each override one resolution order.
+4. **Version extensions.** Validate descriptors, reject scripts in instances and version new geometry capabilities explicitly.
+5. **Make output auditable.** Pin dependencies, sort stably and standardize font metrics. Provide paths and fixes to machines. Always expose provenance and uncertainty to readers.
 
-## 2. 框架边界与资产归属
+## 2. Framework boundaries and ownership
 
 ```text
-构建期 data/   原始数据 → 校勘、拓扑化、分档、地名索引 → 带版本清单的静态包
-                                    ↓ 宿主选择并装载
-Web / CLI / MCP   YAML 或 JSON → 实例 Spec      内置资产 + 已注册扩展 → 冻结快照
-                                  ↓                         ↓
-@cartoera/core     解析版本 → 规范化 → 校验引用 ←──────────────┘
+Build in data/    Sources → review → topology → detail levels and name index → versioned static packs
+                             ↓ Host selects and loads
+Web / CLI / MCP   YAML or JSON → Spec                 Built-ins + extensions → frozen snapshot
                                   ↓
-                   Query → 锁定切片 → 取几何与名称 ─┐
-                   Inject → 校验作者几何与来源 ─────┴→ 分画幅事实集
-                                                        ↓
-                   投影与分档 → 语义配方与令牌 → 排版 → RenderPlan → SVG
-                         各阶段 ─────────────→ diagnostics + 来源脚注
-宿主                展示 / 保存 SVG / CLI 转 PNG / MCP 返回修订建议
+@cartoera/core    Read version → normalize → validate references ← snapshot
+                                  ↓
+                  Query → lock slice → fetch geometry and names ─┐
+                  Inject → validate geometry and sources ────────┴→ facts per panel
+                                  ↓
+                  Project and select detail → recipes and tokens → layout → RenderPlan → SVG
+                  All stages → diagnostics and source notes
+Host              Display or save SVG, export PNG via CLI, return revision suggestions via MCP
 ```
 
-| 领域 | 框架内置资产 Built-in | 可插拔资产 Packs | 实例输入 Spec |
+|Domain|Built-ins|Packs|Spec|
 | --- | --- | --- | --- |
-| 底图 | 图层顺序、投影和 LOD 选择、四个预设 | 新预设与物理数据包 | preset、开关、阈值、古岸线引用 |
-| 数据 | 查询协议、吸附排序、拓扑解码 | 边界切片、索引、来源与许可 | 时间、范围、优先源、锁 |
-| 语言 | 回退算法、双语排版、限定词 | 有效期名表、译名、字体度量 | locale、languages、label |
-| 原语 | 面、点、线、区的语义及几何算法 | 符号、路线配方、纹理 | 对象、端点、途经点、作者估算 |
-| 样式 | 令牌结构、三套主题、证据保护 | 主题与受限矢量描述符 | theme、paletteSlot、style |
-| 版面 | 插槽、避让器、比较网格 | 主题间距与字号，未来的槽位模板 | 标题、图例位置、列数 |
-| 诊断 | 代码、严重度、路径、出处 | 包声明覆盖、精度与署名 | 可修订的字段，不能关闭事实警告 |
+|Basemap|Layer order, projection, LOD, four presets|Presets and physical data|Preset, switches, thresholds, paleocoast references|
+|Data|Query protocol, snap order, topology decoding|Slices, indices, sources and licenses|Dates, extent, source preference, locks|
+|Language|Fallback, bilingual layout, qualifiers|Dated names, translations, font metrics|locale, languages, label|
+|Primitives|Area, point, line and zone semantics and geometry|Symbols, route recipes, patterns|Objects, endpoints, waypoints and estimates|
+|Style|Token schema, three themes and evidence safeguards|Themes and constrained vector descriptors|theme, paletteSlot, style|
+|Layout|Slots, collision handling, comparison grid|Spacing, type sizes and future slot templates|Title, legend position and columns|
+|Diagnostics|Codes, severity, paths, provenance|Coverage, precision and credits|Editable fields. Factual warnings remain mandatory|
 
-宿主负责解析 YAML、网络、缓存、文件和字体装载。核心仅接受普通值和注入的异步 provider。查询结束后，`compile(resolved, snapshot, metrics) → RenderPlan` 与 `emitSvg(plan) → string` 均同步纯计算。计划保存面板投影参数、裁切框、有序图元、文字框、图例样本和证据引用。图例与正文共享已解析样式。禁止序列化 provider、函数和运行环境路径。
+Hosts parse YAML and manage networking, caches, files and fonts. Core receives plain values and an injected asynchronous provider. After queries, `compile(resolved, snapshot, metrics) → RenderPlan` and `emitSvg(plan) → string` are pure synchronous functions. Plans hold panel projections, clips, ordered marks, text boxes, legend samples and evidence references. Legends reuse resolved map styles. Never serialize providers, functions or environment paths.
 
-## 3. 单元一 · 底图与自然地理
+## 3. Unit 1 — Basemaps and physical geography
 
 ```ts
 type Id = string
@@ -77,12 +77,12 @@ type Basemap = Partial<Omit<Physical, "relief" | "rivers">> & {
 }
 ```
 
-| preset | 陆、海、岸 | relief 类型及强度 | 河流最大等级 | 湖、经纬网 |
+|Preset|Land, sea, coast|Relief and intensity|Max river rank|Lakes, graticule|
 | --- | --- | --- | --- | --- |
-| physical-atlas（默认） | 全开 | hillshade 0.22 | 2 | 开、关 |
-| clean-minimal | 全开 | 关 | 关 | 关、关 |
-| terrain-heavy | 全开 | hypsometric 0.55 | 4 | 开、关 |
-| monochrome-print | 陆、岸 | contour 0.30 | 2 | 开、开 |
+|physical-atlas (default)|All|hillshade 0.22|2|On, off|
+|clean-minimal|All|Off|Off|Off, off|
+|terrain-heavy|All|hypsometric 0.55|4|On, off|
+|monochrome-print|Land, coast|contour 0.30|2|On, on|
 
 ```yaml
 theme: dark-presentation
@@ -93,16 +93,16 @@ basemap:
   paleoCoastline: { pack: demo/coasts, slice: c1, mode: overlay }
 ```
 
-预设只保存完整 Physical 值。关停填色仍保留裁切掩膜，`monochrome-print` 只选便于印刷的图层，纯灰度由主题提供。河流导入时统一为 1 最重要，保留 rank ≤ maxRank 的正整数等级。强度 [0,1] 乘主题混合系数，0 不生成图元。晕渲使用离线分级明暗面，分层设色使用高程带，等高线使用带高程的线，运行期不解 DEM。缺可选资源跳过并报 `LAYER_UNAVAILABLE`，显式要求的古岸线缺失则失败。
+Presets store complete Physical values. Keep clip masks even when fills are off. monochrome-print selects printable layers. The theme provides grayscale. Normalize positive river ranks with 1 most important and retain rank ≤ maxRank. Multiply intensity [0,1] by theme gain and omit zero marks. Use offline tonal surfaces, elevation bands and attributed contours. Never decode DEMs at runtime. Skip optional missing assets with LAYER_UNAVAILABLE and fail on missing explicitly requested paleocoasts.
 
-**组合顺序**　海 → 陆 → 地形 → 经纬网 → 政权填色 → 区域纹理 → 河湖 → 岸线 → 边界 → 路线 → 点 → 标签 → 图饰。古岸线 overlay 在现代岸线上方用区别线型和年代图例。replace 必须有完整同期陆海掩膜，更新岸线和水陆裁切，禁止据此重写政权几何。现代水系与古岸线冲突时标出参考期并警告。
+**Stack from bottom to top.** Sea → land → relief → graticule → polity fills → zone patterns → rivers and lakes → coast → boundaries → routes → pins → labels → furniture. Overlay paleocoasts above modern shores with distinct strokes and dated keys. Replacement requires complete contemporary masks and updates coastline and clipping only. Preserve polity geometry. Date and flag conflicting modern waters.
 
-**尺度**　先以低精度范围求视窗，再按中心局部 km/px 选档，建议 ≥10、≥2、其余分别取 110m、50m、10m（分母以百万计）。缺档记录实际档位，不插值伪造细节。离线对共享弧一次化简并保留连接点。全球默认 Natural Earth，区域用按中心及纬度跨度配置的 Albers，极区用极地 Lambert 等面积，不提供高纬 Mercator。跨日界线先按视窗中心展开再切割投影。
+**Scale.** Fit coarse extents first. At center resolution ≥10, ≥2 or below 2 km/px select 110m, 50m or 10m respectively (million denominators). Record actual fallback detail without interpolation. Simplify shared arcs once offline and retain junctions. Default to Natural Earth globally, Albers tuned to center and latitude span regionally and polar Lambert equal-area at the poles. Exclude high-latitude Mercator. Unwrap around viewport center before splitting and projecting antimeridian crossings.
 
 
-## 4. 单元二 · 时间、数据与边界
+## 4. Unit 2 — Time, data and boundaries
 
-坐标遵循 [RFC 7946](https://www.rfc-editor.org/rfc/rfc7946) 的 WGS84 十进制度，经度在前，有限值范围 ±180、±90。bbox 南小于北，西大于东表示跨日界线。TopoJSON 变换解码后进入此坐标系。时间统一按前推公历处理，历史纪年 -1 后接 1，无 0 年。内部将负年加一转天文年计算闰日和距离，不依赖 JS Date。日期用带可选负号、至少四位年的字符串，如 `"-0221-03-01"`。导入其他历法须记录原历、换算依据和精度。
+Use [RFC 7946](https://www.rfc-editor.org/rfc/rfc7946) WGS84 decimal degrees, longitude first, finite within ±180 and ±90. South must precede north. West greater than east crosses the antimeridian. Decode TopoJSON transforms first. Use the proleptic Gregorian calendar with -1 followed by 1. Add one to negative years internally for astronomical leap and distance arithmetic without JS Date. Dates use optional minus and at least four year digits, e.g. `"-0221-03-01"`. Record original calendar, conversion basis and precision.
 
 ```ts
 type Time = { year: number, date?: never, years?: never }
@@ -121,7 +121,7 @@ interface Source {
 interface Slice {
   id: Id
   at: Instant
-  valid?: [string, string]  // 已有证据支持的半开日期区间
+  valid?: [string, string]  // Evidence-backed half-open date interval
   coverage: BBox
   source: Source
   contentId: string
@@ -171,15 +171,15 @@ region: { bbox: [100, 25, 122, 42] }
 layout: { mode: comparison, columns: 3 }
 ```
 
-### 同一个选择器供查询与绘制使用
+### One selector for queries and rendering
 
-1. 每个时间单独求解，years 保持作者顺序，拒绝重复、零、分数与非法日期。按能力、覆盖和可用资源过滤。sources 是有序包 ID 白名单，省略按注册快照中的固定默认表。默认每画幅一套完整政治底图，禁止为缺失政权无提示拼接异年切片。fit 先查各候选的名称索引求范围，再确认覆盖。无完整覆盖返回 coverage。
-2. 年请求匹配同年年片，日请求匹配同日日期片，有效区间覆盖整个请求也算匹配。年片不能证明某日状态。把年视为全年日期区间，距离取两个区间最近日差，交叠为 0，仍保留精度不符标记。strict 仅保留匹配项。snap 默认按「匹配优先、日差、源顺位、较早参考日、切片 ID」升序。preferSource 把源顺位提至首位，源内执行 snap。稳定 ID 按码点比较。
-3. 例如 1913 请求，A 仅有 1900，B 有 1912。优先表 [A,B] 下 snap 取 B，preferSource 取 A，strict 缺失。若 B 有 1913 年片，日请求 `"1913-06-01"` 仍需标记粒度降级。永远不在两片之间插值国界。
-4. 返回真实 selection，未匹配时 snapped 为 true。图角逐格并列请求时间与 `Borders: ~1912 (B)`，匹配时去掉波浪号，另记版本、许可署名、几何精度。时间精确不意味着线位精确。无边界时不填 resolvedYear，显式政治图失败，纯点线图可注明未载入边界。
-5. 锁按请求时间与能力分组，校验包版本、内容标识、覆盖和策略，失效报 lockMismatch，不能重选。load 仅接受该选择下的资源，解码前校验格式、对象 ID 与弧索引。地名库可独立选源并记录自己的 selection，不继承边界吸附年。
+1. Resolve each request independently in author order. Reject duplicates, zero, fractional years and invalid dates. Filter capabilities, coverage and resources. sources is an ordered pack allowlist defaulting to the frozen registry order. Use one complete political layer per panel. Never silently splice years. For fit, search each candidate name index before verifying extent. Return coverage if none covers it.
+2. Match years to annual slices, days to daily slices, or either to a validity interval covering the whole request. Annual data cannot prove a day. Measure closest day distance between intervals, treating years as full intervals. Overlaps score 0 but retain precision mismatches. strict keeps matches only. Default snap orders by match first, day distance, source rank, earlier reference date and slice ID by code point. preferSource moves source rank first and snaps within source.
+3. For 1913 with [A,B], A offering 1900 and B offering 1912, snap picks B, preferSource picks A and strict reports missing. Even a 1913 annual B slice requires a downgrade for "1913-06-01". Never interpolate borders.
+4. Return actual selection and set snapped on mismatch. Display request beside `Borders: ~1912 (B)` per panel. Remove the tilde for matches. Record version, license, credit and spatial precision independently of temporal precision. Omit resolvedYear without borders. Fail explicit political maps and allow point or line maps with a missing-border note.
+5. Group locks by request and capability. Check version, content ID, coverage and policy. Return lockMismatch without reselection. load accepts selected assets only. Check format, object IDs and arc indices before decoding. Gazetteers record independent selections at the requested date.
 
-**Query → Spec → Render**　MCP 兼容 `list_polities(year, region?)`、`resolve_place(name, year?)`，增加接受 Query 的对象形式。无年份查地名只做索引检索，不认定同期。多义返回候选与来源供消歧。查询成功把稳定的包限定 ID 写入 highlight、fit 或 place，selection 的四个锁字段写入 locks。绘制复用同一选择器复核 ID。缺失返回 found:false，不能把模型猜测写回库。作者可另传带坐标的 pin 或估算 zone，来源标为 injected，不进入任何后续查询索引。
+**Query → Spec → Render.** Retain MCP list_polities(year, region?) and resolve_place(name, year?) and add Query objects. Undated lookup establishes index matches only. Return ambiguous candidates with sources. Write stable pack-qualified IDs into highlight, fit or place and four selection lock fields into locks. Recheck IDs through the same selector. Return found:false on misses. Keep injected coordinate pins and estimated zones out of subsequent indices.
 
 ```yaml
 date: "1913-06-01"
@@ -189,10 +189,10 @@ locks:
 region: { fit: [demo/atlas/p1] }
 ```
 
-## 5. 单元三 · 多语言与古今地名
+## 5. Unit 3 — Multilingual and historical names
 
 ```ts
-type Lang = string  // 校验 BCP 47
+type Lang = string  // Validate BCP 47
 type LocaleSpec = { locale?: Lang, languages?: never }
   | { locale: "bilingual", languages: [Lang, Lang] }
 type Label = string | Record<Lang, string>
@@ -220,32 +220,32 @@ layers:
   pins:
     - id: bg
       place: demo/gazetteer/bg
-      label: { zh-Hant: 貝爾格勒 }
+      label: { zh-Hant: "\u8C9D\u723E\u683C\u52D2" }
 ```
 
-单语默认 en，首批支持 zh-Hans、zh-Hant、en。按 [BCP 47](https://www.rfc-editor.org/rfc/rfc5646) 校验，bilingual 是保留模式，必须给两个不同的语言。运行时补足 TS 的 string 无法排除保留字的问题。名称身份依附稳定实体 ID，别名用于查找，显示文字不参与关联。
+Default to en with initial zh-Hans, zh-Hant and en support. Validate [BCP 47](https://www.rfc-editor.org/rfc/rfc5646) at runtime. Reserve bilingual as a mode requiring two distinct languages since TS string cannot exclude it. Associate names by entity ID. Search aliases and never join on display text.
 
-| 顺位 | 每种语言独立执行 | 输出约束 |
+|Rank|Resolve independently per language|Constraints|
 | --- | --- | --- |
-| 1 | 显式 label，字符串替代整块，字典只替代命中的行 | 记 author，不提升为考证名 |
-| 2 | period 的 valid 覆盖请求时间，先精确语言再同文字系统父标签 | 不以吸附年替代请求年。没有有效期不能进入此级 |
-| 3 | 同一实体的 modern 译名 | 加“今称”或 “modern” 限定，有同期原文时并列，如 `原文（今称 X）` |
-| 4 | 可用原文，优先同期，未知年代标明“年代未详” | 已知异期名不能充作同期原文。全缺则隐藏并报 NAME_MISSING |
+|1|Explicit label string replaces the block, dictionary replaces matching lines|Record author provenance without upgrading evidence|
+|2|period valid throughout request, exact language before same-script parent|Use requested date. Require a validity interval|
+|3|modern translation for the same entity|Qualify as modern alongside contemporary original when available, e.g. Original (modern X)|
+|4|Available original, contemporary first, flag unknown date|Exclude known anachronisms as contemporary evidence. Hide and report NAME_MISSING if empty|
 
-同级按 preferred 优先、源顺位、文本码点排序，冲突保留候选警告。禁止靠邻近坐标推断古今同城，禁止无来源的简繁互转。双语主行在上，副行字号 0.8 倍，重复文本只绘一次，两行共用碰撞框。缺字按主题字体序列查度量，仍缺报 GLYPH_MISSING。避让宁可移动整块也不删除“今称”。所有回退输出 featureId、请求语言、实际语言和 basis。
+Break ties by preferred flag, source order and text code points. Warn with conflicting candidates. Never infer identity by proximity or convert scripts without evidence. Place primary above secondary at 0.8× primary size. Deduplicate identical text and share a collision box. Try theme font metrics in order, then report GLYPH_MISSING. Move whole blocks and keep modern qualifiers. Report featureId, requested and actual languages and basis for every fallback.
 
-## 6. 单元四 · 制图原语与样式库
+## 6. Unit 4 — Cartographic primitives and styles
 
-### 6.1 政权与边界
+### 6.1 Polities and boundaries
 
 ```ts
 type Role = "primary" | "secondary" | "ally" | "rival" | "vassal" | "context"
-type Color = string // 实例只接受 #RRGGBB
+type Color = string // Instances accept #RRGGBB only
 interface Feature {
   id?: Id
   label?: Label
   note?: string
-  when?: number[]  // comparison 中按请求年筛选
+  when?: number[]  // Filter comparison panels by requested year
 }
 interface Highlight extends Feature {
   polity: Id
@@ -255,13 +255,13 @@ interface Highlight extends Feature {
 }
 ```
 
-primary 为主角高强调，secondary 为次重点，ally 用协调色，rival 用对比色，vassal 使用低明度差变体，context 用中性背景。显式高亮默认 primary，未选中为 context。role 仅是本图叙事关系，不能推导外交事实。
+primary emphasizes the subject, secondary adds lesser emphasis, ally harmonizes, rival contrasts, vassal uses a small lightness shift and context stays neutral. Highlights default to primary and other features to context. Roles describe narrative emphasis only.
 
-在全部面板取 ID 并集，先固定显式槽（从 0 起），再按角色表顺序和 ID 排序，从主题角色首选槽开始循环选未被相邻面占用的槽。相邻指共享非零长度弧。显式同槽冲突警告，越界报错，耗尽时加区别纹理并报 PALETTE_EXHAUSTED。跨格同 ID 锁同槽，实例 fill 优先并同步图例。
+Union IDs across panels. Reserve explicit zero-based slots first. Sort by role order and ID, cycling from the preferred slot past colors used by neighbors sharing positive-length arcs. Warn on explicit conflicts and fail out-of-range slots. On exhaustion add distinguishing patterns and PALETTE_EXHAUSTED. Lock each ID across panels. Explicit fill overrides both map and legend.
 
-共享边只描一次，取两侧和边段元数据中最保守等级。exact 实线，approximate 用 5/3 虚线，disputed 用 6/2/1/2 点划线与争议纹理，未知按 approximate 并警告。吸附导致相对目标年代不精确时至少虚线，保留原始等级和降级原因。禁止覆写成实线或零宽。
+Draw each shared edge once using the most conservative grade from both sides and segment metadata. Use solid for exact, 5/3 dashes for approximate and 6/2/1/2 dash-dot with pattern for disputed. Warn and treat unknown as approximate. Snapping requires at least dashed uncertainty when dates differ. Preserve original grade and downgrade reason. Reject solid or zero-width overrides that erase evidence.
 
-### 6.2 城市与事件点
+### 6.2 Cities and events
 
 ```ts
 type PinKind = "capital" | "major-city" | "city" | "town" | "battle"
@@ -273,15 +273,15 @@ type Pin = Feature & ({ place: Id, coords?: never } | { coords: LonLat, place?: 
 }
 ```
 
-| 注册键 | 符号轮廓 | 默认 tier |
+|Registry key|Silhouette|Default tier|
 | --- | --- | --- |
-| capital / major-city | 双圈实心 / 单圈实心 | 1 / 1 |
-| city / town | 实心圆 / 空心小圆 | 2 / 3 |
-| battle / treaty | 交叉双线 / 方形印记 | 1 / 2 |
-| religious / port | 中性菱形 / 锚 | 2 / 2 |
-| ruin / pass | 断边方框 / 对向山口 | 3 / 2 |
+|capital / major-city|Filled double ring / filled single ring|1 / 1|
+|city / town|Solid circle / small open circle|2 / 3|
+|battle / treaty|Crossed strokes / square seal|1 / 2|
+|religious / port|Neutral diamond / anchor|2 / 2|
+|ruin / pass|Broken square / facing slopes|3 / 2|
 
-默认 city。tier 1、2、3 的基准直径 12、9、6 SVG 用户单位，避让优先权 300、200、100。最终直径取 style.size 或基准乘主题倍率。offset 只移标签，不移坐标。点位 ID 被引用时必须显式且画幅内唯一。注入坐标不自动声称该地在当时存在。
+Default to city. Tiers 1, 2, 3 use diameters 12, 9, 6 SVG units and priorities 300, 200, 100. Use style.size or base diameter times theme multiplier. Offset labels only. Referenced IDs must be explicit and unique within a panel. Coordinates alone establish no historical presence.
 
 ```yaml
 layers:
@@ -289,12 +289,12 @@ layers:
     - { polity: demo/atlas/p1, role: primary, paletteSlot: 0 }
     - { polity: demo/atlas/p2, role: ally, style: { opacity: 0.6 } }
   pins:
-    - { id: a, coords: [20.45, 44.81], kind: capital, label: 贝尔格莱德 }
+    - { id: a, coords: [20.45, 44.81], kind: capital, label: Belgrade }
     - { id: b, place: demo/gazetteer/b, kind: port, tier: 1 }
 ```
 
 
-### 6.3 路线与箭头
+### 6.3 Routes and arrows
 
 ```ts
 type Endpoint = LonLat | { pin: Id } | { place: Id } | { name: string }
@@ -319,18 +319,18 @@ interface Route extends Feature {
 }
 ```
 
-下表是注册表初值。宽、虚实序列、净距和文字偏移均为 viewBox 单位，实线对应空数组。labelAt 默认 0.5。端点净距在符号外缘之外另计。
+Initial registry values use viewBox units for width, dash array, gap beyond the symbol edge and label offset. Solid means an empty array. labelAt defaults to 0.5.
 
-| kind | 宽 / 虚实 | 头型及装饰 | 曲率 | 净距 / 字偏移 |
+|kind|Width / dash|Head and decoration|Curvature|Gap / offset|
 | --- | --- | --- | --- | --- |
-| campaign（默认） | 3 / 实 | triangle | 0.12 | 4 / 6 |
+|campaign (default)|3 / solid|triangle|0.12|4 / 6|
 | retreat | 2 / 6,4 | open | -0.12 | 4 / 5 |
-| migration | 4 / 实 | broad | 0.18 | 5 / 7 |
+|migration|4 / solid|broad|0.18|5 / 7|
 | trade | 2 / 2,3 | open | 0.08 | 3 / 5 |
 | maritime | 2 / 8,3,2,3 | open | 0.20 | 4 / 5 |
-| blocked | 3 / 实 | bar，止于阻断点之前 | 0.05 | 8 / 6 |
-| expansion | 6 / 实 | broad，taper 渐宽 | 0.10 | 6 / 8 |
-| rail | 1.5 / 实 | none，ties 每 6 单位短枕线 | 0 | 3 / 5 |
+|blocked|3 / solid|bar before obstruction|0.05|8 / 6|
+|expansion|6 / solid|broad, widening taper|0.10|6 / 8|
+|rail|1.5 / solid|none, ties every 6 units|0|3 / 5|
 
 ```yaml
 layers:
@@ -341,16 +341,16 @@ layers:
       to: { name: Alexandria }
       waypoints: [[16, 36], [23, 34]]
       kind: maritime
-      label: 示意航线
+      label: Illustrative sea route
       style: { curvature: 0.08, labelAt: 0.6 }
 ```
 
-1. 按 from、waypoints、to 顺序解析。裸地名经 resolvePlace 消歧，任一失败整条跳过并报错，禁止跨过缺失途经点。无节点自动寻路，maritime 不保证避陆，rail 不证明存在铁路。图例标明示意路径。
-2. 日界线切分后逐段投影。端点为 P、Q，控制点为中点加 `curvature × rotate90(Q−P)`，屏幕 y 向下，曲率限 [-0.5,0.5]。逐段二次 Bézier 穿过节点，零曲率为折线。合并连续重复点，全重合报 ROUTE_ZERO_LENGTH。
-3. 按弧长裁去两端符号包围半径、光晕和 gap。箭头尖端落在裁后终点，按切向定向，头长默认 3 倍线宽。blocked 的 to 为阻断位置，末端垂直短杠，不延伸过障碍。裁切出画的端点不补箭头。过短先缩头至 1.5 倍线宽，仍不足则报 ROUTE_TOO_SHORT，不能反向绘制。
-4. labelAt 取可见最长连续段弧长比例 [0,1]，尝试指定位置、0.35、0.65 和两侧偏移。SVG textPath 必要时反转文字基线保持正读，路线方向不变。放不下转引线，仍冲突报 LABEL_COLLISION。blocked 不能改成穿透箭头，语义约束在配方解析后复查。
+1. Resolve from, waypoints and to in order. Disambiguate bare names with resolvePlace. Skip the entire route with an error on any failure. No automatic routing. Maritime paths may cross land and rail styling proves no railway. Identify schematic routes in the legend.
+2. Split antimeridian crossings before projection. For P and Q use midpoint plus `curvature × rotate90(Q−P)` as quadratic Bezier control, with screen y downward and curvature in [-0.5,0.5]. Zero gives a polyline. Merge consecutive duplicates and report ROUTE_ZERO_LENGTH if all coincide.
+3. Trim symbol radius, halo and gap by arc length. Place the tangent-aligned tip at the trimmed end with default length 3× width. End blocked routes before the obstacle at to with a perpendicular bar. Omit heads at clipped endpoints. Shrink short heads to 1.5× width before reporting ROUTE_TOO_SHORT. Never reverse direction.
+4. Interpret labelAt in [0,1] along the longest continuous visible segment. Try the requested fraction, 0.35, 0.65 and offsets on both sides. Reverse only the SVG textPath baseline for readability. Try a leader before LABEL_COLLISION. Recheck semantic constraints after recipe resolution, especially blocked endpoints.
 
-### 6.4 区域与纹理
+### 6.4 Zones and patterns
 
 ```ts
 type Zone = Feature & (
@@ -367,28 +367,28 @@ interface Pattern {
 }
 ```
 
-| kind | 默认注册项与参数（角度、间距、笔宽） | 轮廓 |
+|kind|Default pattern, angle/spacing/width|Outline|
 | --- | --- | --- |
-| disputed | cross-45，cross 45/8/1 | 点划线 |
-| sphere | sparse-dot，dot 0/9/1.5 | 长虚线 |
-| occupied | diagonal，stripe 45/6/1 | 短虚线 |
-| region-label | 无，沿 axis 排字 | 无面、无行政含义 |
+|disputed|cross-45, cross 45/8/1|Dash-dot|
+|sphere|sparse-dot, dot 0/9/1.5|Long dash|
+|occupied|diagonal, stripe 45/6/1|Short dash|
+|region-label|None, text along axis|No polygon or administrative claim|
 
 ```yaml
 layers:
   zones:
     - kind: sphere
       polygon: [[10, 40], [12, 40], [11, 42], [10, 40]]
-      label: 估算范围
+      label: Estimated extent
       style: { pattern: diagonal }
     - kind: region-label
       axis: [[19.1, 45.4], [20.8, 45.5]]
-      label: 伏伊伏丁那平原
+      label: Vojvodina Plain
 ```
 
-面至少三个不同顶点，闭环、非零面积、无自交，跨日界线先展开检查。v0.2 限单外环。纹理以 `<pattern patternUnits="userSpaceOnUse">` 注册，按面板、配方和颜色稳定去重，局部引用。间距必须大于笔宽，估算面永远保留非实线轮廓和图例。region-label 复用路线文字基线，可用于河西走廊等狭长区域。
+Require three distinct vertices, closure, positive absolute area and no self-intersection after unwrapping. Limit v0.2 to one exterior ring. Register local `<pattern patternUnits="userSpaceOnUse">` definitions deduplicated by panel, recipe and color. Spacing must exceed stroke width. Keep nonsolid outlines and legends for estimates. region-label reuses route baselines for elongated areas such as the Hexi Corridor.
 
-### 6.5 版面插槽与碰撞
+### 6.5 Layout slots and collisions
 
 ```ts
 interface Layout {
@@ -403,8 +403,8 @@ interface Layout {
 ```
 
 ```yaml
-title: 巴尔干半岛
-subtitle: 同一范围的边界对照
+title: Balkan Peninsula
+subtitle: Borders at a common extent
 years: [1878, 1913]
 region: { bbox: [15, 39, 29, 48] }
 layout:
@@ -413,16 +413,16 @@ layout:
   legend: outside
   scaleBar: true
   northArrow: true
-  notes: [各格边界参考期见图角]
+  notes: [See each panel for boundary dates]
 ```
 
-先量标题、副标题、年代徽章与底部署名，再划分等大地图框。years 默认 comparison，列数默认向上取整的平方根，按行填充，共用范围并集、投影、尺度和色槽。每格重新解析地名与出现条件，不复制前格缺失的政权。比例尺按实际放置点反投影量距，取 1/2/5 × 10 的整数次幂，指北针按局地真北切线，极点或不可逆位置隐藏并提醒。
+Measure title, subtitle, year badge and footer credits before dividing equal frames. years defaults to comparison with ceil(sqrt(count)) columns in row order. Share extent union, projection, scale and slots. Resolve names and conditions per panel without copying missing polities. Invert at scale placement and choose 1/2/5 × integer powers of 10. Use the local true north tangent and warn when hiding the compass at poles or noninvertible positions.
 
-图例 auto 按右下、左下、右上、左上试放，避开主角、路线和保留框。都失败时外置右栏并重新 fit 一次，比较图共享外栏。off 仍保留必要的争议说明和署名。文字按必显项、tier 权重、稳定 ID 顺序试八方位，比较重叠面积、越界、引线长度，固定顺序破平局。先舍低级背景文字，主角未放下则报告阻塞终稿。禁止通过无限缩字或裁掉脚注解决溢出。
+Try auto legend bottom right, bottom left, top right and top left, avoiding subjects, routes and reserved boxes. Otherwise refit once with an external right column shared across comparisons. Keep dispute keys and credits even when off. Try eight directions by mandatory status, tier and stable ID. Score overlap area, overflow and leader length with fixed ties. Drop minor context first. Block final output for unplaced subjects. Never shrink indefinitely or clip footnotes.
 
-## 7. 单元五 · 主题与设计令牌
+## 7. Unit 5 — Themes and design tokens
 
-以下是合并后的必填结构。令牌仅控制渲染参数，语义预设引用其键。字体用已登记的资源 ID，字号、距离、描边均为正的 SVG 用户单位，透明度和混合系数在 [0,1]，间距允许 0。
+Required structure after merging follows. Semantic presets reference rendering tokens by key. Use registered font IDs and positive SVG units for sizes, distances and strokes. Spacing may be zero. Opacity and blend coefficients lie in [0,1].
 
 ```ts
 type TextRole = "title" | "subtitle" | "badge" | "polity" | "place"
@@ -455,9 +455,9 @@ type Patch<T> = T extends readonly unknown[] ? T :
 type Theme = { tokens: Tokens } | { extends: Id, tokens: Patch<Tokens> }
 ```
 
-**合并规则**　父主题 → 子主题 → 语义配方读取令牌 → 显式 style.preset 或 symbol/pattern → 实例 style 字段 → 证据与可读性校验。对象按键递归，数组整体替换，省略继承，拒绝 null、未知键、循环继承和未解析引用。先乘主题倍率再应用实例绝对值。检查色槽索引、字体覆盖、高程断点严格递增、文字与实际底色对比。暗色与浅色分别测试，混合在独立地形组完成，输出端不支持混合时按指定背景预合成色带并报告降级。
+**Resolution order.** Parent → child → semantic recipe reads tokens → explicit style.preset or symbol/pattern → instance style → evidence and readability checks. Merge objects recursively, replace arrays and inherit omissions. Reject null, unknown keys, cycles and unresolved references. Apply multipliers before absolute overrides. Check slots, glyph coverage, strictly increasing elevation breaks and contrast against actual backgrounds. Test light and dark separately. Isolate terrain blending. Precompose ramps against the specified background and report degraded output when blending is unavailable.
 
-仅新增一份 JSON 的示例，假设父主题已在同一快照锁定。TS 包也只导出等价常量。
+This JSON assumes a locked parent in the same snapshot. TypeScript packages export equivalent constants only.
 
 ```json
 {
@@ -482,19 +482,19 @@ theme: studio/parchment
 basemap: { preset: clean-minimal }
 ```
 
-| 风格目标 | 父主题 | 新包应调的关键字段 |
+|Goal|Parent|Key adjustments|
 | --- | --- | --- |
-| 羊皮纸古图 | editorial-atlas | 暖纸、棕墨、衬线字、柔和正片叠底 |
-| 《经济学人》式简报 | editorial-brief | 灰白底、红色主槽、无衬线窄字阶、降低地形 gain |
-| 暗色演示 | dark-presentation | 深海色、浅色文字、深光晕、screen 混合、增大符号 |
-| 黑白学术印刷 | editorial-atlas | 全色板和色带转离散灰阶、加粗细线、扩大纹理间距，配合印刷底图 |
+|Parchment|editorial-atlas|Warm paper, brown ink, serif type and subtle multiply|
+|Economist-style briefing|editorial-brief|Off-white, red primary slot, compact sans scale and lower relief gain|
+|Dark presentation|dark-presentation|Deep ocean, light text, dark halos, screen blending and larger symbols|
+|Monochrome academic print|editorial-atlas|Discrete grayscale palettes and ramps, heavier hairlines, wider patterns and print basemap|
 
-上述变化均复用现有图元。新增纸张噪声算法、全新投影或新的复杂文字整形器需另立能力契约，不允许在主题里塞执行代码。
+Reuse existing marks. Paper noise algorithms, projections and complex text shapers require new capability contracts. Themes cannot execute code.
 
 
-## 8. 单元六 · 注册表与 AI 契约
+## 8. Unit 6 — Registry and agent contract
 
-### 8.1 一次注册，按快照编译
+### 8.1 Register once and compile against snapshots
 
 ```ts
 interface SymbolDef {
@@ -539,38 +539,38 @@ type SpecV2 = Time & LocaleSpec & {
 }
 ```
 
-- 内置短名保留，第三方用 `publisher/name`。同类型同 ID 在同一快照只允许一个精确版本。包清单列依赖版本，先整体检查 API 主版本、依赖图、数据清单与资产范围，再原子注册。data 的 id/version 必须与外层一致，宿主按它绑定 provider。
-- freeze 深复制并冻结，按 type/id 导出版本清单。每个渲染任务独立持有快照，禁止全局热修改。SymbolDef 仅接收通过 SVG 路径语法和数值预算检查的 d，禁止任意 XML、脚本、外链和事件。文字统一转义。新注册的画法通过 style 引用，不能无声明地创造新历史语义。
-- 发布严格 JSON Schema，按 specVersion 分支，关闭额外属性。AI 先读取当前快照的 ID、语义枚举、数据覆盖和已支持能力，再调用 Query。未实现的字段返回 UNSUPPORTED_CAPABILITY，未知 ID 返回同类候选，不静默套用别的包。YAML 只接受 JSON 值域和唯一键。
-- 默认画布 1200 × 800，宽高为正整数。padding 接受 [0,0.5) 比例或等价百分比，默认 15%。fit、bbox 恰选一个。所有图元按显式 ID 或规范化输入路径生成内部键，不用随机数、系统时间或宿主区域排序。
+- Reserve short built-in names. Third parties use publisher/name. Allow one exact version per type and ID per snapshot. Declare dependency versions. Check API major, dependency graph, data manifests and asset scope before atomic registration. Match data id/version to the enclosing descriptor for provider binding.
+- Deep-copy and freeze per job, exporting versions by type/id. Prohibit global hot mutation. Accept only SVG path d values passing grammar and numeric budgets in SymbolDef. Reject arbitrary XML, scripts, links and events. Escape text. Reference registered styles explicitly without creating undeclared historical semantics.
+- Publish strict JSON Schema by specVersion with extra properties disabled. Agents read snapshot IDs, semantic enums, coverage and capabilities before Query. Return UNSUPPORTED_CAPABILITY for unimplemented fields and same-type candidates for unknown IDs. Never silently substitute packs. Require unique YAML keys and JSON-compatible values.
+- Default canvas 1200 × 800 with positive integer dimensions. Accept padding [0,0.5) or equivalent percentages, default 15%. Require exactly one of fit and bbox. Derive keys from explicit IDs or normalized paths. Avoid randomness, wall time and locale sorting.
 
-### 8.2 同图两种写法
+### 8.2 Two ways to describe one map
 
-以下是两份完整目标输入。用作者提供的点和示意路线隔离数据包差异，不主张有该年代航线史料。底图由同一宿主快照提供。第一份恰好 15 行。
+Both target inputs use the same host snapshot and author-supplied points and schematic routes. They make no historical shipping claim. The first uses 15 lines.
 
 ```yaml
 specVersion: "0.2"
-title: 亚得里亚海港口示意
+title: Adriatic ports
 year: 1913
-locale: zh-Hans
+locale: en
 region:
   bbox: [11, 40, 20, 47]
 layers:
   pins:
-    - { id: a, coords: [12.34, 45.44], kind: port, label: 威尼斯 }
-    - { id: b, coords: [18.09, 42.65], kind: port, label: 杜布罗夫尼克 }
+    - { id: a, coords: [12.34, 45.44], kind: port, label: Venice }
+    - { id: b, coords: [18.09, 42.65], kind: port, label: Dubrovnik }
   arrows:
     - from: { pin: a }
       to: { pin: b }
       kind: maritime
-      label: 示意航线
+      label: Illustrative sea route
 ```
 
 ```yaml
 specVersion: "0.2"
-title: 亚得里亚海港口示意
+title: Adriatic ports
 year: 1913
-locale: zh-Hans
+locale: en
 region: { bbox: [11, 40, 20, 47], padding: "12%" }
 size: { width: 1600, height: 1100 }
 theme: editorial-brief
@@ -583,18 +583,18 @@ layers:
     - id: a
       coords: [12.34, 45.44]
       kind: port
-      label: 威尼斯
+      label: Venice
       style: { size: 14, offset: [-12, -9] }
     - id: b
       coords: [18.09, 42.65]
       kind: port
-      label: 杜布罗夫尼克
+      label: Dubrovnik
       style: { size: 12, offset: [12, 8] }
   arrows:
     - from: { pin: a }
       to: { pin: b }
       kind: maritime
-      label: 示意航线
+      label: Illustrative sea route
       style:
         color: "#245c82"
         width: 2.6
@@ -605,15 +605,15 @@ layers:
         labelOffset: 8
 ```
 
-回归时比较两份输入解析后的时间、bbox、点坐标、端点关联、kind 与 label。允许屏幕路径和排版变化。若需纠正实际路径，应由作者提供 waypoints 并重新审阅事实层。
+Compare resolved dates, bbox, pin coordinates, endpoint links, kind and label in regressions. Allow screen paths and layout to change. Actual path corrections require author waypoints and factual review.
 
-### 8.3 自检、微调、终稿
+### 8.3 Review, refinement and final output
 
 ```ts
 interface Issue {
   code: string
   severity: "warning" | "error"
-  path: string  // JSON Pointer，指向原输入
+  path: string  // JSON Pointer into original input
   panel?: number
   featureId?: Id
   message: string
@@ -630,38 +630,38 @@ interface Diagnostics {
 }
 ```
 
-1. **自检**　validate 后 resolve，再跑布局预览。错误可返回部分预览但必须标为草稿。`PLACE_AMBIGUOUS` 指向 `/layers/arrows/0/to/name` 并返回真实候选，禁止自动取首项。`TIME_SNAPPED` 返回对应面板选择记录，不能靠修改标题消警。
-2. **微调**　例如预览报 `LABEL_COLLISION`，建议设 `/layers/pins/1/style/offset` 为 `[12,8]`。仅在目标对象存在时逐级补齐 style，锁住数据和语义重编译。比较冲突数、缺失数及事实集是否变化，只接受无新增错误且改善布局的改动。重复状态或两轮无改善即停止，交还作者判断。
-3. **终稿**　errors 为空，必显项均可见，实际来源与锁一致。保留吸附、现代对照、作者注入等提示。宿主保存规范化 Spec、快照清单、字体与度量版本、引擎版本和诊断。相同输入下按稳定顺序生成 defs ID，输出坐标统一舍入至 0.001，比较 SVG 字节。不同字体渲染后端的像素一致性需另测。
+1. **Review.** Validate, resolve and preview. Mark partial previews with errors as drafts. PLACE_AMBIGUOUS at /layers/arrows/0/to/name returns real candidates without selecting the first. TIME_SNAPPED returns panel selection and survives title edits.
+2. **Refine.** For LABEL_COLLISION try /layers/pins/1/style/offset = [12,8]. Create missing style parents only for existing targets. Recompile with data and semantics locked. Compare collisions, missing items and facts. Accept only layout improvements without new errors or changed facts. Return control on repeated state or two rounds without improvement.
+3. **Finalize.** Require no errors, visible mandatory items and sources matching locks. Keep snap, modern equivalent and injection notices. Save normalized Spec, snapshot manifest, font and metric versions, engine version and diagnostics. Assign stable defs IDs, round coordinates to 0.001 and compare SVG bytes. Test cross-backend font rasterization separately.
 
-## 9. 从当前代码到 v0.2
+## 9. Migration from the design baseline to v0.2
 
-当前 [Spec](./SPEC.md) 和 [架构](./ARCHITECTURE.md) 描述方向，下面按实际源码列出迁移边界。v0.2 是最小可用闭环，前文完整契约用于约束后续扩展。
+The [Spec](./SPEC.md) and [architecture](./ARCHITECTURE.md) describe the direction. This historical plan distinguishes the initial implementation from the full target contracts above.
 
-| 现有位置与现状 | v0.2 首批落地 | 预留与兼容 |
+|Baseline|Initial v0.2 plan|Compatibility and future work|
 | --- | --- | --- |
-| [spec.ts](../packages/core/src/spec.ts) 的 ThemeId 为三值联合，validateSpec 主要检查年份与区域存在性 | 保留 CartoEraSpec，增加独立 SpecV2、版本路由、严格 schema 和 normalize。先支持单年、bbox/fit、语义原语与有限 style | date、years 网格按能力开放。旧入口继续接受原始类型，旧版宽松校验不充当新版终稿校验 |
-| [themes.ts](../packages/core/src/themes.ts) 只有 colors、typography 和 THEMES，getTheme 未命中回退 | 三套现有值映射到完整 Tokens，补齐字号、光晕和倍率。注册六类资产，先实现内置预设和只读快照 | 保留 THEMES 与 getTheme 行为，新入口严格查 ID。后续开放外部 JSON 包、字体度量与印刷校验 |
-| [data.ts](../packages/core/src/data.ts) 的 HistoricalDataProvider 仅有两个 Promise 查询，结果无几何加载契约 | 新增清单、单年选择器、三种策略、锁、几何加载与来源。以一个真实静态包验证 Query 和渲染同片，支持单语有效期回退 | 用新 provider 投影到旧的年度结果。旧 provider 只能作查询，缺几何报错。后续扩展日期、双语、古岸线与多档数据 |
-| [render.ts](../packages/core/src/render.ts) 的同步 renderMapSvg 只画框与文字，resolvedYears 目前复制请求年，warnings 为字符串 | 新增异步 prepareMap 和同步 compile、emitSvg。先跑通单幅投影、主要河湖与轻晕渲、面边、分级点、基本路线与纹理、避让、图例、真实脚注 | 保持旧函数签名并标记占位行为，不伪装同步查库。新增 renderMapV2 返回结构化结果。后续增加复杂头型、轨枕、曲线字、比较网格 |
-| [index.ts](../packages/core/src/index.ts) 当前通配导出四个模块 | 显式导出新增入口，用命名空间隔离草案同名类型；内部 import 带 .js | CLI/MCP 与静态 Web 共用同一版本和 schema，Node 专用导出留在宿主 |
+|[spec.ts](../packages/core/src/spec.ts) has a three-value ThemeId and basic year and region checks|Retain CartoEraSpec. Add SpecV2, routing, strict schema and normalization. Start with one year, bbox/fit, semantic primitives and limited style|Gate date and years grids by capability. Preserve old types and require new validation for final output|
+|[themes.ts](../packages/core/src/themes.ts) has colors, typography, THEMES and getTheme fallback|Map three themes to Tokens with sizes, halos and multipliers. Register six asset types starting with built-ins and frozen snapshots|Keep THEMES and getTheme. Require exact IDs on new paths. Later add JSON packs, metrics and print checks|
+|[data.ts](../packages/core/src/data.ts) exposes two HistoricalDataProvider Promise queries without geometry loading|Add manifests, annual selector, three policies, locks, geometry and provenance. Verify query/render agreement with a real static pack and dated monolingual fallback|Adapt new results to legacy annual shape. Old providers support queries only. Fail missing geometry. Extend dates, bilingual names, paleocoasts and detail levels|
+|[render.ts](../packages/core/src/render.ts) has synchronous renderMapSvg frames and text, copied resolvedYears and string warnings|Add async prepareMap and synchronous compile and emitSvg. Start with one projection, major waters, light relief, polygons, edges, tiered pins, routes, patterns, collision handling, legend and factual footnotes|Keep placeholder signature and disclose behavior. Proposed renderMapV2 returns structured results. Extend heads, ties, curved text and grids|
+|[index.ts](../packages/core/src/index.ts) re-exports four modules|Export new entries explicitly, namespace colliding draft types and use .js imports|Share schema and versions across CLI, MCP and static Web. Keep Node exports in hosts|
 
-### 兼容转换与交付顺序
+### Compatibility and delivery order
 
-- 无 specVersion 走旧版。以 [现有示例](../examples/serbia-1913.yaml) 做夹具，terrain 映射 relief.enabled 及 rivers.enabled，显式 rivers 优先。emphasis → role，color → fill 或线色。name 有 coords 时作默认显示名，否则走查库；landmark 保留旧符号，不能改称遗址。
-- 旧箭头字符串先匹配唯一命名点，再查地名。solid/dashed 转 dash 空数组或 [6,4]，保留 curvature。旧线未声明历史类别，保留中性箭头，不能擅自断言行军。旧 zone 纹理不证明争议性质，保留估算语义和原虚线或斜线。上述中性兼容项只存在于内部规范化模型。
-- 先冻结版本与旧样例快照，再交付静态数据和选择器，然后实现编译与 SVG，最后切换各宿主。旧调用者显式迁移到异步入口后才考虑废弃占位函数。不得给旧 RenderDiagnostics.warnings 原地换元素类型。
-- 核心使用 strict TypeScript、D3-geo、TopoJSON、SVG，不读取 fs/path、DOM 或系统字体，不引入 resvg。QGIS、GDAL 和 mapshaper 只在 data/ 离线处理。构建静态页面无需后端。
+- Route unversioned input through legacy handling. Use the [existing example](../examples/serbia-1913.yaml) as a fixture. Map terrain to relief.enabled and rivers.enabled with explicit rivers first. Map emphasis to role and color to fill or stroke. Use name as default label with coords, otherwise query. Preserve landmark symbols without reclassifying ruins.
+- Match old arrow strings to unique pins before gazetteer lookup. Convert solid/dashed to [] or [6,4] and retain curvature. Keep unclassified arrows neutral without assuming campaigns. Preserve estimated zones and original hatching or dashes without inferring disputes. Neutral compatibility values remain internal.
+- Freeze versions and fixture snapshots before static data and selector, then compilation and SVG, then hosts. Consider placeholder deprecation only after explicit async migration. Preserve RenderDiagnostics.warnings element types.
+- Core uses strict TypeScript, D3-geo, TopoJSON and SVG without fs/path, DOM, system font access or resvg. Confine QGIS, GDAL and mapshaper to offline data/ work. Static pages require no backend.
 
-### 验收矩阵
+### Acceptance matrix
 
-| 夹具 | 必须满足的断言 |
+|Fixture|Assertions|
 | --- | --- |
-| -1 → 1、闰日、同距切片、失效锁 | 无零年，非法日拒绝，排序稳定，失效锁不静默换源 |
-| 同名异地、缺名、现代译名、跨年改名 | 候选可追溯，现代名带限定，注入前后查库结果一致 |
-| 三主题 × 四预设、相邻政权、争议共享弧 | 事实集不变，共享弧只绘一次，切换主题无法抹去争议 |
-| 八种路线、短路径、日界线、密集双语 | 不穿点、不跨世界连线、阻断不穿透、缺字和遮挡有路径 |
-| 无数据、旧示例、Web/CLI/MCP 同锁 | 无虚构来源；旧接口形状稳定；同字体度量与引擎版本下计划和 SVG 一致 |
+|-1 → 1, leap days, ties, stale locks|No year zero, reject invalid dates, stable sorting and no silent source switching|
+|Homonyms, missing names, modern translations, renaming|Traceable candidates, qualified modern names and unchanged lookup after injection|
+|Three themes × four presets, neighbors and disputed arcs|Stable facts, one stroke per arc and persistent disputes|
+|Eight routes, short paths, antimeridian and dense bilingual text|Clear endpoints, no world-spanning joins or obstacle crossings, paths for glyph and collision warnings|
+|Missing data, legacy examples and identical Web/CLI/MCP locks|No invented sources, stable old shapes and identical plans and SVG with matching metrics and engine|
 
-每项随对应能力启用，未交付项测试明确拒绝。实现阶段运行 pnpm build、pnpm typecheck 和届时已有测试。建议评审优先确认两项取舍：是否接受单幅单政治底图以换取一致的证据链，以及是否接受新增异步入口并保留旧同步接口的过渡期。
+Enable each test with its capability and assert explicit rejection beforehand. Run pnpm build, pnpm typecheck and existing tests. Review two decisions first — one coherent political layer per panel and a transition period with both async and legacy sync APIs.
 

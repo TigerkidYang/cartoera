@@ -1,93 +1,148 @@
-# CartoEra
+# CartoEra — Historical Map as Code
 
-**Historical Map as Code** — 历史地图版的 Mermaid。
+A deterministic, publication-grade historical map engine for humans and AI agents.
 
-CartoEra 是一个面向人类创作者与 AI Agent 的开源历史地图引擎：用克制的声明式配置（YAML / JSON）驱动确定性矢量渲染，在讨论历史时随手生成**出版级审美、地理准确、来源诚实**的历史插图。
+[![License MIT](https://img.shields.io/badge/license-MIT-246454)](LICENSE)
+![Node >= 20](https://img.shields.io/badge/node-%3E%3D20-246454)
+![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 
-## 核心理念
+[Quickstart](#quickstart) · [Map spec](docs/SPEC.md) · [Reproduce the gallery](examples/framework-showcase/README.md) · [Data survey](docs/DATA_SURVEY.md)
 
-讨论历史时随手画一张图，传统做法有两个陷阱：直接用生图大模型画（国界、海岸线、城市位置胡编乱造），或者从零建重型 GIS（门槛极高、难以嵌入对话与写作流）。
+[![Tang China and the Western Regions in 750, with bilingual labels over dark relief](docs/assets/hero-tang-750-dark.png)](examples/framework-showcase/01-dark-bilingual-tang.yaml)
 
-CartoEra 将任务清晰地一分为二：
-- **理解交给 AI / 人类**：以极简的声明式 Spec 描述年份、主角政权、地标、路线与叙事重点。
-- **绘图交给确定性引擎**：基于真实开源历史地理数据与内置出版级制图规范，稳定输出锐利的 SVG / PNG 插图。
+**Tang China, 750** · [View the YAML](examples/framework-showcase/01-dark-bilingual-tang.yaml) · [Full resolution](docs/assets/hero-tang-750-dark.png)
 
-## 架构特点
+## Why CartoEra?
 
-1. **零成本静态 Web + 本地 CLI / MCP 同构**
-   - 核心引擎 `@cartoera/core` 为纯 TypeScript 同构设计（D3-geo + TopoJSON + SVG），既可在浏览器中零后端运行（静态部署至 GitHub Pages / Cloudflare Pages），也可通过本地 CLI 与 MCP Server 被 AI Agent 直接调用。
-2. **查库（Query）与注入（Inject）分离，防 AI 幻觉**
-   - `list_polities(year, region?)`：返回底库中该年份真实存在的政权 ID 与名称。
-   - `resolve_place(name, year?)`：古今地名确定性解析（如 1450 年查伊斯坦布尔自动返回君士坦丁堡）。
-   - **诚实的时间吸附**：若所选年份底库无精确切片，自动吸附至最近年份并在图角标注来源与参考年代（如 `Borders: ~1880`）。
-   - **按需注入**：底库未覆盖的小城点位、行军/迁徙箭头、估算势力范围（虚线/斜线区分）可由用户或 AI 现场补齐。
-3. **内置出版级美工**
-   - 默认提供 `editorial-atlas`（纸质地图册）、`editorial-brief`（专栏简报）、`dark-presentation`（暗色演示）三套克制主题。
-   - 自动选择合适投影与视野（Auto-Fit）、地形水系克制打底、标签防重叠避让，以及多时间点并排演变对比图。
+Ask an agent to map Serbia in 1913. It can query the available polities, select `Kingdom of Serbia` and write a short YAML or JSON spec. You can review the date, the places and every annotation before the map is drawn.
 
-## Spec 示例
+CartoEra reads geographic data from a local pack, fits the projection, places labels around obstacles and renders editable SVG or high-resolution PNG. The language model interprets historical intent. The engine draws the boundaries from source geometry. You can change the theme or compare years without redrawing a border or running desktop GIS.
+
+When a year is missing, CartoEra shows which year it used. Choose `timePolicy: strict` to require an exact slice. A source can still be incomplete or contested. Review its coverage before publishing.
+
+## Gallery
+
+**Serbia through time** · Compare boundaries at a common scale. [Lecture examples](examples/serbia-lecture/)
+
+![A sequence of maps showing changes in Serbia and neighboring territories](docs/assets/hero-serbia-evolution.png)
+
+**Napoleon’s campaign, 1812** · Trace movement across a continent. [JSON source](examples/showcase/napoleon-1812.json)
+
+![Napoleon’s 1812 campaign with annotated routes and geographic context](docs/assets/hero-napoleon-1812.png)
+
+**Cartographic primitives** · Choose a symbol by meaning. [YAML source](examples/framework-showcase/03-primitives-gallery.yaml)
+
+![Reference sheet for point symbols, route styles and zone treatments](docs/assets/hero-primitives-gallery.png)
+
+## Minimal YAML example
+
+Save this as `map.yaml`. Coordinates are longitude first.
 
 ```yaml
-title: "1913 巴尔干战争后的塞尔维亚"
+specVersion: "0.2"
+title: Serbia and its neighbors in 1913
 year: 1913
+locale: en
+theme: editorial-atlas
 region:
-  fit: ["Serbia", "Austria-Hungary", "Montenegro"]
-  padding: 15%
-theme: "editorial-atlas"
+  bbox: [16, 40, 25, 47]
+basemap:
+  preset: physical-atlas
 layers:
-  terrain: true
   highlight:
-    - polity: "Serbia"
-      color: "#c0392b"
-      label: "塞尔维亚王国"
-    - polity: "Austria-Hungary"
-      color: "#7f8c8d"
-      label: "奥匈帝国"
+    - {polity: Kingdom of Serbia, label: Serbia}
+    - {polity: Austria-Hungary, role: secondary}
   pins:
-    - name: "贝尔格莱德"
-      coords: [20.45, 44.81]
-      role: "capital"
-    - name: "普里什蒂纳 (科索沃)"
-      coords: [21.16, 42.66]
-  arrows:
-    - from: "佩奇"
-      to: "贝尔格莱德"
-      label: "大迁徙方向"
-      style: "dashed"
+    - {name: Belgrade, coords: [20.45, 44.81], kind: capital}
 ```
 
-更多规范见 [docs/SPEC.md](./docs/SPEC.md) 与 [docs/ARCHITECTURE.md](./docs/ARCHITECTURE.md)。
+The [full YAML](examples/serbia-1913.yaml) and [equivalent JSON](examples/serbia-1913.json) add two places and a schematic route.
 
-## 仓库结构
+## Six reusable framework units
 
-```text
-cartoera/
-├── packages/
-│   ├── core/      # @cartoera/core — Spec Schema、主题、数据接口与确定性 SVG 渲染引擎
-│   ├── cli/       # @cartoera/cli  — 命令行工具（校验、渲染、导出）
-│   └── mcp/       # @cartoera/mcp  — 面向 AI Agent 的 MCP Server
-├── apps/
-│   └── web/       # 零后端静态 Web Playground（规划中）
-├── data/          # 离线数据构建管线与数据源说明
-├── examples/      # 声明式历史地图示例
-└── docs/          # 架构设计与 Spec 文档
-```
+1. **Basemaps** control physical layers independently of color and typography. Choose `physical-atlas`, `clean-minimal`, `terrain-heavy` or `monochrome-print`.
+2. **Time and geography** resolve polities and places against a pack. Author-supplied points, routes and estimates stay separate from lookup results.
+3. **Names** fall back from explicit labels to period names, qualified modern equivalents and available originals. Use one language or a bilingual pair.
+4. **Primitives** include 10 pin symbols, 8 route styles and 4 zone presets for disputed, sphere, occupied and region-label. The last sets text along an axis without a fill.
+5. **Design tokens** coordinate color, type and strokes across `editorial-atlas`, `editorial-brief` and `dark-presentation`.
+6. **Registry and diagnostics** let you register reusable styles and inspect structured warnings about missing features, time selection and layout.
 
-## 快速开始
+Read the [architecture](docs/ARCHITECTURE.md) or explore the [framework design](docs/FRAMEWORK_DESIGN.md).
 
-```bash
+## Quickstart
+
+### CLI
+
+Use Node.js 20 or newer, pnpm and Python 3.10+ for the offline pack builder. The commands below build the workspace and prepare a regional pack for 1913.
+
+```sh
+git clone https://github.com/TigerkidYang/cartoera.git
+cd cartoera
 pnpm install
 pnpm build
-pnpm typecheck
+python -m pip install "shapely>=2.1" Pillow
+python data/scripts/build-pack.py --years 1913 --bbox 4,33,37,54 --out data/cache/lecture
 ```
 
-## 路线图
+The first build downloads source files. Subsequent builds reuse the local cache. The `cartoera` CLI runs directly from the checkout with Node.
 
-- [x] **v0.0（初始化）**：确立 Monorepo 架构、Spec v0.1 类型契约、出版级主题定义与文档
-- [ ] **v0.1（核心引擎 + CLI + MCP）**：接入精简版 `historical-basemaps` + `CShapes 2.0` + `Natural Earth` TopoJSON，实现 D3-geo + resvg 渲染、自动构图、多年代对比图与 MCP 工具链
-- [ ] **v0.2（静态 Web Playground）**：纯前端交互式编辑器、实时预览、PNG/SVG 导出与短链分享
-- [ ] **v0.3（扩展数据包）**：按需挂载 CHGIS、OpenHistoricalMap、Pleiades 等区域与细粒度数据包
+```sh
+node packages/cli/dist/index.js list-presets
+node packages/cli/dist/index.js list-polities --year 1913 --data data/cache/lecture
+node packages/cli/dist/index.js render examples/serbia-1913.yaml --data data/cache/lecture -o serbia.svg
+node packages/cli/dist/index.js render examples/serbia-1913.json --data data/cache/lecture -o serbia.png --scale 2
+```
+
+Substitute `map.yaml` to render the minimal example. See [building data packs](data/README.md) for additional years and regions.
+
+### MCP server
+
+Add `@cartoera/mcp` to an agent that supports local stdio servers. Replace all three paths with absolute paths on the host.
+
+```json
+{
+  "mcpServers": {
+    "cartoera": {
+      "command": "node",
+      "args": ["/path/to/cartoera/packages/mcp/dist/index.js"],
+      "env": {
+        "CARTOERA_DATA": "/path/to/cartoera/data/cache/lecture",
+        "CARTOERA_OUTPUT": "/path/to/cartoera/output"
+      }
+    }
+  }
+}
+```
+
+Try asking your agent to **list the polities in the 1913 pack, find Belgrade and render Serbia with its neighbors**. The agent can call `list_capabilities`, `list_polities` and `resolve_place`, then pass a parsed spec to `validate_spec` and `render_map`.
+
+## Data sources and licensing
+
+| Source | Role | Terms |
+| --- | --- | --- |
+| [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria) | Historical polity geometry selected by year, clipped and simplified for regional packs | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the creators, link the license and identify changes. |
+| [Natural Earth](https://www.naturalearthdata.com/) | Modern land, rivers, lakes, places and shaded relief | [Public domain](https://www.naturalearthdata.com/about/terms-of-use/) |
+| Planned thematic packs | Pleiades, OpenHistoricalMap and regional collections | Review each source and feature before redistribution. |
+| Planned bring-your-own data | Local CHGIS and CShapes adapters | Obtain the original data separately and follow its use and redistribution restrictions. |
+
+The [data survey](docs/DATA_SURVEY.md) records coverage probes and licensing constraints. Modern rivers and coastlines provide geographic context. Historical courses require separate evidence.
+
+## Monorepo and roadmap
+
+| Directory | Responsibility |
+| --- | --- |
+| [packages/core](packages/core/) | Isomorphic TypeScript validation, data access, projection and SVG |
+| [packages/cli](packages/cli/) | Local queries, validation and SVG/PNG export |
+| [packages/mcp](packages/mcp/) | Agent tools over stdio |
+| [apps/web](apps/web/) | Planned static playground |
+| [data](data/) | Offline pack builder |
+| [examples](examples/) | Runnable specs and multilingual fixtures |
+| [docs](docs/) | Architecture, research and design |
+
+**Framework v0.2** ships local rendering, comparison panels, multilingual labels and reusable styles. Next priorities include the static editor, richer dated gazetteers and independently licensed packs. See the [technology plan](docs/TECH_STACK.md) for proposals and benchmarks.
+
+Before contributing, read [AGENTS.md](AGENTS.md) and run `pnpm build`, `pnpm typecheck` and `pnpm test`.
 
 ## License
 
-[MIT](./LICENSE)
+CartoEra code is available under the [MIT License](LICENSE). Geographic data retains its source terms.

@@ -2,7 +2,24 @@
   "name": "@cartoera/web",
   "version": "0.1.0",
   "private": true,
-  "description": "Zero-backend static Web Playground for CartoEra",
+  "description": "Planned static browser playground for editing and previewing CartoEra maps.",
+  "license": "MIT",
+  "homepage": "https://github.com/TigerkidYang/cartoera#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TigerkidYang/cartoera.git",
+    "directory": "apps/web"
+  },
+  "bugs": {
+    "url": "https://github.com/TigerkidYang/cartoera/issues"
+  },
+  "keywords": [
+    "cartography",
+    "historical-maps",
+    "geospatial",
+    "playground",
+    "svg"
+  ],
   "scripts": {
     "build": "echo \"@cartoera/web is scheduled for v0.2\"",
     "typecheck": "echo \"@cartoera/web is scheduled for v0.2\"",

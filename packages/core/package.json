@@ -2,7 +2,25 @@
   "name": "@cartoera/core",
   "version": "0.2.0",
   "type": "module",
-  "description": "Isomorphic deterministic historical map rendering engine for CartoEra",
+  "description": "Isomorphic TypeScript engine for projecting historical geography and rendering CartoEra maps as SVG.",
+  "license": "MIT",
+  "homepage": "https://github.com/TigerkidYang/cartoera#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TigerkidYang/cartoera.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/TigerkidYang/cartoera/issues"
+  },
+  "keywords": [
+    "cartography",
+    "historical-maps",
+    "geospatial",
+    "typescript",
+    "d3-geo",
+    "svg"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

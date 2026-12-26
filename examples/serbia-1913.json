@@ -1,23 +1,65 @@
 {
-  "title": "1913 巴尔干战争后的塞尔维亚",
+  "specVersion": "0.2",
+  "title": "Serbia and its neighbors in 1913",
   "year": 1913,
-  "region": {
-    "fit": ["Serbia", "Austria-Hungary", "Montenegro"],
-    "padding": "15%"
-  },
+  "locale": "en",
   "theme": "editorial-atlas",
+  "region": {
+    "bbox": [
+      16,
+      40,
+      25,
+      47
+    ]
+  },
+  "basemap": {
+    "preset": "physical-atlas"
+  },
   "layers": {
-    "terrain": true,
     "highlight": [
-      { "polity": "Serbia", "color": "#c0392b", "label": "塞尔维亚王国" },
-      { "polity": "Austria-Hungary", "color": "#7f8c8d", "label": "奥匈帝国" }
+      {
+        "polity": "Kingdom of Serbia",
+        "label": "Serbia"
+      },
+      {
+        "polity": "Austria-Hungary",
+        "role": "secondary"
+      }
     ],
     "pins": [
-      { "name": "贝尔格莱德", "coords": [20.45, 44.81], "role": "capital" },
-      { "name": "普里什蒂纳 (科索沃)", "coords": [21.16, 42.66], "role": "city" }
+      {
+        "name": "Belgrade",
+        "coords": [
+          20.45,
+          44.81
+        ],
+        "kind": "capital"
+      },
+      {
+        "name": "Pristina",
+        "coords": [
+          21.16,
+          42.66
+        ],
+        "kind": "city"
+      },
+      {
+        "name": "Pec",
+        "coords": [
+          20.29,
+          42.66
+        ],
+        "kind": "town"
+      }
     ],
     "arrows": [
-      { "from": "佩奇", "to": "贝尔格莱德", "label": "大迁徙方向", "style": "dashed" }
+      {
+        "from": "Pec",
+        "to": "Belgrade",
+        "kind": "migration",
+        "label": "Illustrative route"
+      }
     ]
-  }
+  },
+  "note": "The route illustrates the migration symbol. It does not document a movement in 1913."
 }

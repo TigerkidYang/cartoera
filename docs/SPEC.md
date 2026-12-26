@@ -1,39 +1,46 @@
-# CartoEra Spec v0.1
+# CartoEra map specification
 
-CartoEra Spec 是一份人类和 LLM 都能轻松读写的声明式 YAML / JSON 配置，用于描述一张历史地图（或一组多年代对比图）。
+Use YAML or JSON to describe a single map or a comparison grid. New maps should set `specVersion: "0.2"` and supply a data pack when rendering. Unversioned v0.1 input remains supported. See the [minimal example](../README.md#minimal-yaml-example), [current validator](../packages/core/src/spec.ts) and [showcase](../examples/framework-showcase/README.md).
 
-## 顶层字段
+## Top-level fields
 
-| 字段 | 类型 | 必填 | 说明 |
-| --- | --- | --- | --- |
-| `title` | `string` | 否 | 地图主标题 |
-| `subtitle` | `string` | 否 | 地图副标题 |
-| `year` | `number` | 与 `years` 二选一 | 单个历史年份（公元前使用负数，如 `-221`） |
-| `years` | `number[]` | 与 `year` 二选一 | 多时间点并排对比图（如 `[1830, 1878, 1913, 1919]`） |
-| `region` | `RegionSpec` | 是 | 构图视野，支持 `fit` 自动包围盒或 `bbox` 手动经纬度窗口 |
-| `theme` | `ThemeId` | 否 | 出版级主题，默认 `editorial-atlas`（可选 `editorial-brief`、`dark-presentation`） |
-| `size` | `{ width: number; height: number }` | 否 | 输出画幅尺寸（像素），默认 `1200 x 800` |
-| `layers` | `LayersSpec` | 否 | 地形、政权高亮、点位、箭头、自定义估算区 |
+|Field|Type|Meaning|
+|---|---|---|
+|title, subtitle, note|string|Optional heading, context and note|
+|year|integer|Single year. Use negative years for BCE, e.g. -221. Zero is invalid|
+|years|integer array|Comparison in input order, e.g. [1830, 1878, 1913, 1919]. Choose exactly one of year and years|
+|region|RegionSpec|Required extent using fit or bbox|
+|theme|string|Defaults to editorial-atlas. Also editorial-brief and dark-presentation|
+|size|object|Positive integer width and height in pixels, default 1200 × 800|
+|timePolicy|string|snap to nearest available year or require strict matching|
+|locale, languages|string, pair|en, zh-Hans, zh-Hant or bilingual mode with two distinct languages|
+|basemap|object|Select a preset and override relief, rivers, lakes, coastline or graticule|
+|layout|object|Control columns, legend, scale bar, north arrow and notes|
+|layers|LayersSpec|Optional physical and narrative features|
 
-## `region`
+## Region
+
+Use exact polity names from list-polities to fit the view.
 
 ```yaml
 region:
-  fit: ["Serbia", "Austria-Hungary", "Montenegro"]
+  fit: ["Kingdom of Serbia", "Austria-Hungary", "Kingdom of Montenegro"]
   padding: "15%"
 ```
 
-或使用显式经纬度范围 `[minLon, minLat, maxLon, maxLat]`：
+Alternatively specify [west, south, east, north] in decimal degrees.
 
 ```yaml
 region:
   bbox: [15.0, 40.0, 26.0, 48.0]
 ```
 
-## `layers`
+## Layers
 
-- `terrain` (`boolean`)：是否叠加自然地形晕渲与主要河流（默认 `true`）。
-- `highlight` (`HighlightPolity[]`)：主角/配角政权高亮，未提及的周边政权自动退居低饱和背景灰。
-- `pins` (`MapPin[]`)：城市、战役、条约、宗教中心等点位，可传坐标或由地名库解析。
-- `arrows` (`MapArrow[]`)：迁徙、行军、贸易路线，支持 `solid` / `dashed` 及沿线标注。
-- `zones` (`ApproximateZone[]`)：估算势力范围或争议区（以虚线或斜线阴影呈现，与精确国界明确区分）。
+- **terrain** toggles shading and major rivers in legacy maps and defaults to true. Prefer basemap controls for v0.2.
+- **highlight** selects polities by name. Use roles for emphasis and leave surrounding states subdued.
+- **pins** mark cities, battles, treaties and religious sites. Supply [longitude, latitude] coordinates or a lookup name.
+- **arrows** connect endpoints with optional waypoints, curvature and labels. Use semantic kinds such as migration or trade. Legacy solid and dashed styles remain available.
+- **zones** show estimated or disputed polygons with hatching or dashed edges. Use region-label for text along an axis.
+
+Use `when` to restrict a feature to requested panel years. Run `node packages/cli/dist/index.js validate examples/serbia-1913.yaml` after building. Validation checks the spec. Render with the intended pack to check data coverage and layout.

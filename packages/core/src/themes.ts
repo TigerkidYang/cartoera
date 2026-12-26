@@ -30,7 +30,7 @@ export const THEMES: Record<ThemeId, CartoEraTheme> = {
   "editorial-atlas": {
     id: "editorial-atlas",
     tokens: tokens(0),
-    name: "Editorial Atlas (纸质地图册)",
+    name: "Editorial Atlas",
     description:
       "Warm parchment land tones, muted maritime blues, and serif typography inspired by classic historical atlases.",
     colors: {
@@ -63,7 +63,7 @@ export const THEMES: Record<ThemeId, CartoEraTheme> = {
   "editorial-brief": {
     id: "editorial-brief",
     tokens: tokens(1),
-    name: "Editorial Brief (专栏简报)",
+    name: "Editorial Brief",
     description:
       "Crisp neutral grey base with restrained high-contrast accents modeled after modern magazine infographics.",
     colors: {
@@ -96,7 +96,7 @@ export const THEMES: Record<ThemeId, CartoEraTheme> = {
   "dark-presentation": {
     id: "dark-presentation",
     tokens: tokens(2),
-    name: "Dark Presentation (暗色演示)",
+    name: "Dark Presentation",
     description:
       "Low-glare slate canvas with luminous muted accents for slides, talks, and video overlays.",
     colors: {
