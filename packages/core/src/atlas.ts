@@ -2,15 +2,16 @@ import { planChrome, measure, rect } from "./chrome.js";
 import { geoGraticule, geoPath } from "d3-geo";
 import type { Feature } from "geojson";
 import { projectedPaths, fitMap, Grid, pole, relief } from "./geography.js";
-import { nearestYear, borderSource, physicalSource } from "./data.js";
+import { polityFeatures, nearestYear, borderSource, physicalSource } from "./data.js";
 import type { CartoEraSpec, LonLat } from "./spec.js";
 import { defaultRegistry } from "./registry.js";
-import { panelLayers } from "./labels.js";
+import { denseOffsets, panelLayers } from "./labels.js";
 import { marker, zoneSvg, routeSvg } from "./primitives.js";
 import { escapeXml as xml } from "./xml.js";
 import type { RenderResult } from "./render.js";
 
 export interface MapDataset {
+  polityAliases?: Record<string, string[]>;
   source?: string;
   basemapSource?: string;
   land: Feature[];
@@ -57,6 +58,10 @@ export function renderAtlas(
   const rivers = b.rivers ?? L.rivers ?? L.terrain ?? base.rivers,
     lakes = b.lakes ?? base.lakes,
     coast = b.coastline ?? base.coastline;
+  // Leave room for ascenders, descenders and the halo on both baselines.
+  const leading = (size: number) => 1.4 * size;
+  const textRadius = (size: number, count: number) =>
+    (size + (count - 1) * leading(size)) / 2 + 5;
   const text = (
     x: number,
     y: number,
@@ -71,7 +76,7 @@ export function renderAtlas(
       .split("\n")
       .map((row, j) =>
         j
-          ? `<tspan x="${x}" dy="${size}" font-size="${size * tokens.scale.secondaryText}">${xml(row)}</tspan>`
+          ? `<tspan x="${x}" dy="${leading(size)}" font-size="${size * tokens.scale.secondaryText}">${xml(row)}</tspan>`
           : xml(row),
       )
       .join("")}</text>`;
@@ -136,19 +141,15 @@ export function renderAtlas(
   let bbox = spec.region.bbox;
   if (!bbox) {
     const names = spec.region.fit!;
-    const features = resolved
-      .flatMap((year) => data.polities[year])
-      .filter(
-        (f) =>
-          names.includes(f.properties?.Name) || names.includes(String(f.id)),
-      );
-    for (const name of names)
-      if (
-        !features.some(
-          (f) => f.properties?.Name === name || String(f.id) === name,
-        )
-      )
-        warnings.push({ code: "missing-polity", message: name });
+    const features = names.flatMap((name) => {
+      const matches = resolved.map(y => polityFeatures(data, y, name));
+      const hits = matches.flatMap(m => m.features);
+      const ambiguous = matches.flatMap(m => m.ambiguous);
+      if (ambiguous.length)
+        warnings.push({ code: "ambiguous-polity", message: [name, ...ambiguous].join(", ") });
+      else if (!hits.length) warnings.push({ code: "missing-polity", message: name });
+      return hits;
+    });
     if (!features.length) throw Error("No matching region.fit features");
     const [[a, b], [c, d]] = geoPath().bounds({
       type: "FeatureCollection",
@@ -164,11 +165,7 @@ export function renderAtlas(
         zones,
         arrows,
       } = panels?.[i] ?? panelLayers(spec, year, data);
-    const groups = focus.map((a) =>
-      slice.filter(
-        (f) => f.properties?.Name === a.polity || String(f.id) === a.polity,
-      ),
-    );
+    const groups = focus.map(a => a.match.features);
     const accent = (j: number) =>
       focus[j].style?.fill ??
       focus[j].color ??
@@ -180,6 +177,10 @@ export function renderAtlas(
     );
     return { slice, focus, pins, zones, arrows, groups, accent, legend };
   });
+  // A full-longitude route view has no fixed seam. Keep Pacific crossings together.
+  if (bbox[2] - bbox[0] === 360 && content.some(panel => panel.arrows.some(a =>
+    a.points.some((pt, i, pts) => pt && i && Math.abs(pt[0] - (pts[i-1]?.[0] ?? pt[0])) > 180))))
+    bbox = [0, bbox[1], 360, bbox[3]];
   const chrome = planChrome(spec, registry, cw, ch, content, resolved);
   const { w, h } = chrome;
   const pad = spec.region.padding ?? (spec.region.bbox ? 0.02 : 0.15);
@@ -188,7 +189,7 @@ export function renderAtlas(
   const projection = fitMap(bbox, w, h, margin);
   if (
     data.bbox &&
-    bbox.some((v, k) => (k < 2 ? v < data.bbox![k] : v > data.bbox![k]))
+    (spec.region.bbox ?? bbox).some((v, k) => (k < 2 ? v < data.bbox![k] : v > data.bbox![k]))
   )
     warnings.push({
       code: "low-coverage",
@@ -210,7 +211,7 @@ export function renderAtlas(
     `<path d="${projected.draw(f)}" fill="${xml(fill)}" stroke="${xml(stroke)}" stroke-width="${size}" opacity="${opacity}" stroke-dasharray="${dash || "none"}"/>`;
   const land = data.land.map(projected.draw).join("");
   const svg = [
-    `<svg data-chrome="${chrome.id}" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Microsoft YaHei, SimHei, Noto Sans CJK SC, ${xml(theme.typography.labelFont)}"><defs><clipPath id="frame">${rect(0, 0, w, h, "white")}</clipPath><clipPath id="land"><path d="${land}"/></clipPath>${raster ? `<image id="relief" width="${w}" height="${h}" preserveAspectRatio="none" xlink:href="data:image/png;base64,${raster}"/>` : ""}</defs>`,
+    `<svg data-chrome="${chrome.id}" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Microsoft YaHei, SimHei, Noto Sans CJK SC, Segoe UI, Arial, Nirmala UI, ${xml(theme.typography.labelFont)}"><defs><clipPath id="frame">${rect(0, 0, w, h, "white")}</clipPath><clipPath id="land"><path d="${land}"/></clipPath>${raster ? `<image id="relief" width="${w}" height="${h}" preserveAspectRatio="none" xlink:href="data:image/png;base64,${raster}"/>` : ""}</defs>`,
     rect(0, 0, width, height, paper),
   ];
   years.forEach((year, i) => {
@@ -233,7 +234,9 @@ export function renderAtlas(
       if (!selected.has(f))
         svg.push(draw(f, colors.backgroundPolity, "none", 0, 0.52));
     groups.forEach((g, j) => {
-      if (!g.length) warn("missing-polity", focus[j].polity);
+      const alternatives = focus[j].match.ambiguous;
+      if (alternatives.length) warn("ambiguous-polity", [focus[j].polity, ...alternatives].join(", "));
+      else if (!g.length) warn("missing-polity", focus[j].polity);
       for (const f of g)
         svg.push(
           draw(
@@ -310,6 +313,8 @@ export function renderAtlas(
     }
     const boxes = new Grid(),
       labels: string[] = [];
+    const dense = pins.length >= 20;
+    const center: LonLat = [0, 0];
     function label(
       [x, y]: LonLat,
       s: string,
@@ -323,7 +328,7 @@ export function renderAtlas(
       const rad = (angle * Math.PI) / 180,
         cos = Math.abs(Math.cos(rad)),
         sin = Math.abs(Math.sin(rad)),
-        yRadius = (size * rows.length) / 2 + 5;
+        yRadius = textRadius(size, rows.length);
       const half = (len / 2) * cos + yRadius * sin,
         dy = yRadius * cos + (len / 2) * sin;
       const dirs = [
@@ -336,8 +341,17 @@ export function renderAtlas(
         [1, 1],
         [-1, 1],
       ];
+      if (dense) {
+        for (const a of [-1, 1])
+          for (const b of [-0.75, -0.5, -0.25, 0.25, 0.5, 0.75])
+            dirs.push([a, b], [b, a]);
+        // Prefer callouts pointing away from the cluster, reducing line crossings.
+        const outward = ([u, v]: number[]) =>
+          ((x - center[0]) * u + (y - center[1]) * v) / Math.hypot(u, v);
+        dirs.sort((a, b) => outward(b) - outward(a));
+      }
       if (centered) dirs.unshift([0, 0]);
-      for (const gap of [tokens.space.labelPad, 24, 42]) {
+      for (const gap of dense ? denseOffsets : [tokens.space.labelPad, 24, 42]) {
         for (const [a, b] of dirs) {
           const cx = x + a * (half + gap),
             cy = y + b * (dy + gap);
@@ -354,12 +368,17 @@ export function renderAtlas(
           )
             continue;
           boxes.push([left, top, right, bottom]);
+          if (dense && gap > 16) {
+            const endX = Math.max(left, Math.min(x, right));
+            const endY = Math.max(top, Math.min(y, bottom));
+            labels.unshift(`<path d="M${x},${y} L${endX},${endY}" fill="none" stroke="${xml(color)}" stroke-width="0.8" opacity="0.55"/>`);
+          }
           labels.push(
             angle
-              ? `<g transform="translate(${cx} ${cy}) rotate(${angle})">${text(0, size * (rows.length > 1 ? -0.15 : 0.35), s, size, color, 700, "middle", true)}</g>`
+              ? `<g transform="translate(${cx} ${cy}) rotate(${angle})">${text(0, size * 0.35 - (rows.length - 1) * leading(size) / 2, s, size, color, 700, "middle", true)}</g>`
               : text(
                   cx,
-                  cy + size * (rows.length > 1 ? -0.15 : 0.35),
+                  cy + size * 0.35 - (rows.length - 1) * leading(size) / 2,
                   s,
                   size,
                   color,
@@ -373,7 +392,8 @@ export function renderAtlas(
       }
       warn("hidden-label", s);
     }
-    const outside = chrome.paint(i, projection, bbox![2] - bbox![0] < 180,
+    const span = bbox![2] - bbox![0];
+    const outside = chrome.paint(i, projection, (span < 0 ? span + 360 : span) < 180,
       { text, ink, paper, labels, boxes, data, hide: (name) => warn("hidden-label", name) });
     if (spec.compass ?? spec.layout?.compass ?? spec.layout?.northArrow) {
       const x = w - 36,
@@ -400,7 +420,9 @@ export function renderAtlas(
       pt: [x, y],
       size,
     } of marks) {
-      const r = size * 0.6;
+      center[0] += x / marks.length;
+      center[1] += y / marks.length;
+      const r = size * 0.6 + (dense ? 2 : 0);
       boxes.push([x - r, y - r, x + r, y + r]);
     }
     const radius = ([x, y]: LonLat) =>
@@ -442,7 +464,7 @@ export function renderAtlas(
             rad = (angle * Math.PI) / 180;
           const size = tokens.type.route,
             half = measure(a.label, size) / 2,
-            dy = a.label.includes("\n") ? size + 4 : size * 0.5 + 4;
+            dy = textRadius(size, a.label.split("\n").length);
           const u =
               Math.abs(Math.cos(rad)) * half + Math.abs(Math.sin(rad)) * dy,
             v = Math.abs(Math.sin(rad)) * half + Math.abs(Math.cos(rad)) * dy;
@@ -460,7 +482,7 @@ export function renderAtlas(
               continue;
             boxes.push([cx - u, cy - v, cx + u, cy + v]);
             labels.push(
-              `<g transform="translate(${cx} ${cy}) rotate(${angle})">${text(0, dy > size ? -2 : 5, a.label, size, result.color, 700, "middle", true)}</g>`,
+              `<g transform="translate(${cx} ${cy}) rotate(${angle})">${text(0, a.label.includes("\n") ? -size * 0.35 : 5, a.label, size, result.color, 700, "middle", true)}</g>`,
             );
             return;
           }
@@ -483,7 +505,7 @@ export function renderAtlas(
         label(
           [x + dx, y + dy],
           pin.label,
-          tokens.type.place + [0, 2, 0, -2][tier],
+          (dense ? (pins.length > 50 ? 11 : 13) : tokens.type.place) + [0, 2, 0, -2][tier],
           pin.color ?? ink,
           !!pin.style?.offset,
         );
@@ -523,7 +545,7 @@ export function renderAtlas(
       for (const size of multi ? [15, 13] : [tokens.type.polity, 17, 14]) {
         const rows = name.split("\n"),
           half = Math.max(...rows.map((row) => measure(row, size))) / 2,
-          dy = (size * rows.length) / 2 + 5;
+          dy = textRadius(size, rows.length);
         const pt = pole(
           groups[j],
           projection,

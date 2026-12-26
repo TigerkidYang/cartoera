@@ -15,7 +15,7 @@ function printHelp(): void {
   console.log(`CartoEra CLI (v0.2) — Historical Map as Code
 
 Usage:
-  cartoera list-polities --year <year> --data <pack-dir>
+  cartoera list-polities --year <year> [--name <query>] --data <pack-dir>
   cartoera list-events --year <year> [--window <years>] [--bbox minLon,minLat,maxLon,maxLat] --data <pack-dir>
   cartoera list-presets
   cartoera resolve-place <name> [--year <year>] --data <pack-dir>
@@ -79,7 +79,7 @@ async function main() {
     console.log(
       JSON.stringify(
         command === "list-polities"
-          ? await load().listPolities(year!)
+          ? await load().listPolities(year!, undefined, option("--name"))
           : await load().resolvePlace(name, year),
       ),
     );

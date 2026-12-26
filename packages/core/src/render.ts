@@ -17,6 +17,7 @@ export interface RenderDiagnostics {
       | "layer-unavailable"
       | "route-too-short"
       | "route-zero-length"
+      | "ambiguous-polity"
       | "missing-polity"
       | "hidden-label"
       | "clipped-label"

@@ -102,7 +102,7 @@ const zone = z
   );
 const highlight = z.strictObject({
   ...feature,
-  polity: id,
+  polity: z.string().trim().min(1),
   year: year.optional(),
   role: z
     .enum(["primary", "secondary", "ally", "rival", "vassal", "context"])
@@ -180,8 +180,8 @@ const schema = z
       .strictObject({
         bbox: z
           .tuple([lon, lat, lon, lat])
-          .refine(([a, b, c, d]) => a < c && b < d),
-        fit: z.array(id).min(1),
+          .refine(([a, b, c, d]) => a !== c && a - c !== 360 && b < d),
+        fit: z.array(z.string().trim().min(1)).min(1),
         padding: z.union([
           unit.lt(0.5),
           str.regex(/^\d+(\.\d+)?%$/).refine((s) => parseFloat(s) < 50),

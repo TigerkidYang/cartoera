@@ -47,7 +47,10 @@ export function loadPack(path: string) {
 }
 
 const require = createRequire(import.meta.url);
-const files = ["msyh.ttc", "msyhbd.ttc", "simhei.ttf"]
+const files = [
+  "msyh.ttc", "msyhbd.ttc", "simhei.ttf",
+  "segoeui.ttf", "arial.ttf", "Nirmala.ttf", "Nirmala.ttc",
+]
   .map((file) => join(process.env.WINDIR ?? "C:/Windows", "Fonts", file))
   .filter((file) => existsSync(file));
 export const font = {
@@ -95,7 +98,7 @@ export async function renderPng(
   systemFallback = false,
 ) {
   const atlas = svg.includes('font-family="Microsoft YaHei, SimHei,');
-  if (files.length === 3 && atlas)
+  if (files.some(file => basename(file) === "msyh.ttc") && atlas)
     return (await (buffered ??= bufferedRenderer()))(svg, value);
   const image = new Resvg(svg, {
     fitTo: { mode: "zoom", value },

@@ -40,6 +40,7 @@ class GazetteerTest(unittest.TestCase):
             with ZipFile(path, "w") as archive:
                 fields = ["745044", "İstanbul", "Istanbul", "Stamboul", "41", "29",
                           "P", "PPLA", "TR", "", "", "", "", "", "100"]
+                archive.writestr("alternateNamesV2.txt", "")
                 archive.writestr("cities15000.txt", "\t".join(fields).encode())
             rows = dict(places=[dict(id="520985", title="Byzantium", reprLong="29",
                                      reprLat="41", minDate="-750", maxDate="640")],
@@ -54,6 +55,27 @@ class GazetteerTest(unittest.TestCase):
                 self.assertEqual(names["Byzantion"]["toYear"], 640)
                 self.assertEqual(names["君士坦丁堡"]["fromYear"], 330)
                 self.assertFalse(read([0, 0, 1, 1], [117], False))
+
+    def test_automatic_site_link_and_alternate_names(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sample.zip"
+            with ZipFile(path, "w") as archive:
+                archive.writestr("cities15000.txt", "1\tNew Town\tNew Town\t\t3\t2\tP\tPPL\tXX\t\t\t\t\t\t100\n")
+                archive.writestr("alternateNamesV2.txt",
+                                 "1\t1\ten\tOld Town\t\t\t\t1\t1200\t1300\n"
+                                 "2\t1\tru\tГород\t1\t\t\t\t\t\n")
+            rows = dict(places=[dict(id="2", title="New-Tówn", featureTypes="settlement",
+                                     reprLong="2.01", reprLat="3", minDate="50", maxDate="700")],
+                        names=[dict(pid="/places/2", nameAttested="Urbs", nameLanguage="la",
+                                    nameTransliterated="", minDate="80", maxDate="400")])
+            read = builder["gazetteer"]
+            with patch.dict(read.__globals__, fetch=lambda *_: path, classical_rows=rows.get):
+                place, = read([1, 2, 3, 4], [100])
+                self.assertEqual(place["localizedNames"]["ru"], "Город")
+                self.assertEqual(place["classicalSites"][0]["id"], "pleiades:2")
+                self.assertEqual(place["source"], builder["GEONAMES"] + " + " + builder["PLEIADES"])
+                self.assertEqual([(n["text"], n["toYear"]) for n in place["names"]],
+                                 [("Old Town", 1300), ("Urbs", 400)])
 
     def test_events(self):
         with tempfile.TemporaryDirectory() as tmp:

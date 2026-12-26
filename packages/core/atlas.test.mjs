@@ -5,6 +5,7 @@ import {
   listPresets,
   validateSpec,
   renderMapSvg,
+  renderMap,
   InMemoryDataProvider,
 } from "./dist/index.js";
 import { projectionFor, fitMap, pole, Grid } from "./dist/geography.js";
@@ -457,4 +458,56 @@ test("viewport caching matches D3 clipping across projections and hemispheres", 
       assert.equal(projected.area(feature), path.area(feature));
     }
   }
+});
+
+test("aliases resolve only within each slice and ambiguous aliases never paint", async () => {
+  const data = {
+    ...pack,
+    polityAliases: { A: ["État A", "Shared"], B: ["Shared"] },
+    polities: { ...pack.polities, 300: [a, b] },
+  };
+  const db = new InMemoryDataProvider(data);
+  assert.equal((await db.listPolities(100, undefined, "  ETAT  A ")).polities[0].id, "A");
+  assert.equal((await db.listPolities(200, undefined, "État A")).missingReason, "missing");
+  assert.equal((await db.listPolities(300, undefined, "Shared")).polities.length, 2);
+  const spec = {
+    years: [100, 200],
+    region: { fit: ["Shared"] },
+    layers: { highlight: [{ polity: " shared " }] },
+  };
+  const { svg } = await renderMap(spec, db);
+  assert.equal(svg.match(/data-overlay="legend"/g)?.length, 1);
+  const result = renderMapSvg({ ...spec, years: [300, 100] }, data);
+  assert.ok(result.diagnostics.warningDetails.some(w => w.code === "ambiguous-polity"));
+});
+
+test("wrapped and polar extents fit finite coordinates", () => {
+  const pacific = fitMap([150, -30, -150, 20], 800, 600, 10);
+  assert.ok(Math.abs(pacific([179, 0])[0] - pacific([-179, 0])[0]) < 40);
+  for (const bbox of [[150,-30,-150,20], [-180,60,180,90], [-180,-90,180,-60]]) {
+    const { svg } = renderMapSvg({ year: 100, region: { bbox } }, pack);
+    assert.doesNotMatch(svg, /NaN|Infinity/);
+  }
+});
+
+test("place aliases normalize punctuation and retain dated source names", async () => {
+  const db = new InMemoryDataProvider({ ...pack, places: [{
+    name: "Test-Site", coords: [1, 2], source: "test", alternateNames: ["l’île"],
+    names: [{ text: "Old Site", lang: "la", usage: "original", fromYear: 20, toYear: 120 }],
+  }] });
+  for (const query of ["Test  Site", "TEST‑SITE", "l'ile"])
+    assert.equal((await db.resolvePlace(query, 100)).place.historicalName, "Old Site");
+  assert.equal((await db.resolvePlace("Test Site", 121)).place.historicalName, undefined);
+});
+
+test("former period names preserve homonyms without leaking into current labels", async () => {
+  const db = new InMemoryDataProvider({ ...pack, places: [
+    { id: "one", name: "New Town", coords: [0, 0], source: "test",
+      names: [{ text: "Old Town", lang: "en", usage: "period", toYear: 1800 }] },
+    { id: "two", name: "Old Town", coords: [1, 1], source: "test" },
+  ] });
+  const hit = await db.resolvePlace("Old Town", 1900);
+  assert.equal(hit.found, false);
+  assert.equal(hit.candidates.length, 2);
+  assert.equal((await db.resolvePlace("one", 1900)).place.historicalName, undefined);
 });

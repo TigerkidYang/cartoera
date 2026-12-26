@@ -97,6 +97,17 @@ export function planChrome(
   const subtitle = multi ? "" : spec.subtitle;
   const titleHeight = (multi ? 34 : 40) + (subtitle ? 19 : 0);
   const rowHeight = Math.max(21, ls.fontSize + 7);
+  const shared = new Map<string, { name: string; j: number; color: string }>();
+  if (multi) {
+    legend.placement = "outside-bottom";
+    if (typeof layout.legend !== "object" || !layout.legend.orientation)
+      legend.orientation = "horizontal";
+    for (const panel of panels)
+      for (const item of panel.legend) {
+        const color = panel.accent(item.j);
+        shared.set(JSON.stringify([item.name, color]), { ...item, color });
+      }
+  }
   const plans = panels.map(({ legend: items }, i) => {
     const year = spec.years?.[i] ?? spec.year!;
     const heading = multi
@@ -109,11 +120,9 @@ export function planChrome(
     const showCredit =
       credit.visible &&
       (!multi || year !== resolved[i] || layout.attribution !== undefined);
-    const entries =
-      legend.visible &&
-      (!multi || layout.legend === true || typeof layout.legend === "object")
-        ? items
-        : [];
+    const entries = !legend.visible ? [] : multi
+      ? (i === 0 ? [...shared.values()] : [])
+      : items.map(item => ({ ...item, color: panels[i].accent(item.j) }));
     const right = legend.placement === "outside-right";
     const limit = right ? width * 0.4 : width;
     const size = entries.reduce(
@@ -337,7 +346,7 @@ export function planChrome(
                 sy,
                 11,
                 11,
-                xml(panels[i].accent(sample.j)),
+                xml(sample.color),
                 'rx="2"',
               ) +
               text(

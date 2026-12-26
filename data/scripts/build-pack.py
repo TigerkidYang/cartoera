@@ -7,6 +7,8 @@ import io
 import json
 import math
 import sys
+import unicodedata
+import re
 from pathlib import Path
 from urllib.request import urlretrieve
 from zipfile import ZipFile
@@ -111,6 +113,49 @@ def classical_rows(kind):
         yield from csv.DictReader(stream)
 
 
+def normalized(text):
+    value = unicodedata.normalize("NFD", text.lower())
+    value = re.sub(r"(?<=[a-z])[\u0300-\u036f]+", "", value)
+    return " ".join(re.sub("[‐‑–—-]", " ", re.sub("['’ʼ]", "", value)).split())
+
+
+def translations(places):
+    path = fetch("alternateNamesV2.zip", "https://download.geonames.org/export/dump/alternateNamesV2.zip")
+    with ZipFile(path) as archive, archive.open("alternateNamesV2.txt") as stream:
+        for line in stream:
+            fields = line.rstrip(b"\r\n").split(b"\t")
+            place = places.get(fields[1].decode())
+            if not place:
+                continue
+            lang, text, preferred, short, colloquial, historic, start, end = (
+                f.decode() for f in fields[2:10])
+            if not (historic == "1" or start or end or lang in ("zh", "zh-CN", "zh-TW", "en", "ar", "ru")):
+                continue
+            if not text or lang in ("link", "post", "iata", "icao", "wkdt"):
+                continue
+            dates = {}
+            for key, date in (("fromYear", start), ("toYear", end)):
+                if re.fullmatch(r"-?\d{1,4}(-\d{2}){0,2}", date):
+                    dates[key] = int(re.match(r"-?\d+", date)[0])
+            lang = {"zh": "zh-Hans", "zh-CN": "zh-Hans", "zh-TW": "zh-Hant"}.get(lang, lang)
+            if text != place["name"] and text not in place["alternateNames"]:
+                place["alternateNames"].append(text)
+            if historic == "1" or start or end:
+                place.setdefault("names", []).append(dict(text=text, lang=lang or "und",
+                    usage="period" if dates else "original", source=GEONAMES, **dates))
+            elif not (short or colloquial):
+                local = place.setdefault("localizedNames", {})
+                if preferred or lang not in local:
+                    local[lang] = text
+
+
+def distance(a, b):
+    x, y = map(math.radians, a)
+    u, v = map(math.radians, b)
+    return 12742 * math.asin(min(1, math.hypot(math.sin((y-v)/2),
+        math.sqrt(math.cos(y)*math.cos(v))*math.sin((x-u)/2))))
+
+
 def gazetteer(bounds, years, pleiades=True):
     progress("Reading GeoNames cities ...")
     cities = fetch("cities15000.zip", "https://download.geonames.org/export/dump/cities15000.zip")
@@ -124,6 +169,8 @@ def gazetteer(bounds, years, pleiades=True):
                                     countryCode=r[8], population=int(r[14] or 0),
                                     alternateNames=sorted(set([r[2], *r[3].split(",")]) - {"", r[1]}),
                                     source=GEONAMES)
+    progress("Filtering GeoNames alternate names ...")
+    translations(places)
     links = {}
     curated = Path(__file__).resolve().parents[1] / "curated/historical-names.json"
     for row in json.loads(curated.read_bytes())["places"]:
@@ -133,13 +180,21 @@ def gazetteer(bounds, years, pleiades=True):
                 continue
             place["source"] += " + " + CURATED
         elif point(*row["coords"], bounds):
-            place = places[row["id"]] = dict(id=row["id"], coords=row["coords"], source=CURATED)
+            hits = [k for k, city in places.items() if
+                    normalized(city["name"]) == normalized(row["localizedNames"]["en"])
+                    and distance(city["coords"], row["coords"]) <= 5]
+            if len(hits) == 1:
+                place = places[hits[0]]
+                place.setdefault("alternateNames", []).append(row["id"])
+                place["source"] += " + " + CURATED
+            else:
+                place = places[row["id"]] = dict(id=row["id"], coords=row["coords"], source=CURATED)
         else:
             continue
         local = row["localizedNames"]
         if "name" in place and place["name"] != local["en"]:
             place["alternateNames"].append(place["name"])
-        place.update(name=local["en"], localizedNames=local, names=[])
+        place.update(name=local["en"], localizedNames={**place.get("localizedNames", {}), **local}, names=place.get("names", []))
         for entry in row.get("names", []):
             dates = {k: entry[k] for k in ("fromYear", "toYear") if k in entry}
             for lang in local:
@@ -150,6 +205,10 @@ def gazetteer(bounds, years, pleiades=True):
     if pleiades:
         progress("Joining Pleiades places and names ...")
         selected = {}
+        city_index = {}
+        for city_key, city in places.items():
+            for name in [city["name"], *city.get("alternateNames", [])]:
+                city_index.setdefault(normalized(name), set()).add(city_key)
         for r in classical_rows("places"):
             coords = point(r["reprLong"], r["reprLat"], bounds)
             dates = interval(r)
@@ -158,12 +217,23 @@ def gazetteer(bounds, years, pleiades=True):
                 continue
             pid = r["id"]
             key = "pleiades:" + pid
+            types = r.get("featureTypes", "").split(", ")
+            if pid not in links and "settlement" in types and "archaeological-site" not in types:
+                # Require both independent name evidence and a unique nearby settlement.
+                titles = re.split(r"[/,]", r["title"])
+                context = re.split(r"[/,]", r.get("geoContext", ""))
+                context = [re.sub(r"\s+[A-Z]{3}$", "", t.split(" at ")[-1].strip()) for t in context]
+                matches = {k for title in titles + context for k in city_index.get(normalized(title), ())
+                           if distance(coords, places[k]["coords"]) <= (5 if title in titles else 8)}
+                if len(matches) == 1:
+                    links[pid] = places[matches.pop()]
             if pid in links:
                 place = links[pid]
                 if PLEIADES not in place["source"]:
                     place["source"] += " + " + PLEIADES
                 place.setdefault("classicalSites", []).append(dict(id=key, name=r["title"], coords=coords, **dates))
-                place["alternateNames"].append(r["title"])
+                place.setdefault("alternateNames", []).append(r["title"])
+                place.setdefault("names", [])
             else:
                 place = places[key] = dict(id=key, name=r["title"], names=[], source=PLEIADES,
                                            coords=coords, **dates)
@@ -221,6 +291,7 @@ def build(years, bounds, out, pad=15, pleiades=True, include_battles=True, radiu
         pack[key] = [part for f in natural(name) for part in clip(
             f, {"rank": f["properties"].get("scalerank", 0)}, basemap, line=key == "rivers")]
     mask = sh.STRtree([sh.set_precision(shape(f["geometry"]), .001) for f in pack["land"]])
+    pack["polityAliases"] = json.loads((Path(__file__).resolve().parents[1] / "curated/polity-aliases.json").read_bytes())
     pack["places"] = gazetteer(physical, years, pleiades)
     pack["events"] = list(battles(bounds, years, radius)) if include_battles else []
     progress(f"Selected {len(pack['places'])} places and {len(pack['events'])} battles")

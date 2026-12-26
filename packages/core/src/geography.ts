@@ -84,10 +84,11 @@ export function projectedPaths(
 }
 
 export function projectionFor([a, b, c, d]: BBox) {
+  if (c < a) c += 360;
   const lon = (a + c) / 2,
     lat = (b + d) / 2,
     span = d - b;
-  if (c - a >= 300 && span >= 140) return geoNaturalEarth1();
+  if (c - a >= 300 && Math.abs(lat) < 60) return geoNaturalEarth1().rotate([-lon, 0]);
   if (Math.abs(lat) < 60 && c - a > 1.4 * span)
     return geoConicEqualArea()
       .rotate([-lon, 0])
@@ -97,7 +98,8 @@ export function projectionFor([a, b, c, d]: BBox) {
 }
 
 export function fitMap(bounds: BBox, w: number, h: number, m: number) {
-  const [a, b, c, d] = bounds,
+  const [a, b, east, d] = bounds,
+    c = east < a ? east + 360 : east,
     coordinates: LonLat[] = [];
   if (!(a < c && b < d && m >= 0 && 2 * m < Math.min(w, h)))
     throw Error("Invalid extent or padding");

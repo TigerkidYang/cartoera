@@ -4,8 +4,11 @@ import {
   type LonLat,
   type LayersSpec,
 } from "./spec.js";
-import { type NameEntry, type PlaceRecord, activeName, nearestYear } from "./data.js";
+import { type NameEntry, type PlaceRecord, activeName, nearestYear, polityFeatures } from "./data.js";
 import type { MapDataset } from "./atlas.js";
+// Search progressively wider callout rings only on crowded panels.
+export const denseOffsets = Array.from({ length: 34 }, (_, i) => 10 + 9 * i);
+
 export function displayName(
   spec: CartoEraSpec,
   year: number,
@@ -116,16 +119,16 @@ export function panelLayers(
     return place(typeof v === "string" ? v : "name" in v ? v.name : v.place)
       ?.coords;
   };
-  const slice = data.polities[nearestYear(data, year)];
+  const resolved = nearestYear(data, year);
   const highlight = (l.highlight ?? [])
     .filter(active)
     .filter((a) => a.year === undefined || a.year === year)
     .map((a) => {
-      const props = slice.find(
-        (f) => f.properties?.Name === a.polity || String(f.id) === a.polity,
-      )?.properties;
+      const match = polityFeatures(data, resolved, a.polity);
+      const props = match.features[0]?.properties;
       return {
         ...a,
+        match,
         label: displayName(
           spec,
           year,

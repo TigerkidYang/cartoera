@@ -25,6 +25,7 @@ const region = z
 const inputs = {
   list_capabilities: z.strictObject({}),
   list_polities: z.strictObject({
+    query: z.string().trim().min(1).optional(),
     year,
     region,
   }),
@@ -84,8 +85,8 @@ export function createTools(source: DataSource, output: string) {
         inputs.list_capabilities.parse(args);
         return listCapabilities();
       case "list_polities": {
-        const { year, region } = inputs.list_polities.parse(args);
-        return (await db()).listPolities(year, region);
+        const { year, region, query } = inputs.list_polities.parse(args);
+        return (await db()).listPolities(year, region, query);
       }
       case "list_events": {
         const { year, region, windowYears } = inputs.list_events.parse(args);

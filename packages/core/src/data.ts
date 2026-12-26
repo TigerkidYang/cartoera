@@ -1,6 +1,7 @@
 import type { BBox, LonLat } from "./spec.js";
 
 export interface PolityRecord {
+  aliases?: string[];
   id: string;
   name: string;
   localizedNames?: Record<string, string>;
@@ -62,6 +63,7 @@ export interface PolityQueryResult {
   snapped: boolean;
   source: string;
   polities: PolityRecord[];
+  missingReason?: string;
 }
 
 export interface PlaceResolutionResult {
@@ -77,7 +79,7 @@ export interface PlaceResolutionResult {
  * Separates deterministic querying from user/AI-injected geometry.
  */
 export interface HistoricalDataProvider {
-  listPolities(year: number, region?: BBox): Promise<PolityQueryResult>;
+  listPolities(year: number, region?: BBox, query?: string): Promise<PolityQueryResult>;
   listEvents(
     year: number,
     region?: BBox,
@@ -134,8 +136,31 @@ function normalizeName(value: string) {
     .toLowerCase()
     .normalize("NFD")
     .replace(/(\p{Script=Latin})\p{M}+/gu, "$1")
-    .replace(/['’ʼ]/g, "")
+    .replace(/['’ʼ‘ʻ＇]/gu, "")
+    .replace(/[\p{Pd}\s]+/gu, " ")
+    .trim()
     .normalize("NFC");
+}
+
+// Resolve against the selected slice only. Multiple polygons may share one name.
+export function resolvePolity(data: MapDataset, names: Iterable<string>, query: string) {
+  const key = normalizeName(query);
+  const exact = new Set<string>(), aliases = new Set<string>();
+  for (const name of names) {
+    if (normalizeName(name) === key) exact.add(name);
+    else if (data.polityAliases?.[name]?.some((a) => normalizeName(a) === key))
+      aliases.add(name);
+  }
+  return [...(exact.size ? exact : aliases)].sort();
+}
+
+export function polityFeatures(data: MapDataset, year: number, query: string) {
+  const slice = data.polities[year];
+  const ids = slice.filter((f) => f.id != null && String(f.id) === query.trim());
+  const matches = resolvePolity(data, new Set(slice.map((f) => f.properties?.Name).filter(Boolean)), query);
+  const features = ids.length ? ids : matches.length === 1
+    ? slice.filter((f) => f.properties?.Name === matches[0]) : [];
+  return { features, ambiguous: !features.length && matches.length > 1 ? matches : [] };
 }
 
 const compare = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
@@ -165,6 +190,13 @@ function atYear(place: PlaceRecord, key: string, year?: number): PlaceRecord {
       (a, b) =>
         Number(!!b.preferred) - Number(!!a.preferred) ||
         Number(b.usage === "period") - Number(a.usage === "period") ||
+        Number(b.lang === "la") - Number(a.lang === "la") ||
+        Number(b.text === place.name && !place.classicalSites) -
+          Number(a.text === place.name && !place.classicalSites) ||
+        Number(b.text !== place.name) - Number(a.text !== place.name) ||
+        (b.fromYear ?? -Infinity) - (a.fromYear ?? -Infinity) ||
+        Number(b.lang !== "und") - Number(a.lang !== "und") ||
+        a.text.length - b.text.length ||
         compare(a.text, b.text),
     );
   if (!active?.length) return place;
@@ -173,14 +205,13 @@ function atYear(place: PlaceRecord, key: string, year?: number): PlaceRecord {
   const matched = active.find((n) => normalizeName(n.text) === key);
   const period =
     active.find((n) => n.usage === "period" && n.lang === "en") ??
-    active.find((n) => n.usage === "period");
+    active.find((n) => n.usage === "period" && n.preferred);
   return {
     ...place,
     historicalName:
       period?.text ??
       place.historicalName ??
-      matched?.text ??
-      localizedNames.en ??
+      (matched?.usage === "period" ? matched.text : undefined) ??
       active[0].text,
     localizedNames: { ...place.localizedNames, ...localizedNames },
   };
@@ -224,7 +255,14 @@ export class InMemoryDataProvider implements HistoricalDataProvider {
     }
   >();
 
-  async listPolities(requestedYear: number, region?: BBox) {
+  async listPolities(requestedYear: number, region?: BBox, query?: string): Promise<PolityQueryResult> {
+    if (region && region[0] > region[2]) {
+      const [w, s, e, n] = region;
+      const left = await this.listPolities(requestedYear, [w, s, 180, n]);
+      const right = await this.listPolities(requestedYear, [-180, s, e, n]);
+      const names = new Set([...left.polities, ...right.polities].map(p => p.name));
+      return this.polityResult(left, [...names].sort(), query);
+    }
     const resolvedYear = nearestYear(this.data, requestedYear),
       source = borderSource(this.data, resolvedYear);
     const features = this.data.polities[resolvedYear];
@@ -266,12 +304,18 @@ export class InMemoryDataProvider implements HistoricalDataProvider {
       index.names = [...names].sort();
       index.region = region && [...region];
     }
+    return this.polityResult({ requestedYear, resolvedYear, snapped: requestedYear !== resolvedYear, source }, index.names, query);
+  }
+
+  private polityResult(info: Omit<PolityQueryResult, "polities">, names: string[], query?: string) {
+    const { source, resolvedYear } = info;
+    const selected = query === undefined ? names : resolvePolity(this.data, names, query);
     return {
-      requestedYear,
-      resolvedYear,
-      snapped: requestedYear !== resolvedYear,
-      source,
-      polities: index.names.map((name) => ({
+      ...info,
+      ...(query !== undefined && selected.length !== 1 ?
+        { missingReason: selected.length ? "Ambiguous polity name" : "missing" } : {}),
+      polities: selected.map((name) => ({
+        ...(this.data.polityAliases?.[name] ? { aliases: [...this.data.polityAliases[name]] } : {}),
         name,
         id: name,
         source,
@@ -362,20 +406,28 @@ export class InMemoryDataProvider implements HistoricalDataProvider {
         continue;
       const matches = (v?: string) => !!v && normalizeName(v) === key;
       const entries = p.names?.filter((n) => matches(n.text)) ?? [];
+      const canonical = [p.name, p.historicalName, ...Object.values(p.localizedNames ?? {})].some(matches);
+      const linked = p.classicalSites?.find(site => matches(site.id));
+      if (linked && year !== undefined &&
+          (year < (linked.fromYear ?? -Infinity) || year > (linked.toYear ?? Infinity))) continue;
+      const siteActive = year !== undefined && p.classicalSites?.some(site =>
+        (site.fromYear ?? -Infinity) <= year && year <= (site.toYear ?? Infinity));
+      // Past period names remain identity evidence even outside their display
+      // window. Only atYear selects a label for the requested date.
+      const named = entries.some(n => n.usage === "period" ||
+        (year !== undefined && activeName(n, year)));
+      // Preserve competing canonical homonyms. A dated site link disambiguates
+      // modern cities when only one has evidence in the requested period.
+      const classical = year !== undefined && entries.some(n =>
+        (n.lang === "la" || n.lang === "grc") && activeName(n, year));
       const score =
-        matches(p.id) || p.classicalSites?.some((site) => matches(site.id))
+        matches(p.id) || linked
           ? 5
-          : year !== undefined && entries.some((n) => activeName(n, year))
+          : (canonical && siteActive) || classical
             ? 4
-            : [
-                  p.name,
-                  p.historicalName,
-                  ...Object.values(p.localizedNames ?? {}),
-                ].some(matches)
+            : canonical || named
               ? 3
-              : entries.length
-                ? 2
-                : 1;
+              : entries.some(n => n.preferred) ? 2 : 1;
       if (score < best) continue;
       if (score > best) candidates.length = 0;
       best = score;
