@@ -390,35 +390,40 @@ Require three distinct vertices, closure, positive absolute area and no self-int
 
 ### 6.5 Layout slots and collisions
 
+Chrome is a registry recipe for title, legend, scale, attribution and border width. `layout.chrome` selects `full-bleed` by default. Other built-ins are `bare`, `academic-journal` and `editorial-plate`. The [specification](SPEC.md#map-chrome) lists defaults and overrides. The registry exposes `chromePresets`, `titleStyles` and `legendStyles` through `list()`, `listPresets()` and `listCapabilities()`.
+
+Use `layout.title` and `layout.legend` to override individual fields. All four corners stack inward. Titles also support `outside-top` and `outside-bottom`. Legends support `outside-bottom` and `outside-right`. Attribution can join the bottom band. The planner measures headings, matched legend rows and credits before fitting the projection. Comparison cells use the largest required band on each side to keep a common scale. The renderer clips geography to that frame, reserves inside boxes for label avoidance and emits external marks outside the clip.
+
+Title recipes include `floating-pill`, `minimal-text`, `academic-cartouche` and `caption-below`. Legend recipes include `floating-card`, `compact-inline`, `academic-box` and `borderless`. Both use theme ink and paper with numeric opacity, radius, stroke width and font size. Title recipes also set weight. Orientation belongs to the legend layout.
+
 ```ts
-interface Layout {
-  mode?: "single" | "comparison"
-  columns?: number
-  legend?: "auto" | "outside" | "off"
-  scaleBar?: boolean
-  northArrow?: boolean
-  notes?: string[]
-  yearBadge?: boolean
-}
+import { createRegistry, renderMapSvg } from "@cartoera/core";
+
+const registry = createRegistry();
+registry.register({
+  type: "titleStyle", id: "lab/heading", version: "1", api: 1,
+  value: { ...registry.require("titleStyle", "minimal-text"), weight: 700 },
+});
+registry.register({
+  type: "legendStyle", id: "lab/key", version: "1", api: 1,
+  value: { ...registry.require("legendStyle", "academic-box"), stroke: 0.5 },
+});
+const base = registry.require("chrome", "academic-journal");
+registry.register({
+  type: "chrome", id: "lab/figure", version: "1", api: 1,
+  value: {
+    ...base,
+    title: { ...base.title, style: "lab/heading", placement: "outside-top" },
+    legend: { ...base.legend, style: "lab/key", placement: "outside-right" },
+  },
+});
+const figure = renderMapSvg(
+  { ...spec, layout: { ...spec.layout, chrome: "lab/figure" } },
+  dataset, registry.freeze(),
+);
 ```
 
-```yaml
-title: Balkan Peninsula
-subtitle: Borders at a common extent
-years: [1878, 1913]
-region: { bbox: [15, 39, 29, 48] }
-layout:
-  mode: comparison
-  columns: 2
-  legend: outside
-  scaleBar: true
-  northArrow: true
-  notes: [See each panel for boundary dates]
-```
-
-Measure title, subtitle, year badge and footer credits before dividing equal frames. years defaults to comparison with ceil(sqrt(count)) columns in row order. Share extent union, projection, scale and slots. Resolve names and conditions per panel without copying missing polities. Invert at scale placement and choose 1/2/5 × integer powers of 10. Use the local true north tangent and warn when hiding the compass at poles or noninvertible positions.
-
-Try auto legend bottom right, bottom left, top right and top left, avoiding subjects, routes and reserved boxes. Otherwise refit once with an external right column shared across comparisons. Keep dispute keys and credits even when off. Try eight directions by mandatory status, tier and stable ID. Score overlap area, overflow and leader length with fixed ties. Drop minor context first. Block final output for unplaced subjects. Never shrink indefinitely or clip footnotes.
+Registration validates and freezes a copy of each recipe. Map validation checks the selected IDs against the supplied snapshot. Custom IDs are local to that registry. The SVG identifies the selected preset with `data-chrome` and visible styles with `data-title-style` and `data-legend-style`.
 
 ## 7. Unit 5 — Themes and design tokens
 

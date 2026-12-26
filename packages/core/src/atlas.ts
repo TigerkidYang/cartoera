@@ -1,4 +1,5 @@
-import { geoGraticule, geoDistance, geoPath } from "d3-geo";
+import { planChrome, measure, rect } from "./chrome.js";
+import { geoGraticule, geoPath } from "d3-geo";
 import type { Feature } from "geojson";
 import { fitMap, Grid, pole, relief } from "./geography.js";
 import { nearestYear, borderSource, physicalSource } from "./data.js";
@@ -24,20 +25,6 @@ export interface MapDataset {
   lakes?: Feature[];
   polities: Record<number, Feature[]>;
 }
-const rect = (
-  x: number,
-  y: number,
-  w: number,
-  h: number,
-  c: string,
-  extra = "",
-) =>
-  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${extra}/>`;
-const measure = (s: string, size: number) =>
-  Array.from(s).reduce(
-    (n, ch) => n + (ch.charCodeAt(0) < 128 ? 0.67 : 1) * size,
-    0,
-  ) + 10;
 export function renderAtlas(
   spec: CartoEraSpec,
   data: MapDataset,
@@ -114,8 +101,8 @@ export function renderAtlas(
   );
   const rows = Math.ceil(years.length / columns);
   const gap = 2;
-  const w = (width - gap * (columns - 1)) / columns;
-  const h = (height - gap * (rows - 1)) / rows;
+  const cw = (width - gap * (columns - 1)) / columns;
+  const ch = (height - gap * (rows - 1)) / rows;
   const layout = spec.layout ?? {};
   const slots = new Map<string, number>(),
     used = new Set<number>();
@@ -172,6 +159,32 @@ export function renderAtlas(
     });
     bbox = [a, b, c, d];
   }
+  const content = years.map((year, i) => {
+    const slice = data.polities[resolved[i]],
+      {
+        highlight: focus,
+        pins,
+        zones,
+        arrows,
+      } = panels?.[i] ?? panelLayers(spec, year, data);
+    const groups = focus.map((a) =>
+      slice.filter(
+        (f) => f.properties?.Name === a.polity || String(f.id) === a.polity,
+      ),
+    );
+    const accent = (j: number) =>
+      focus[j].style?.fill ??
+      focus[j].color ??
+      (role(focus[j]) === "context"
+        ? colors.backgroundPolity
+        : colors.accentPalette[slots.get(focus[j].polity)!]);
+    const legend = focus.flatMap((a, j) =>
+      groups[j].length ? [{ name: (a.label || a.polity).replaceAll("\n", " / "), j }] : [],
+    );
+    return { slice, focus, pins, zones, arrows, groups, accent, legend };
+  });
+  const chrome = planChrome(spec, registry, cw, ch, content, resolved);
+  const { w, h } = chrome;
   const pad = spec.region.padding ?? (spec.region.bbox ? 0.02 : 0.15);
   const margin =
     Math.min(w, h) * (typeof pad === "string" ? parseFloat(pad) / 100 : pad);
@@ -200,31 +213,14 @@ export function renderAtlas(
     `<path d="${path(f) ?? ""}" fill="${xml(fill)}" stroke="${xml(stroke)}" stroke-width="${size}" opacity="${opacity}" stroke-dasharray="${dash || "none"}"/>`;
   const land = data.land.map((f) => path(f)).join("");
   const svg = [
-    `<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Microsoft YaHei, SimHei, Noto Sans CJK SC, ${xml(theme.typography.labelFont)}"><defs><clipPath id="frame">${rect(0, 0, w, h, "white")}</clipPath><clipPath id="land"><path d="${land}"/></clipPath>${raster ? `<image id="relief" width="${w}" height="${h}" preserveAspectRatio="none" xlink:href="data:image/png;base64,${raster}"/>` : ""}</defs>`,
+    `<svg data-chrome="${chrome.id}" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Microsoft YaHei, SimHei, Noto Sans CJK SC, ${xml(theme.typography.labelFont)}"><defs><clipPath id="frame">${rect(0, 0, w, h, "white")}</clipPath><clipPath id="land"><path d="${land}"/></clipPath>${raster ? `<image id="relief" width="${w}" height="${h}" preserveAspectRatio="none" xlink:href="data:image/png;base64,${raster}"/>` : ""}</defs>`,
     rect(0, 0, width, height, paper),
   ];
   years.forEach((year, i) => {
-    const slice = data.polities[resolved[i]],
-      {
-        highlight: focus,
-        pins,
-        zones,
-        arrows,
-      } = panels?.[i] ?? panelLayers(spec, year, data);
-    const groups = focus.map((a) =>
-      slice.filter(
-        (f) => f.properties?.Name === a.polity || String(f.id) === a.polity,
-      ),
-    );
-    const accent = (j: number) =>
-      focus[j].style?.fill ??
-      focus[j].color ??
-      (role(focus[j]) === "context"
-        ? colors.backgroundPolity
-        : colors.accentPalette[slots.get(focus[j].polity)!]);
+    const { slice, focus, pins, zones, arrows, groups, accent } = content[i];
     const selected = new Set(groups.flat());
     svg.push(
-      `<g transform="translate(${(i % columns) * (w + gap)} ${Math.floor(i / columns) * (h + gap)})"><g clip-path="url(#frame)">`,
+      `<g transform="translate(${(i % columns) * (cw + gap)} ${Math.floor(i / columns) * (ch + gap) + chrome.top})"><g clip-path="url(#frame)">`,
       rect(0, 0, w, h, colors.ocean),
     );
     svg.push(`<path d="${land}" fill="${colors.land}"/>`);
@@ -380,88 +376,8 @@ export function renderAtlas(
       }
       warn("hidden-label", s);
     }
-    const card = (x: number, y: number, width: number, height: number) => {
-      boxes.push([x, y, x + width, y + height]);
-      labels.push(rect(x, y, width, height, paper, 'rx="5" fill-opacity=".85"'));
-    };
-    const badge = [year, spec.panelTitles?.[i]].join(" ").trim();
-    const heading = multi
-      ? layout.yearBadge === false ? "" : badge
-      : layout.title === false ? "" : spec.title;
-    const fit = (s: string, max: number, limit: number) =>
-      Math.min(max, Math.max(1, limit) / Math.max(1, measure(s, 1) - 10));
-    if (heading) {
-      const subtitle = multi ? "" : spec.subtitle;
-      const limit = w - (spec.compass || layout.compass || layout.northArrow ? 110 : 52);
-      const size = fit(heading, multi ? 17 : 21, limit);
-      const subSize = fit(subtitle ?? "", 13, limit);
-      const titleWidth = (s: string, em: number) =>
-        measure(s, em) - (s.match(/[a-z .']/g)?.length ?? 0) * em * 0.11;
-      const span = Math.max(titleWidth(heading, size), subtitle ? titleWidth(subtitle, subSize) : 0);
-      card(14, 14, span + 12, (multi ? 34 : 40) + (subtitle ? 19 : 0));
-      labels.push(text(25, multi ? 37 : 41, heading, size, ink, 700));
-      if (subtitle) labels.push(text(25, 60, subtitle, subSize));
-    }
-    const actual = resolved[i];
-    const snapped = year !== actual;
-    const credit = layout.attribution ?? (!multi || snapped);
-    if (credit) {
-      const source = borderSource(data, actual);
-      const date = snapped ? year + " → ~" + actual : year;
-      const line = `Borders: ${date} (${source}${source === "Cliopatria" ? " CC BY 4.0" : ""}) · Basemap: ${physicalSource(data)}`;
-      const size = fit(line, 11, w - 24);
-      boxes.push([w - 12 - measure(line, size), h - 21, w, h]);
-      labels.push(`<g opacity=".83">${text(w - 12, h - 7, line, size, ink, 400, "end", true)}</g>`);
-    }
-    const legend = focus.flatMap((a, j) =>
-      groups[j].length ? [{ name: (a.label || a.polity).replaceAll("\n", " / "), j }] : [],
-    );
-    if (!multi && legend.length && layout.legend !== false && layout.legend !== "off") {
-      const size = Math.min(...legend.map(({ name }) => fit(name, 14, w - 68)));
-      const visible = legend.slice(0, Math.max(0, Math.floor((h - 116) / 21)));
-      const top = h - (credit ? 26 : 14) - visible.length * 21 - 12;
-      if (visible.length)
-        card(14, top, 30 + Math.max(...visible.map(({ name }) => measure(name, size))), visible.length * 21 + 12);
-      visible.forEach(({ name, j }, k) => {
-        const y = top + 11 + k * 21;
-        labels.push(rect(24, y, 11, 11, xml(accent(j)), 'rx="2"'), text(42, y + 11, name, size));
-      });
-      for (const { name } of legend.slice(visible.length)) warn("hidden-label", "Legend: " + name);
-    }
-    if ((layout.scaleBar ?? !multi) && bbox[2] - bbox[0] < 180) {
-      const desired = (6371 * Math.min(100, w * 0.18)) / projection.scale();
-      const unit = 10 ** Math.floor(Math.log10(desired));
-      const km = Number(
-        (
-          [1, 2, 5, 10].reduce((a, b) =>
-            Math.abs(a * unit - desired) < Math.abs(b * unit - desired) ? a : b,
-          ) * unit
-        ).toPrecision(3),
-      );
-      const bottom = h - (credit ? 24 : 12);
-      const start: LonLat = [w - 24, bottom - 12];
-      const inverse = projection.invert!;
-      let lo = 0,
-        hi = Math.min(w * 0.3, 180);
-      for (let k = 0; k < 32; k++) {
-        const mid = (lo + hi) / 2;
-        if (
-          6371 *
-            geoDistance(inverse(start)!, inverse([start[0] - mid, start[1]])!) <
-          km
-        )
-          lo = mid;
-        else hi = mid;
-      }
-      const sx = start[0] - hi;
-      if (hi < Math.min(w * 0.3, 180)) {
-        card(sx - 10, bottom - 37, hi + 20, 37);
-        labels.push(
-          text(sx + hi / 2, bottom - 19, km + " km", 12, ink, 700, "middle"),
-          `<path d="M${sx} ${bottom - 12}v5h${hi}v-5" fill="none" stroke="${ink}" stroke-width="2"/>`,
-        );
-      }
-    }
+    const outside = chrome.paint(i, projection, bbox![2] - bbox![0] < 180,
+      { text, ink, paper, labels, boxes, data, hide: (name) => warn("hidden-label", name) });
     if (spec.compass ?? spec.layout?.compass ?? spec.layout?.northArrow) {
       const x = w - 36,
         y = 54,
@@ -628,7 +544,7 @@ export function renderAtlas(
       }
       warn("hidden-label", name);
     });
-    svg.push(...labels, "</g></g>");
+    svg.push(...labels, "</g>", ...outside, "</g>");
   });
   const sources = [...new Set(resolved.map((y) => borderSource(data, y)))];
   const note = spec.note ?? layout.notes?.join(" · ");

@@ -36,7 +36,7 @@ const caps = listCapabilities();
 test("twelve combinations share facts and deterministic output", async () => {
   assert.deepEqual(
     Object.values(caps).map((a) => a.length),
-    [3, 4, 10, 8, 4],
+    [3, 4, 10, 8, 4, 4, 4, 4],
   );
   for (const theme of caps.themes)
     for (const preset of caps.basemaps) {

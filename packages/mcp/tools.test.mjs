@@ -20,7 +20,11 @@ test("MCP handlers query and render within the host directory", async (t) => {
     dir,
   );
   const spec = { year: 750, region: { bbox: [0, 0, 10, 10] } };
-  assert.equal((await call("list_capabilities")).pins.length, 10);
+  const caps = await call("list_capabilities");
+  assert.equal(caps.pins.length, 10);
+  assert.ok(caps.chromePresets.includes("editorial-plate"));
+  assert.ok(caps.titleStyles.includes("academic-cartouche"));
+  assert.ok(caps.legendStyles.includes("academic-box"));
   assert.equal((await call("list_polities", { year: 751 })).resolvedYear, 750);
   assert.equal((await call("resolve_place", { name: "X" })).found, true);
   assert.equal((await call("resolve_place", { name: "missing" })).found, false);

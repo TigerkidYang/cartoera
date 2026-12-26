@@ -1,6 +1,12 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { renderMapSvg, InMemoryDataProvider } from "./dist/index.js";
+import {
+  createRegistry,
+  listPresets,
+  validateSpec,
+  renderMapSvg,
+  InMemoryDataProvider,
+} from "./dist/index.js";
 import { projectionFor, fitMap, pole, Grid } from "./dist/geography.js";
 import { geoNaturalEarth1, geoAzimuthalEqualArea } from "d3-geo";
 function box(Name, x, y, size = 4) {
@@ -147,7 +153,12 @@ test("full-bleed overlays are independent and optional", () => {
   assert.doesNotMatch(draw({ title: false }), /Sample|Context/);
   assert.doesNotMatch(draw({ attribution: false }), /Borders:/);
   assert.doesNotMatch(draw({ scaleBar: false }), / km</);
-  const layout = { title: false, legend: false, attribution: false, scaleBar: false };
+  const layout = {
+    title: false,
+    legend: false,
+    attribution: false,
+    scaleBar: false,
+  };
   for (const data of [pack, undefined]) {
     const bare = renderMapSvg({ ...spec, layers: {}, layout }, data).svg;
     assert.doesNotMatch(bare, /<text|rx="/);
@@ -169,4 +180,161 @@ test("comparison cells touch the edges and only show year badges by default", ()
   assert.doesNotMatch(svg, /Comparison|Borders:| km</);
   const bare = renderMapSvg({ ...spec, layout: { yearBadge: false } }, data);
   assert.doesNotMatch(bare.svg, /<text/);
+});
+
+const figure = {
+  year: 100,
+  title: "Atlas",
+  subtitle: "Reference",
+  region: { bbox: [-2, -2, 20, 20] },
+  layers: { highlight: [{ polity: "A" }] },
+};
+const drawChrome = (layout, registry) =>
+  renderMapSvg({ ...figure, layout }, pack, registry).svg;
+const bounds = (svg) =>
+  Object.fromEntries(
+    [
+      ...svg.matchAll(
+        /data-overlay="(\w+)" data-placement="[^"]+" data-bounds="([^"]+)"/g,
+      ),
+    ].map(([, key, numbers]) => [key, numbers.split(" ").map(Number)]),
+  );
+const frame = (svg) =>
+  svg
+    .match(/id="frame"><rect x="0" y="0" width="([^"]+)" height="([^"]+)"/)
+    .slice(1)
+    .map(Number);
+
+test("chrome presets select reusable style pairs and reserve measured bands", () => {
+  assert.equal(drawChrome({}), drawChrome({ chrome: "full-bleed" }));
+  for (const [chrome, title, legend] of [
+    ["full-bleed", "floating-pill", "floating-card"],
+    ["bare"],
+    ["academic-journal", "academic-cartouche", "academic-box"],
+    ["editorial-plate", "caption-below", "compact-inline"],
+  ]) {
+    const svg = drawChrome({ chrome });
+    assert.ok(svg.includes('data-chrome="' + chrome + '"'));
+    assert.doesNotMatch(svg, /NaN|undefined/);
+    if (!title) {
+      assert.doesNotMatch(
+        svg,
+        /data-overlay|data-title-style|data-legend-style|Borders:/,
+      );
+      assert.deepEqual(frame(svg), [1200, 800]);
+      continue;
+    }
+    assert.ok(svg.includes('data-title-style="' + title + '"'));
+    assert.ok(svg.includes('data-legend-style="' + legend + '"'));
+    const b = bounds(svg);
+    if (chrome === "academic-journal") {
+      assert.match(svg, /data-map-border/);
+      assert.ok(b.legend[1] + b.legend[3] < b.title[1]);
+      assert.equal(b.title[0] + b.title[2], 1186);
+      assert.equal(frame(svg)[1], 776);
+    } else if (chrome === "editorial-plate") {
+      assert.ok(frame(svg)[1] < b.title[1]);
+      assert.ok(b.title[1] + b.title[3] < b.legend[1]);
+      assert.equal(b.legend[1] + b.legend[3], 768);
+    } else assert.deepEqual(frame(svg), [1200, 800]);
+  }
+});
+
+test("corner stacks, external overrides and visibility", () => {
+  for (const placement of [
+    "bottom-right",
+    "bottom-left",
+    "top-left",
+    "top-right",
+  ]) {
+    const option = { placement };
+    const svg = drawChrome({
+      title: option,
+      legend: option,
+      scaleBar: option,
+      attribution: option,
+    });
+    const boxes = Object.values(bounds(svg)).sort((a, b) => a[1] - b[1]);
+    assert.equal(boxes.length, 3);
+    boxes.forEach(([x, y, w, h], i) => {
+      assert.ok(x >= 0 && x + w <= 1200 && y >= 0 && y + h <= 800);
+      if (i) assert.ok(boxes[i - 1][1] + boxes[i - 1][3] < y);
+    });
+  }
+  const svg = drawChrome({
+    title: { placement: "outside-top" },
+    legend: { placement: "outside-bottom" },
+    scaleBar: { visible: false },
+    attribution: { visible: false },
+  });
+  const b = bounds(svg);
+  assert.deepEqual(frame(svg), [1200, 800 - 75 - 49]);
+  assert.ok(b.title[1] + b.title[3] < 0 && b.legend[1] > frame(svg)[1]);
+  assert.match(svg, /translate\(0 75\)/);
+  assert.doesNotMatch(svg, /Borders:| km</);
+  const side = drawChrome({ legend: { placement: "outside-right" } });
+  assert.ok(bounds(side).legend[0] > frame(side)[0]);
+  assert.equal(frame(side)[1], 800);
+  assert.match(drawChrome({ chrome: "bare", title: true }), /data-title-style/);
+  for (const layout of [
+    { chrome: "bad" },
+    { title: { style: "bad" } },
+    { legend: { style: "bad" } },
+    { title: { placement: "outside-right" } },
+    { legend: { placement: "outside-top" } },
+  ])
+    assert.equal(validateSpec({ ...figure, layout }).valid, false);
+});
+
+test("custom chrome and styles render from a frozen registry", () => {
+  const r = createRegistry();
+  function extend(type, id, patch) {
+    const entry = r.get(type, id);
+    r.register({
+      ...entry,
+      id: "lab/custom",
+      value: { ...entry.value, ...patch },
+    });
+  }
+  extend("titleStyle", "minimal-text", { weight: 800 });
+  extend("legendStyle", "borderless", { fontSize: 11 });
+  const base = r.require("chrome", "full-bleed");
+  extend("chrome", "full-bleed", {
+    title: { ...base.title, style: "lab/custom", placement: "outside-top" },
+    legend: { ...base.legend, style: "lab/custom", placement: "outside-right" },
+  });
+  const snapshot = r.freeze();
+  for (const key of ["chromePresets", "titleStyles", "legendStyles"])
+    assert.ok(listPresets(snapshot)[key].includes("lab/custom"));
+  const svg = drawChrome({ chrome: "lab/custom" }, snapshot);
+  assert.match(svg, /data-title-style="lab\/custom".*font-weight="800"/);
+  assert.match(svg, /data-legend-style="lab\/custom".*font-size="11"/);
+  assert.throws(() => drawChrome({ chrome: "lab/custom" }), /Unknown chrome/);
+});
+
+test("horizontal legends share a row and empty bands collapse", () => {
+  const layout = {
+    chrome: "editorial-plate",
+    title: false,
+    attribution: false,
+  };
+  const spec = {
+    ...figure,
+    layout,
+    layers: { highlight: [{ polity: "A" }, { polity: "B" }] },
+  };
+  const data = { ...pack, polities: { 100: [a, b] } };
+  const horizontal = renderMapSvg(spec, data).svg;
+  const vertical = renderMapSvg(
+    { ...spec, layout: { ...layout, legend: { orientation: "vertical" } } },
+    data,
+  ).svg;
+  assert.equal(bounds(horizontal).legend[3], 33);
+  assert.equal(bounds(vertical).legend[3], 54);
+  assert.equal(frame(horizontal)[1] - frame(vertical)[1], 21);
+  assert.deepEqual(
+    frame(renderMapSvg({ ...spec, layers: {} }, data).svg),
+    [1200, 800],
+  );
+  assert.deepEqual(createRegistry().list(), listPresets());
 });

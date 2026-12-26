@@ -1,3 +1,4 @@
+import { resolveChrome } from "./chrome.js";
 import { escapeXml } from "./xml.js";
 import { renderAtlas, type MapDataset } from "./atlas.js";
 import { validateSpec, type CartoEraSpec } from "./spec.js";
@@ -39,6 +40,7 @@ export function renderMapSvg(
   dataset?: MapDataset,
   registry = defaultRegistry,
 ): RenderResult {
+  registry = registry.freeze();
   const validation = validateSpec(spec, registry);
   if (!validation.valid) {
     const details = validation.issues
@@ -52,17 +54,18 @@ export function renderMapSvg(
   const width = spec.size?.width ?? 1200;
   const height = spec.size?.height ?? 800;
   const years = spec.years ?? [spec.year as number];
-  const title = spec.layout?.title === false ? undefined : spec.title;
+  const chrome = resolveChrome(spec, registry);
+  const title = chrome.title.visible ? spec.title : undefined;
   const attribution = `CartoEra v0.2 · Borders: pending basemap pack (${years.join(" / ")})`;
 
   const svg = [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`,
+    `<svg data-chrome="${chrome.id}" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}">`,
     `  <rect width="100%" height="100%" fill="${theme.colors.ocean}" />`,
     title && `  <text x="18" y="35" fill="${theme.colors.textPrimary}" font-family="${escapeXml(theme.typography.titleFont)}" font-size="21" font-weight="600">${escapeXml(title)}</text>`,
     title && spec.subtitle
       ? `  <text x="18" y="56" fill="${theme.colors.textSecondary}" font-family="${escapeXml(theme.typography.labelFont)}" font-size="16">${escapeXml(spec.subtitle)}</text>`
       : "",
-    spec.layout?.attribution !== false && `  <text x="${width - 12}" y="${height - 10}" text-anchor="end" fill="${theme.colors.attribution}" font-family="${escapeXml(theme.typography.monoFont)}" font-size="12">${escapeXml(attribution)}</text>`,
+    chrome.credit.visible && `  <text x="${width - 12}" y="${height - 10}" text-anchor="end" fill="${theme.colors.attribution}" font-family="${escapeXml(theme.typography.monoFont)}" font-size="12">${escapeXml(attribution)}</text>`,
     `</svg>`,
   ]
     .filter(Boolean)

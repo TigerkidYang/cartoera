@@ -18,15 +18,39 @@ Use YAML or JSON to describe a single map or a comparison grid. New maps should 
 |layout|object|Control columns, legend, scale bar, north arrow and notes|
 |layers|LayersSpec|Optional physical and narrative features|
 
-## Full-bleed layout
+## Map chrome
 
-The map fills the viewport. Single maps show a title card when supplied, a legend for matched highlights, a local scale bar where measurable and a source credit. Each overlay can be switched off independently. For a bare map use
+Choose a preset with `layout.chrome`. The default is `full-bleed`. The canvas keeps its requested size. Outside bands reduce the projected map area only when they contain content.
+
+|Preset|Title|Legend|Other marks|
+|---|---|---|---|
+|full-bleed|floating-pill at top-left|floating-card at bottom-left|Local scale and credit at bottom-right|
+|bare|Hidden|Hidden|Scale, credit and comparison badges hidden|
+|academic-journal|academic-cartouche at bottom-right|academic-box stacked above the title|Hairline frame, bottom-left scale and credit below|
+|editorial-plate|caption-below|Horizontal compact-inline below the caption|Credit below and bottom-right scale|
 
 ```yaml
-layout: {title: false, legend: false, scaleBar: false, attribution: false, yearBadge: false}
+title: Trade across the Adriatic
+layout:
+  chrome: academic-journal
+  title: { placement: outside-top, style: minimal-text }
+  legend: { placement: outside-bottom, orientation: horizontal, style: borderless }
+  scaleBar: { placement: bottom-left }
+  attribution: { placement: outside-bottom }
 ```
 
-Legacy legend values `auto` and `outside` use the floating legend. `off` is equivalent to false. Notes are stored in the SVG description. Comparison panels share a projection with two SVG units between panels. They show a year and optional `panelTitles` entry by default, plus a source credit for snapped years. Enable `scaleBar` or `attribution` explicitly to show them in every panel. Keep source credits alongside published maps when hiding attribution.
+Each overlay accepts a boolean or an object with optional `visible` and `placement`. A boolean changes visibility only. Objects inherit omitted fields from the preset. Use `visible: true` to restore a hidden overlay. All four accept `top-left`, `top-right`, `bottom-left` and `bottom-right`. Marks sharing a corner stack inward.
+
+|Field|Additional placements|Other options|
+|---|---|---|
+|layout.title|outside-top, outside-bottom|style selects floating-pill, minimal-text, academic-cartouche or caption-below|
+|layout.legend|outside-bottom, outside-right|style selects floating-card, compact-inline, academic-box or borderless. orientation selects vertical or horizontal|
+|layout.scaleBar|None|Shown where a local distance can be measured|
+|layout.attribution|outside-bottom|Source and reference year|
+
+Title text and subtitle come from the root fields. Legends include matched highlights and reuse their colors. Horizontal entries wrap to fit. Legacy legend values `auto` and `outside` retain the preset placement and `off` hides the legend. Notes go in the SVG description. Use `list-presets` or MCP `list_capabilities` to discover IDs. Hosts can [register custom styles](FRAMEWORK_DESIGN.md#65-layout-slots-and-collisions) with `createRegistry()`.
+
+Comparison panels share a projection with two SVG units between panels. They show a year and optional `panelTitles` entry by default, plus a source credit for snapped years. Enable `scaleBar` or `attribution` explicitly to show them in every panel. Keep source credits alongside published maps when hiding attribution.
 
 ## Region
 

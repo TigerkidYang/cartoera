@@ -134,7 +134,124 @@ export const ZONES = {
   occupied: { motif: "stripe", pitch: 6, width: 1.3, angle: 45, dash: [4, 3] },
   "region-label": { motif: "none", pitch: 8, width: 1, angle: 0, dash: [1] },
 } satisfies Record<string, z.infer<typeof pattern>>;
-const schemas = { basemap: physical, pin: symbol, arrow: arrowSchema, pattern };
+export const cornerSchema = z.enum([
+  "top-left",
+  "top-right",
+  "bottom-left",
+  "bottom-right",
+]);
+const assetId = z.string().regex(/^[-\w]+(?:\/[-\w]+)?$/);
+const overlay = z.strictObject({
+  visible: z.boolean(),
+  placement: cornerSchema,
+});
+const title = overlay.extend({
+  placement: z.enum([...cornerSchema.options, "outside-top", "outside-bottom"]),
+  style: assetId,
+});
+const legend = overlay.extend({
+  placement: z.enum([
+    ...cornerSchema.options,
+    "outside-bottom",
+    "outside-right",
+  ]),
+  style: assetId,
+  orientation: z.enum(["vertical", "horizontal"]),
+});
+const attribution = overlay.extend({
+  placement: z.enum([...cornerSchema.options, "outside-bottom"]),
+});
+export const chromeSchema = z.strictObject({
+  title,
+  legend,
+  scaleBar: overlay,
+  attribution,
+  border: z.number().min(0).max(10),
+});
+const titleStyle = z.strictObject({
+  opacity: unit,
+  radius: z.number().nonnegative(),
+  stroke: z.number().nonnegative(),
+  fontSize: pos.max(48),
+  weight: z.int().min(100).max(900),
+});
+const legendStyle = titleStyle.omit({ weight: true });
+const floating = { opacity: 0.85, radius: 5, stroke: 0 };
+const plain = { opacity: 0, radius: 0, stroke: 0 };
+const academic = { opacity: 1, radius: 0, stroke: 0.8 };
+export const TITLE_STYLES = {
+  "floating-pill": { ...floating, fontSize: 21, weight: 700 },
+  "minimal-text": { ...plain, fontSize: 19, weight: 600 },
+  "academic-cartouche": { ...academic, fontSize: 18, weight: 600 },
+  "caption-below": { ...plain, fontSize: 16, weight: 500 },
+};
+export const LEGEND_STYLES = {
+  "floating-card": { ...floating, fontSize: 14 },
+  "compact-inline": { ...plain, fontSize: 13 },
+  "academic-box": { ...academic, fontSize: 13 },
+  borderless: { ...plain, fontSize: 14 },
+};
+const full = {
+  title: { visible: true, placement: "top-left", style: "floating-pill" },
+  legend: {
+    visible: true,
+    placement: "bottom-left",
+    style: "floating-card",
+    orientation: "vertical",
+  },
+  scaleBar: { visible: true, placement: "bottom-right" },
+  attribution: { visible: true, placement: "bottom-right" },
+  border: 0,
+} as const;
+export const CHROME_PRESETS = {
+  "full-bleed": full,
+  bare: {
+    ...full,
+    title: { ...full.title, visible: false },
+    legend: { ...full.legend, visible: false },
+    scaleBar: { ...full.scaleBar, visible: false },
+    attribution: { ...full.attribution, visible: false },
+  },
+  "academic-journal": {
+    border: 0.8,
+    title: {
+      ...full.title,
+      placement: "bottom-right",
+      style: "academic-cartouche",
+    },
+    legend: {
+      ...full.legend,
+      placement: "bottom-right",
+      style: "academic-box",
+    },
+    scaleBar: { ...full.scaleBar, placement: "bottom-left" },
+    attribution: { ...full.attribution, placement: "outside-bottom" },
+  },
+  "editorial-plate": {
+    ...full,
+    title: {
+      ...full.title,
+      placement: "outside-bottom",
+      style: "caption-below",
+    },
+    legend: {
+      ...full.legend,
+      placement: "outside-bottom",
+      style: "compact-inline",
+      orientation: "horizontal",
+    },
+    attribution: { ...full.attribution, placement: "outside-bottom" },
+  },
+} satisfies Record<string, z.infer<typeof chromeSchema>>;
+const schemas = {
+  basemap: physical,
+  pin: symbol,
+  arrow: arrowSchema,
+  pattern,
+  chrome: chromeSchema,
+  titleStyle,
+  legendStyle,
+};
 type Assets = { theme: CartoEraTheme } & {
   [K in keyof typeof schemas]: z.infer<(typeof schemas)[K]>;
 };
@@ -222,7 +339,10 @@ export class CartoEraRegistry {
     if (!item) throw Error("Unknown " + type + " " + id);
     return item.value;
   }
-  list<K extends Kind>(type: K) {
+  list(): ReturnType<typeof listCapabilities>;
+  list<K extends Kind>(type: K): Entry<K>[];
+  list<K extends Kind>(type?: K) {
+    if (type === undefined) return listCapabilities(this);
     return [...this.items.values()].filter(
       (e) => e.type === type,
     ) as Entry<K>[];
@@ -245,6 +365,9 @@ export function createRegistry() {
   add("pin", PINS);
   add("arrow", ARROWS);
   add("pattern", ZONES);
+  add("chrome", CHROME_PRESETS);
+  add("titleStyle", TITLE_STYLES);
+  add("legendStyle", LEGEND_STYLES);
   return r;
 }
 export const defaultRegistry = createRegistry().freeze();
@@ -256,5 +379,10 @@ export function listCapabilities(r = defaultRegistry) {
     pins: ids("pin"),
     arrows: ids("arrow"),
     zones: ids("pattern"),
+    chromePresets: ids("chrome"),
+    titleStyles: ids("titleStyle"),
+    legendStyles: ids("legendStyle"),
   };
 }
+
+export const listPresets = listCapabilities;

@@ -24,3 +24,15 @@ test("YAML validation disables aliases and duplicate keys", async (t) => {
     );
   }
 });
+
+test("list-presets advertises map chrome and styles", () => {
+  const result = spawnSync(process.execPath, [
+    "packages/cli/dist/index.js",
+    "list-presets",
+  ]);
+  assert.equal(result.status, 0);
+  const caps = JSON.parse(result.stdout);
+  assert.ok(caps.chromePresets.includes("academic-journal"));
+  assert.ok(caps.titleStyles.includes("caption-below"));
+  assert.ok(caps.legendStyles.includes("compact-inline"));
+});

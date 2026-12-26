@@ -1,10 +1,17 @@
 import { z } from "zod";
 import {
   arrowSchema,
+  chromeSchema,
+  cornerSchema,
   defaultRegistry,
   reliefSchema,
   gridSchema,
 } from "./registry.js";
+export type CornerPlacement = z.infer<typeof cornerSchema>;
+export type TitleLayoutSpec = Partial<z.infer<typeof chromeSchema.shape.title>>;
+export type LegendLayoutSpec = Partial<
+  z.infer<typeof chromeSchema.shape.legend>
+>;
 export type ThemeId =
   "editorial-atlas" | "editorial-brief" | "dark-presentation";
 export type LonLat = [number, number];
@@ -140,10 +147,15 @@ const schema = z
       .strictObject({
         mode: z.enum(["single", "comparison"]),
         columns: z.int().positive(),
-        title: bool,
-        attribution: bool,
-        legend: z.union([bool, z.enum(["auto", "outside", "off"])]),
-        scaleBar: bool,
+        chrome: id,
+        title: z.union([bool, chromeSchema.shape.title.partial()]),
+        attribution: z.union([bool, chromeSchema.shape.attribution.partial()]),
+        legend: z.union([
+          bool,
+          chromeSchema.shape.legend.partial(),
+          z.enum(["auto", "outside", "off"]),
+        ]),
+        scaleBar: z.union([bool, chromeSchema.shape.scaleBar.partial()]),
         northArrow: bool,
         compass: bool,
         yearBadge: bool,
@@ -225,6 +237,18 @@ export function validateSpec(input: unknown, r = defaultRegistry) {
   ) => {
     if (name && !r.get(type, name)) issue(path, "Unknown " + type + " " + name);
   };
+  const layout = s.layout;
+  check("chrome", layout?.chrome, "/layout/chrome");
+  const preset = r.get("chrome", layout?.chrome ?? "full-bleed")?.value;
+  for (const key of ["title", "legend"] as const) {
+    const option = layout?.[key];
+    const style = typeof option === "object" ? option.style : undefined;
+    check(
+      key === "title" ? "titleStyle" : "legendStyle",
+      style ?? preset?.[key].style,
+      "/layout/" + key + "/style",
+    );
+  }
   check("theme", s.theme, "/theme");
   check("basemap", s.basemap?.preset, "/basemap/preset");
   const ids = new Set<string>();
