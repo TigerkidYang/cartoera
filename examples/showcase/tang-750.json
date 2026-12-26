@@ -1,0 +1,90 @@
+{
+  "title": "盛唐与西域交通",
+  "year": 750,
+  "theme": "editorial-atlas",
+  "subtitle": "从长安到敦煌   /   河西走廊连接关中与西域，南望青藏高原",
+  "note": "箭头示丝绸之路的交通方向。古城位置为近似点，边界依底库重建。",
+  "region": {
+    "bbox": [
+      74,
+      20,
+      125,
+      51
+    ]
+  },
+  "layers": {
+    "highlight": [
+      {
+        "polity": "Tang Dynasty",
+        "label": "唐朝",
+        "color": "#df8550"
+      },
+      {
+        "polity": "Tibetan Empire",
+        "label": "吐蕃",
+        "color": "#62a29e"
+      },
+      {
+        "polity": "Uyghur Khaganate",
+        "label": "回纥",
+        "color": "#d4b45c"
+      },
+      {
+        "polity": "Nanzhao",
+        "label": "南诏",
+        "color": "#967fb0"
+      }
+    ],
+    "pins": [
+      {
+        "name": "长安",
+        "coords": [
+          108.94,
+          34.26
+        ],
+        "role": "capital"
+      },
+      {
+        "name": "洛阳",
+        "coords": [
+          112.45,
+          34.62
+        ],
+        "role": "city"
+      },
+      {
+        "name": "敦煌",
+        "coords": [
+          94.66,
+          40.14
+        ],
+        "role": "city"
+      },
+      {
+        "name": "拉萨",
+        "coords": [
+          91.13,
+          29.65
+        ],
+        "role": "city"
+      }
+    ],
+    "arrows": [
+      {
+        "from": "长安",
+        "to": "敦煌",
+        "label": "丝绸之路",
+        "curvature": 0.16
+      },
+      {
+        "from": "敦煌",
+        "to": [
+          79,
+          41.6
+        ],
+        "label": "",
+        "curvature": 0.12
+      }
+    ]
+  }
+}

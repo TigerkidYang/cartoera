@@ -1,0 +1,30 @@
+specVersion: "0.2"
+title: 盛唐与西域  /  Tang China and the Western Regions
+subtitle: 河西走廊与天山南麓     ·     The Hexi Corridor and the southern Tian Shan
+year: 750
+theme: dark-presentation
+locale: bilingual
+languages: [zh-Hans, en]
+basemap: {preset: terrain-heavy}
+compass: true
+region: {bbox: [74, 20, 125, 51]}
+layers:
+  highlight:
+    - polity: Tang Dynasty
+      label: {zh-Hans: 唐, en: Tang}
+    - polity: Tibetan Empire
+      role: rival
+      label: {zh-Hans: 吐蕃, en: Tibetan Empire}
+    - polity: Uyghur Khaganate
+      role: secondary
+      label: {zh-Hans: 回纥, en: Uyghur Khaganate}
+  pins:
+    - {id: capital, coords: [108.94, 34.26], kind: capital, label: {zh-Hans: 长安, en: Chang'an}}
+    - {coords: [112.45, 34.62], kind: major-city, label: {zh-Hans: 洛阳, en: Luoyang}}
+    - {id: oasis, coords: [94.66, 40.14], kind: city, tier: 2, label: {zh-Hans: 敦煌, en: Dunhuang}}
+    - {coords: [91.13, 29.65], kind: city, label: {zh-Hans: 拉萨, en: Lhasa}}
+    - {id: kucha, coords: [82.96, 41.72], kind: town, tier: 3, label: {zh-Hans: 龟兹, en: Kucha}}
+  arrows:
+    - {from: capital, to: oasis, kind: trade, label: {zh-Hans: 商路, en: Trade}, style: {width: 3}}
+    - {from: oasis, to: kucha, kind: campaign, label: {zh-Hans: 西进, en: Advance}}
+note: 点位与路线为概略示意，箭头不代表当年具体战役。  /  Routes are schematic.
