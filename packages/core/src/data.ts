@@ -142,22 +142,37 @@ function normalizeName(value: string) {
     .normalize("NFC");
 }
 
-// Resolve against the selected slice only. Multiple polygons may share one name.
-export function resolvePolity(data: MapDataset, names: Iterable<string>, query: string) {
+function aliasesFor(data: MapDataset, name: string, year?: number) {
+  const aliases = (year !== undefined ? data.polityAliasesByYear?.[year]?.[name] : undefined)
+    ?? data.polityAliases?.[name];
+  return Array.isArray(aliases) ? aliases : [];
+}
+
+function polityStem(value: string) {
+  return value
+    .replace(/^(?:first|second|third|fourth|fifth) /, "")
+    .replace(/^(?:grand duchy|kingdom|empire|republic|principality|duchy|sultanate|khanate|caliphate|confederation|commonwealth|federation) of (?:the )?/, "")
+    .replace(/ (?:dynasty|empire|kingdom|republic|sultanate|khanate|caliphate|confederation|principality|duchy|federation|alliance)$/, "")
+    .replace(/(?<=\p{Script=Han})(?:王朝|帝国|帝國|王国|王國|共和国|共和國|朝)$/u, "");
+}
+
+// Canonical matches take priority. Never break ties by polygon order.
+export function resolvePolity(data: MapDataset, names: Iterable<string>, query: string, year?: number) {
   const key = normalizeName(query);
-  const exact = new Set<string>(), aliases = new Set<string>();
-  for (const name of names) {
-    if (normalizeName(name) === key) exact.add(name);
-    else if (data.polityAliases?.[name]?.some((a) => normalizeName(a) === key))
-      aliases.add(name);
-  }
-  return [...(exact.size ? exact : aliases)].sort();
+  const active = [...new Set(names)];
+  const exact = active.filter(name => normalizeName(name) === key);
+  if (exact.length || !key) return exact.sort();
+  const stem = polityStem(key);
+  return active.filter(name => [name, ...aliasesFor(data, name, year)].some(value => {
+    const normalized = normalizeName(value);
+    return normalized === key || polityStem(normalized) === stem;
+  })).sort();
 }
 
 export function polityFeatures(data: MapDataset, year: number, query: string) {
   const slice = data.polities[year];
   const ids = slice.filter((f) => f.id != null && String(f.id) === query.trim());
-  const matches = resolvePolity(data, new Set(slice.map((f) => f.properties?.Name).filter(Boolean)), query);
+  const matches = resolvePolity(data, new Set(slice.map((f) => f.properties?.Name).filter(Boolean)), query, year);
   const features = ids.length ? ids : matches.length === 1
     ? slice.filter((f) => f.properties?.Name === matches[0]) : [];
   return { features, ambiguous: !features.length && matches.length > 1 ? matches : [] };
@@ -309,13 +324,13 @@ export class InMemoryDataProvider implements HistoricalDataProvider {
 
   private polityResult(info: Omit<PolityQueryResult, "polities">, names: string[], query?: string) {
     const { source, resolvedYear } = info;
-    const selected = query === undefined ? names : resolvePolity(this.data, names, query);
+    const selected = query === undefined ? names : resolvePolity(this.data, names, query, resolvedYear);
     return {
       ...info,
       ...(query !== undefined && selected.length !== 1 ?
         { missingReason: selected.length ? "Ambiguous polity name" : "missing" } : {}),
       polities: selected.map((name) => ({
-        ...(this.data.polityAliases?.[name] ? { aliases: [...this.data.polityAliases[name]] } : {}),
+        ...(aliasesFor(this.data, name, resolvedYear).length ? { aliases: [...aliasesFor(this.data, name, resolvedYear)] } : {}),
         name,
         id: name,
         source,

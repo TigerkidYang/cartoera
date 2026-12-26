@@ -83,6 +83,48 @@ export function projectedPaths(
   };
 }
 
+// Find the widest unoccupied circular interval. A full-world bbox has
+// interchangeable edges, while regional extents retain their requested cut.
+export function worldBounds(bounds: BBox, points: LonLat[], routes: LonLat[][], features: Feature[]): BBox {
+  const [west, south, east, north] = bounds;
+  if (east - west !== 360) return bounds;
+  const intervals: LonLat[] = [];
+  function add(a: number, b: number) {
+    if (a > b) intervals.push([a, 180], [-180, b]);
+    else intervals.push([a,b]);
+  }
+  for (const [x,y] of points) if (y >= south && y <= north) add(x,x);
+  for (const object of [...features, ...routes.map(coordinates =>
+    ({ type: "LineString" as const, coordinates }))]) {
+    const [[a,b],[c,d]] = geoBounds(object);
+    if (b <= north && d >= south) add(a,c);
+  }
+  if (!intervals.length) return bounds;
+  intervals.sort((a,b) => a[0]-b[0]);
+  let end = intervals[0][0], gap = 0, seam = west;
+  for (const [a,b] of [...intervals, [end+360,end+360]]) {
+    if (a - end > gap) {
+      gap = a - end;
+      seam = (a + end) / 2;
+    }
+    end = Math.max(end,b);
+  }
+  if (seam > 0) seam -= 360;
+  return [seam,south,seam+360,north];
+}
+
+// D3 resamples great circles and cuts unavoidable seam crossings into
+// independent subpaths before the screen-space arrow styling step.
+export function worldRoute(projection: GeoProjection, coordinates: LonLat[]) {
+  const parts: LonLat[][] = [];
+  geoStream({ type: "LineString", coordinates }, projection.stream({
+    polygonStart() {}, polygonEnd() {}, lineEnd() {},
+    lineStart() { parts.push([]); },
+    point(x,y) { parts.at(-1)!.push([x,y]); },
+  }));
+  return parts.filter(part => part.length > 1);
+}
+
 export function projectionFor([a, b, c, d]: BBox) {
   if (c < a) c += 360;
   const lon = (a + c) / 2,
@@ -189,7 +231,54 @@ export function relief(
   );
 }
 
+// Closed segments include endpoint contact and collinear overlap.
+type Segment = [LonLat, LonLat];
+function crosses([a,b]: Segment, [c,d]: Segment) {
+  const side = (p: LonLat, q: LonLat, r: LonLat) =>
+    (q[0]-p[0])*(r[1]-p[1]) - (q[1]-p[1])*(r[0]-p[0]);
+  return [0,1].every(i => Math.max(a[i],b[i]) >= Math.min(c[i],d[i])
+    && Math.max(c[i],d[i]) >= Math.min(a[i],b[i]))
+    && side(a,b,c)*side(a,b,d) <= 0 && side(c,d,a)*side(c,d,b) <= 0;
+}
+
+function hitsBox(line: Segment, [l,t,r,b]: BBox) {
+  const [[x,y]] = line;
+  return (x >= l && x <= r && y >= t && y <= b)
+    || crosses(line, [[l,t],[r,t]]) || crosses(line, [[r,t],[r,b]])
+    || crosses(line, [[r,b],[l,b]]) || crosses(line, [[l,b],[l,t]]);
+}
+
 export class Grid {
+  private leaders: Segment[] = [];
+
+  private symbols = new Map<BBox, number>();
+
+  pushSymbol(box: BBox, radius: number) {
+    this.symbols.set(box, radius);
+    this.push(box);
+  }
+
+  reserveLeader(start: LonLat, end: LonLat, own?: BBox) {
+    const [x,y] = start, [u,v] = end;
+    const line: Segment = [start, end];
+    if (Math.hypot(x-u, y-v) > 72 || this.leaders.some(other => crosses(line, other)))
+      return false;
+    const blocked = (box: BBox) => {
+      if (box === own) return false;
+      const radius = this.symbols.get(box);
+      if (!radius) return hitsBox(line, box);
+      // Project the circular symbol center onto the closed segment.
+      const dx = u-x, dy = v-y;
+      const cx = (box[0]+box[2])/2-x, cy = (box[1]+box[3])/2-y;
+      const t = Math.max(0, Math.min(1, (cx*dx+cy*dy)/(dx*dx+dy*dy || 1)));
+      return Math.hypot(cx-t*dx, cy-t*dy) <= radius;
+    };
+    for (const key of this.keys([Math.min(x,u), Math.min(y,v), Math.max(x,u), Math.max(y,v)]))
+      if (this.cells.get(key)?.some(blocked)) return false;
+    this.leaders.push(line);
+    return true;
+  }
+
   private cells = new Map<string, BBox[]>();
   private *keys([l, t, r, b]: BBox) {
     for (let x = Math.floor(l / 32); x <= Math.floor(r / 32); x++)
@@ -204,6 +293,7 @@ export class Grid {
     }
   }
   intersects(box: BBox) {
+    if (this.leaders.some(line => hitsBox(line, box))) return true;
     const [x, y, u, v] = box;
     for (const key of this.keys(box))
       if (

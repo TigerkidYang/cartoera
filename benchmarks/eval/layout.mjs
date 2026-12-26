@@ -209,13 +209,31 @@ function geometry(svg, width, height) {
     pairs = [],
     symbolPairs = [],
     stack = [];
+  let leaderCrossings = 0, maxLeaderPx = 0, leaderCount = 0;
+  const leaders = [];
+  const side = ([x,y,u,v], a,b) => (u-x)*(b-y) - (v-y)*(a-x);
   let panel = -1,
     frame,
     legends = 0;
   const head = svg.slice(0, svg.indexOf(">") + 1);
   for (const [element] of svg
     .replace(/<defs>[\s\S]*?<\/defs>/g, "")
-    .matchAll(/<text\b[^>]*>[\s\S]*?<\/text>|<g\b[^>]*>|<\/g>/g)) {
+    .matchAll(/<text\b[^>]*>[\s\S]*?<\/text>|<path data-leader="true"[^>]*>|<g\b[^>]*>|<\/g>/g)) {
+    if (element.startsWith("<path")) {
+      const line = element.match(/ d="M([^,]+),(\S+) L([^,]+),([^"]+)"/).slice(1).map(Number);
+      const [x,y,u,v] = line;
+      maxLeaderPx = Math.max(maxLeaderPx, Math.hypot(x-u, y-v));
+      for (const other of leaders) {
+        const [a,b,c,d] = other;
+        if (Math.max(x,u) >= Math.min(a,c) && Math.max(a,c) >= Math.min(x,u)
+          && Math.max(y,v) >= Math.min(b,d) && Math.max(b,d) >= Math.min(y,v)
+          && side(line,a,b)*side(line,c,d) <= 0 && side(other,x,y)*side(other,u,v) <= 0)
+          leaderCrossings++;
+      }
+      leaderCount++;
+      leaders.push(line);
+      continue;
+    }
     if (element === "</g>") {
       stack.pop();
       continue;
@@ -223,6 +241,7 @@ function geometry(svg, width, height) {
     if (element.startsWith("<g")) {
       if (element.includes('clip-path="url(#frame)"')) {
         panel++;
+        leaders.length = 0;
         const [, x, y] = stack.at(-1).match(/translate\((\S+) ([^)]+)\)/);
         frame = { x: +x, y: +y, width: +fw, height: +fh };
       }
@@ -261,6 +280,7 @@ function geometry(svg, width, height) {
       b.y + b.height > f.y + f.height;
     const glyphs = [...new Set([...label].filter((c) => missing.has(c)))];
     const box = {
+      minFontPx: Math.min(...Array.from(element.matchAll(/font-size="([^"]+)"/g), m => +m[1])),
       label,
       panel,
       overlay,
@@ -285,7 +305,7 @@ function geometry(svg, width, height) {
     symbols.forEach((s, i) => {
       if (intersects(b, s)) symbolPairs.push([b.label, i]);
     });
-  return { boxes, pairs, symbolPairs, symbols, legends };
+  return { leaderCrossings, maxLeaderPx, leaderCount, boxes, pairs, symbolPairs, symbols, legends };
 }
 function controlsForFont() {
   return [
@@ -346,6 +366,9 @@ export function inspect(spec, data, index, fresh) {
           : label[spec.locale],
     );
   assert.equal(expected.length, spec.layers.pins.length);
+  const pinBoxes = g.boxes.filter(b => !b.overlay && expected.includes(b.label));
+  const minPinFontPx = pinBoxes.length ? Math.min(...pinBoxes.map(b => b.minFontPx)) : null;
+  if (minPinFontPx !== null) assert(Number.isFinite(minPinFontPx) && minPinFontPx >= 10);
   const priority = [
     ...expected,
     ...(spec.layers.highlight ?? []).map((h) => h.polity),
@@ -404,6 +427,7 @@ export function inspect(spec, data, index, fresh) {
     invalid: svg.match(/NaN|Infinity|undefined/g) ?? [],
     warnings,
     ...g,
+    minPinFontPx,
     requested,
     visible: requested - omissions.length,
     omissions,

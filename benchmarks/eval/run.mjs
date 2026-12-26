@@ -98,11 +98,12 @@ const result = {
   quality: await quality(data, db, cases, fixture("recall_cases"), dir),
 };
 console.log(result.coverage.all, result.quality.provenance.stats);
+assert.deepEqual(result.quality.provenance.errors, [], "Invalid source credit or linked identity");
 Object.assign(result, await measure(raw));
 result.summary = summarize(result);
 assert(
   result.layout.every(
-    (m) => m.identical && m.rasterIdentical && !m.invalid.length,
+    (m) => m.leaderCrossings === 0 && m.maxLeaderPx <= 72 && m.identical && m.rasterIdentical && !m.invalid.length,
   ),
 );
 assert(
@@ -113,7 +114,7 @@ assert(
 );
 mkdirSync("benchmarks/results", { recursive: true });
 writeFileSync(
-  "benchmarks/results/v0.2-baseline.json",
+  "benchmarks/results/v0.4-deoverfit.json",
   JSON.stringify(result, null, 2) + "\n",
 );
-console.log("Wrote benchmarks/results/v0.2-baseline.json");
+console.log("Wrote benchmarks/results/v0.4-deoverfit.json");

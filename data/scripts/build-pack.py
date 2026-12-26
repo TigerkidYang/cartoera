@@ -10,7 +10,9 @@ import sys
 import unicodedata
 import re
 from pathlib import Path
-from urllib.request import urlretrieve
+from urllib.request import Request, urlopen, urlretrieve
+from urllib.parse import urlencode
+import time
 from zipfile import ZipFile
 
 import shapely as sh
@@ -280,6 +282,40 @@ def write_split(pack, out):
                                   "metadata": metadata, "years": list(map(int, slices))})
 
 
+def wikidata_labels(ids):
+    path = raw / "wikidata-polities.json"
+    cache = json.loads(path.read_bytes()) if path.exists() else {}
+    missing = sorted(set(ids) - cache.keys())
+    for i in range(0, len(missing), 50):
+        batch = missing[i:i+50]
+        params = urlencode(dict(action="wbgetentities", format="json", props="labels|aliases",
+                                languages="en|zh|zh-hans|zh-hant|fr|de|es|ru|ar", ids="|".join(batch)))
+        request = Request("https://www.wikidata.org/w/api.php?" + params,
+                          headers={"User-Agent": "CartoEra/0.4 (https://github.com/TigerkidYang/cartoera)"})
+        progress(f"Wikidata {i+len(batch)}/{len(missing)}")
+        for attempt in range(5):
+            try:
+                with urlopen(request, timeout=60) as response:
+                    entities = json.load(response)["entities"]
+                break
+            except (OSError, KeyError, ValueError) as error:
+                if attempt == 4:
+                    raise
+                progress(str(error))
+                time.sleep(2 ** attempt)
+        for qid in batch:
+            entity = entities[qid]
+            values = list(entity.get("labels", {}).values())
+            for aliases in entity.get("aliases", {}).values():
+                values.extend(aliases)
+            cache[qid] = sorted({v["value"] for v in values})
+        temp = path.with_suffix(".part")
+        temp.write_text(json.dumps(cache, ensure_ascii=False, sort_keys=True), encoding="utf8")
+        temp.replace(path)
+        time.sleep(0.3)
+    return cache
+
+
 def build(years, bounds, out, pad=15, pleiades=True, include_battles=True, radius=5, split=False):
     physical = padded_bounds(bounds, pad)
     progress(f"Cropping relief to {physical} ...")
@@ -291,23 +327,51 @@ def build(years, bounds, out, pad=15, pleiades=True, include_battles=True, radiu
         pack[key] = [part for f in natural(name) for part in clip(
             f, {"rank": f["properties"].get("scalerank", 0)}, basemap, line=key == "rivers")]
     mask = sh.STRtree([sh.set_precision(shape(f["geometry"]), .001) for f in pack["land"]])
-    pack["polityAliases"] = json.loads((Path(__file__).resolve().parents[1] / "curated/polity-aliases.json").read_bytes())
+    curated = json.loads((Path(__file__).resolve().parents[1] / "curated/polity-aliases.json").read_bytes())
     pack["places"] = gazetteer(physical, years, pleiades)
     pack["events"] = list(battles(bounds, years, radius)) if include_battles else []
     progress(f"Selected {len(pack['places'])} places and {len(pack['events'])} battles")
     archive = fetch("cliopatria.geojson.zip", "https://raw.githubusercontent.com/Seshat-Global-History-Databank/cliopatria/04b4e06bb4cce4f4834a057efbd23d4453619256/cliopatria.geojson.zip")
     progress("Clipping polities for years " + ", ".join(map(str, years)) + " ...")
+    inventory = {}
+    all_ids = set()
     with ZipFile(archive).open("cliopatria.geojson") as stream:
         for line in stream:
             if not line.startswith(b'{ "type": "Feature"'):
                 continue
             f = json.loads(line.rstrip(b", \r\n"))
             p = f["properties"]
+            qids = re.findall(r"\bQ[1-9]\d*\b", p.get("Wikidata") or "")
+            all_ids.update(qids)
             dates = [y for y in years if p["FromYear"] <= y <= p["ToYear"]]
             if dates and f["geometry"]:
                 rows = list(clip(f, {"Name": p["Name"]}, window, mask))
                 for y in dates:
                     pack["polities"][y].extend(rows)
+                    # Relationship polygons can reuse a member's QID. They
+                    # remain addressable by name, never by a member's aliases.
+                    if rows and p.get("Type") == "POLITY":
+                        ids = inventory.setdefault(p["Name"], {}).setdefault(y, set())
+                        ids.update(qids)
+    labels = wikidata_labels(all_ids)
+    pack["polityAliasSource"] = "Wikidata (CC0)"
+    pack["polityAliases"] = {}
+    pack["polityAliasesByYear"] = {}
+    for name, dates in inventory.items():
+        # A canonical name can refer to different entities across slices.
+        def variants(ids):
+            values = set(curated.get(name, []))
+            for qid in ids:
+                values.update(labels[qid])
+            return sorted(values - {name})
+
+        common = variants(set.intersection(*dates.values()))
+        if common:
+            pack["polityAliases"][name] = common
+        for year, ids in dates.items():
+            aliases = variants(ids)
+            if aliases != common:
+                pack["polityAliasesByYear"].setdefault(year, {})[name] = aliases
     out.mkdir(exist_ok=True, parents=True)
     if split:
         write_split(pack, out)

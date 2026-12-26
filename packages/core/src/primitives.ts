@@ -48,6 +48,8 @@ export function routeSvg(
   radius: (pt: LonLat) => number,
   r: CartoEraRegistry,
   t: CartoEraTheme,
+  geodesic = false,
+  terminal = true,
 ) {
   const style = typeof a.style === "object" ? a.style : {},
     kind = a.kind ?? "campaign";
@@ -59,7 +61,7 @@ export function routeSvg(
     a.color ??
     t.tokens.routes[Math.max(0, Object.keys(ARROWS).indexOf(kind))];
   const c = xml(color),
-    bend = a.curvature ?? s.curvature;
+    bend = geodesic ? 0 : a.curvature ?? s.curvature;
   // Flatten each quadratic before measuring length so gaps work across short legs.
   const path = [points[0]],
     lengths = [0];
@@ -97,7 +99,7 @@ export function routeSvg(
       (d - lengths[lo]) / (lengths[hi] - lengths[lo]),
     );
   }
-  const head = kind === "blocked" ? "bar" : s.head;
+  const head = !terminal ? "none" : kind === "blocked" ? "bar" : s.head;
   const len = Math.min(Math.max(9, 3 * width), (end - start) * 0.55);
   const stop = end - (["triangle", "broad"].includes(head) ? len * 0.75 : 0);
   const line = [

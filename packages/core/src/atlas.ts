@@ -1,9 +1,9 @@
 import { planChrome, measure, rect } from "./chrome.js";
 import { geoGraticule, geoPath } from "d3-geo";
 import type { Feature } from "geojson";
-import { projectedPaths, fitMap, Grid, pole, relief } from "./geography.js";
+import { worldBounds, worldRoute, projectedPaths, fitMap, Grid, pole, relief } from "./geography.js";
 import { polityFeatures, nearestYear, borderSource, physicalSource } from "./data.js";
-import type { CartoEraSpec, LonLat } from "./spec.js";
+import type { BBox, CartoEraSpec, LonLat } from "./spec.js";
 import { defaultRegistry } from "./registry.js";
 import { denseOffsets, panelLayers } from "./labels.js";
 import { marker, zoneSvg, routeSvg } from "./primitives.js";
@@ -11,6 +11,8 @@ import { escapeXml as xml } from "./xml.js";
 import type { RenderResult } from "./render.js";
 
 export interface MapDataset {
+  polityAliasSource?: string;
+  polityAliasesByYear?: Record<number, Record<string, string[]>>;
   polityAliases?: Record<string, string[]>;
   source?: string;
   basemapSource?: string;
@@ -177,10 +179,14 @@ export function renderAtlas(
     );
     return { slice, focus, pins, zones, arrows, groups, accent, legend };
   });
-  // A full-longitude route view has no fixed seam. Keep Pacific crossings together.
-  if (bbox[2] - bbox[0] === 360 && content.some(panel => panel.arrows.some(a =>
-    a.points.some((pt, i, pts) => pt && i && Math.abs(pt[0] - (pts[i-1]?.[0] ?? pt[0])) > 180))))
-    bbox = [0, bbox[1], 360, bbox[3]];
+  const world = bbox[2] - bbox[0] === 360;
+  if (world) bbox = worldBounds(bbox,
+    content.flatMap(panel => panel.pins.flatMap(p => p.coords ? [p.coords] : [])),
+    content.flatMap(panel => [
+      ...panel.arrows.flatMap(a => a.points.every(Boolean) ? [a.points as LonLat[]] : []),
+      ...panel.zones.map(z => z.polygon),
+    ]),
+    content.flatMap(panel => panel.groups.flat()));
   const chrome = planChrome(spec, registry, cw, ch, content, resolved);
   const { w, h } = chrome;
   const pad = spec.region.padding ?? (spec.region.bbox ? 0.02 : 0.15);
@@ -322,7 +328,10 @@ export function renderAtlas(
       color: string,
       centered = false,
       angle = 0,
+      own?: BBox,
+      radius = 0,
     ) {
+      size = Math.max(size, s.includes("\n") ? 10 / tokens.scale.secondaryText : 10);
       const rows = s.split("\n"),
         len = Math.max(...rows.map((row) => measure(row, size)));
       const rad = (angle * Math.PI) / 180,
@@ -367,12 +376,16 @@ export function renderAtlas(
             boxes.intersects([left, top, right, bottom])
           )
             continue;
-          boxes.push([left, top, right, bottom]);
           if (dense && gap > 16) {
             const endX = Math.max(left, Math.min(x, right));
             const endY = Math.max(top, Math.min(y, bottom));
-            labels.unshift(`<path d="M${x},${y} L${endX},${endY}" fill="none" stroke="${xml(color)}" stroke-width="0.8" opacity="0.55"/>`);
+            const distance = Math.hypot(endX-x, endY-y);
+            if (distance <= radius || distance > 72) continue;
+            const sx = x + (endX-x)*radius/distance, sy = y + (endY-y)*radius/distance;
+            if (!boxes.reserveLeader([sx, sy], [endX, endY], own)) continue;
+            labels.unshift(`<path data-leader="true" d="M${sx},${sy} L${endX},${endY}" fill="none" stroke="${xml(color)}" stroke-width="0.8" opacity="0.55"/>`);
           }
+          boxes.push([left, top, right, bottom]);
           labels.push(
             angle
               ? `<g transform="translate(${cx} ${cy}) rotate(${angle})">${text(0, size * 0.35 - (rows.length - 1) * leading(size) / 2, s, size, color, 700, "middle", true)}</g>`
@@ -415,15 +428,19 @@ export function renderAtlas(
         ...marker(p, registry, theme),
       }))
       .sort((a, b) => a.tier - b.tier);
+    const symbols = new Map<LonLat, BBox>();
     for (const p of pins) if (!p.coords) warn("missing-place", p.name);
     for (const {
-      pt: [x, y],
+      pt,
       size,
     } of marks) {
+      const [x, y] = pt;
       center[0] += x / marks.length;
       center[1] += y / marks.length;
       const r = size * 0.6 + (dense ? 2 : 0);
-      boxes.push([x - r, y - r, x + r, y + r]);
+      const box: BBox = [x - r, y - r, x + r, y + r];
+      symbols.set(pt, box);
+      boxes.pushSymbol(box, size * 0.55);
     }
     const radius = ([x, y]: LonLat) =>
       Math.max(
@@ -443,20 +460,21 @@ export function renderAtlas(
         });
         return;
       }
-      const result = routeSvg(
-        a,
-        a.points.map((p) => projection(p!)!),
-        radius,
-        registry,
-        theme,
-      );
-      if (result.issue) {
-        warn(result.issue, "Route " + k);
+      const points = a.points as LonLat[];
+      const parts = world ? worldRoute(projection, points) : [points.map(p => projection(p)!)];
+      const results = parts.map((part, index) =>
+        routeSvg(a, part, radius, registry, theme, world, index === parts.length - 1));
+      const visible = results.filter(r => !r.issue);
+      const result = visible.sort((a,b) => b.line.length - a.line.length)[0];
+      if (!result) {
+        warn(results[0]?.issue ?? "route-too-short", "Route " + k);
         return;
       }
-      svg.push(result.svg);
-      for (const [x, y] of result.line)
-        boxes.push([x - 4, y - 4, x + 4, y + 4]);
+      for (const part of visible) {
+        svg.push(part.svg);
+        for (const [x, y] of part.line)
+          boxes.push([x - 4, y - 4, x + 4, y + 4]);
+      }
       if (a.label)
         captions.push(() => {
           const [x, y] = result.anchor,
@@ -491,10 +509,12 @@ export function renderAtlas(
     });
     for (const {
       pin,
-      pt: [x, y],
+      pt,
       svg: shape,
+      size,
       tier,
     } of marks) {
+      const [x, y] = pt;
       if (x < 0 || x > w || y < 0 || y > h) {
         warn("clipped-label", pin.name);
         continue;
@@ -508,6 +528,9 @@ export function renderAtlas(
           (dense ? (pins.length > 50 ? 11 : 13) : tokens.type.place) + [0, 2, 0, -2][tier],
           pin.color ?? ink,
           !!pin.style?.offset,
+          0,
+          symbols.get(pt),
+          pin.style?.offset ? 0 : size * 0.55,
         );
     }
     captions.forEach((draw) => draw());

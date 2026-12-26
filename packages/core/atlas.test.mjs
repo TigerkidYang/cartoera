@@ -511,3 +511,50 @@ test("former period names preserve homonyms without leaking into current labels"
   assert.equal(hit.candidates.length, 2);
   assert.equal((await db.resolvePlace("one", 1900)).place.historicalName, undefined);
 });
+
+test("structural matches respect slice aliases, ties and exact names", async () => {
+  const name = "First Grand Duchy of Ravine";
+  const db = new InMemoryDataProvider({
+    ...pack,
+    polities: {
+      100: [box(name, 0, 0)],
+      200: [box(name, 0, 0), box("Ravine Empire", 5, 0)],
+      300: [box(name, 0, 0), box("Ravine", 5, 0)],
+    },
+    polityAliasesByYear: { 100: { [name]: ["Republic of Vale"] } },
+  });
+  const query = (year, value) => db.listPolities(year, undefined, value);
+  assert.equal((await query(100, "Vale")).polities[0].name, name);
+  assert.equal((await query(200, "Vale")).polities.length, 0);
+  assert.equal((await query(200, "Ravine")).polities.length, 2);
+  assert.deepEqual((await query(300, "Ravine")).polities.map(p => p.name), ["Ravine"]);
+});
+
+test("leaders reserve both directions of collisions and enforce the length cap", () => {
+  const grid = new Grid();
+  grid.push([20, 20, 25, 25]);
+  assert.equal(grid.reserveLeader([0, 0], [40, 40]), false);
+  assert.equal(grid.reserveLeader([0, 0], [73, 0]), false);
+  assert.equal(grid.reserveLeader([0, 0], [72, 0]), true);
+  assert.equal(grid.reserveLeader([30, -5], [30, 5]), false);
+  assert.equal(grid.reserveLeader([10, 0], [20, 0]), false);
+  assert.equal(grid.intersects([5, -1, 10, 1]), true);
+  grid.pushSymbol([40, 40, 60, 60], 10);
+  assert.equal(grid.reserveLeader([30, 50], [70, 50]), false);
+});
+
+test("Pacific and Greenwich neighbors share one continuous world view", async () => {
+  const { worldBounds, worldRoute } = await import("./dist/geography.js");
+  const routes = [[[177,10],[-175,10]], [[-3,15],[4,15]]];
+  const bbox = [-180,-30,180,50];
+  for (const lines of [[], routes]) {
+    const p = fitMap(worldBounds(bbox, routes.flat(), lines, []), 1200, 800, 16);
+    for (const [a,b] of routes) {
+      assert.ok(Math.abs(p(a)[0]-p(b)[0]) < 35);
+      assert.equal(worldRoute(p, [a,b]).length, 1);
+    }
+  }
+  const cut = worldRoute(fitMap(bbox, 1200, 800, 16), routes[0]);
+  assert.equal(cut.length, 2);
+  for (const part of cut) assert.ok(Math.abs(part[0][0]-part.at(-1)[0]) < 30);
+});

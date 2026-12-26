@@ -60,21 +60,25 @@ async function provenance(data, db) {
       p?.year === e.year && near(p, e.coords, 0),
     );
   }
-  for (const { id } of data.places) {
+  for (const { id, classicalSites = [] } of data.places) {
     const row = overlay.get(id);
-    const links = row?.pleiades ?? [];
+    // sources.py independently verifies every linked ID and coordinate.
+    const links = new Set((row?.pleiades ?? []).map(n => "pleiades:" + n));
+    for (const site of classicalSites) {
+      assert(/^pleiades:\d+$/.test(site.id), "Invalid classical link " + site.id);
+      links.add(site.id);
+    }
     const expected = [
       id.startsWith("geonames:") && geo,
       row && curated,
-      (links.length || id.startsWith("pleiades:")) && ancient,
+      (links.size || id.startsWith("pleiades:")) && ancient,
     ]
       .filter(Boolean)
       .join(" + ");
     const p = (await db.resolvePlace(id)).place;
     check(expected, id, expected, p?.source, p?.id === id);
-    for (const link of links) {
-      const key = "pleiades:" + link,
-        hit = (await db.resolvePlace(key)).place;
+    for (const key of links) {
+      const hit = (await db.resolvePlace(key)).place;
       check(
         "classical join",
         key,

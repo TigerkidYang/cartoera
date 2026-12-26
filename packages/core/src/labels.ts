@@ -7,7 +7,7 @@ import {
 import { type NameEntry, type PlaceRecord, activeName, nearestYear, polityFeatures } from "./data.js";
 import type { MapDataset } from "./atlas.js";
 // Search progressively wider callout rings only on crowded panels.
-export const denseOffsets = Array.from({ length: 34 }, (_, i) => 10 + 9 * i);
+export const denseOffsets = Array.from({ length: 7 }, (_, i) => 10 + 9 * i);
 
 export function displayName(
   spec: CartoEraSpec,

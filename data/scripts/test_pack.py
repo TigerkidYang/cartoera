@@ -1,5 +1,7 @@
 """Run with python data/scripts/test_pack.py from the repository root."""
+import io
 import json
+from urllib.parse import parse_qs, urlsplit
 import runpy
 import tempfile
 from unittest.mock import patch
@@ -12,6 +14,30 @@ from shapely.geometry import mapping, shape
 
 builder = runpy.run_path(str(Path(__file__).with_name("build-pack.py")))
 clip = builder["clip"]
+
+
+class WikidataTest(unittest.TestCase):
+    def test_batching_and_offline_reuse(self):
+        requests = []
+
+        def respond(request, timeout):
+            params = parse_qs(urlsplit(request.full_url).query)
+            ids = params["ids"][0].split("|")
+            self.assertEqual(params["props"], ["labels|aliases"])
+            self.assertIn("CartoEra", request.get_header("User-agent"))
+            requests.append(len(ids))
+            entities = {qid: {"labels": {"en": {"value": qid}},
+                              "aliases": {"fr": [{"value": "Variant"}]}} for qid in ids}
+            return io.BytesIO(json.dumps({"entities": entities}).encode())
+
+        lookup = builder["wikidata_labels"]
+        ids = [f"Q{i}" for i in range(1, 52)]
+        with tempfile.TemporaryDirectory() as tmp, patch("time.sleep"), patch.dict(
+                lookup.__globals__, raw=Path(tmp), urlopen=respond):
+            cache = lookup(ids + ids)
+            self.assertEqual(cache["Q1"], ["Q1", "Variant"])
+            self.assertEqual(lookup(ids), cache)
+            self.assertEqual(requests, [50, 1])
 
 
 class SplitPackTest(unittest.TestCase):
