@@ -1,66 +1,1038 @@
 {
   "naming": [
-    [
-      "Istanbul",
-      1450,
-      "Constantinople"
-    ],
-    [
-      "Byzantium",
-      117,
-      "Byzantium"
-    ],
-    [
-      "长安",
-      750,
-      "Chang'an"
-    ],
-    [
-      "Petrograd",
-      1917,
-      "Petrograd"
-    ],
-    [
-      "Leningrad",
-      1942,
-      "Leningrad"
-    ],
-    [
-      "Edo",
-      1700,
-      "Edo"
-    ],
-    [
-      "Jiankang",
-      400,
-      "Jiankang"
-    ],
-    [
-      "Stari Ras",
-      1350,
-      "Stari Ras"
-    ]
+    {
+      "origin": "curated",
+      "region": "M",
+      "id": "geonames:745044",
+      "coords": [
+        28.95,
+        41.01
+      ],
+      "tolerance": 0.025,
+      "year": 1450,
+      "name": "Istanbul",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Constantinople"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        1450,
+        1450
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "M",
+      "id": "geonames:745044",
+      "coords": [
+        28.95,
+        41.01
+      ],
+      "tolerance": 0.025,
+      "year": 117,
+      "name": "Byzantium",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Byzantium"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        117,
+        117
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "M",
+      "id": "geonames:745044",
+      "coords": [
+        28.95,
+        41.01
+      ],
+      "tolerance": 0.025,
+      "year": 329,
+      "name": "Istanbul",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Byzantium"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        329,
+        329
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "M",
+      "id": "geonames:745044",
+      "coords": [
+        28.95,
+        41.01
+      ],
+      "tolerance": 0.025,
+      "year": 330,
+      "name": "Istanbul",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Constantinople"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        330,
+        330
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "M",
+      "id": "geonames:745044",
+      "coords": [
+        28.95,
+        41.01
+      ],
+      "tolerance": 0.025,
+      "year": 1929,
+      "name": "Istanbul",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Constantinople"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        1929,
+        1929
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "M",
+      "id": "geonames:745044",
+      "coords": [
+        28.95,
+        41.01
+      ],
+      "tolerance": 0.025,
+      "year": 1930,
+      "name": "Constantinople",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Istanbul"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        1930,
+        1930
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "A",
+      "id": "geonames:1790630",
+      "coords": [
+        108.93,
+        34.26
+      ],
+      "tolerance": 0.025,
+      "year": 750,
+      "name": "长安",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Chang'an"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        750,
+        750
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "A",
+      "id": "geonames:1790630",
+      "coords": [
+        108.93,
+        34.26
+      ],
+      "tolerance": 0.025,
+      "year": 617,
+      "name": "Xi'an",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        617,
+        617
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "A",
+      "id": "geonames:1790630",
+      "coords": [
+        108.93,
+        34.26
+      ],
+      "tolerance": 0.025,
+      "year": 618,
+      "name": "Xi'an",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Chang'an"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        618,
+        618
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "A",
+      "id": "geonames:1790630",
+      "coords": [
+        108.93,
+        34.26
+      ],
+      "tolerance": 0.025,
+      "year": 904,
+      "name": "Xi'an",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Chang'an"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        904,
+        904
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "A",
+      "id": "geonames:1790630",
+      "coords": [
+        108.93,
+        34.26
+      ],
+      "tolerance": 0.025,
+      "year": 905,
+      "name": "Xi'an",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        905,
+        905
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "A",
+      "id": "geonames:1790630",
+      "coords": [
+        108.93,
+        34.26
+      ],
+      "tolerance": 0.025,
+      "year": 750,
+      "name": "長安",
+      "locale": "zh-Hant",
+      "kind": "dated",
+      "accepted": [
+        "長安"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        750,
+        750
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "E",
+      "id": "geonames:498817",
+      "coords": [
+        30.31,
+        59.94
+      ],
+      "tolerance": 0.025,
+      "year": 1917,
+      "name": "Petrograd",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Petrograd"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        1917,
+        1917
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "E",
+      "id": "geonames:498817",
+      "coords": [
+        30.31,
+        59.94
+      ],
+      "tolerance": 0.025,
+      "year": 1942,
+      "name": "Leningrad",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Leningrad"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        1942,
+        1942
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "E",
+      "id": "geonames:498817",
+      "coords": [
+        30.31,
+        59.94
+      ],
+      "tolerance": 0.025,
+      "year": 1913,
+      "name": "Leningrad",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Saint Petersburg"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        1913,
+        1913
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "E",
+      "id": "geonames:498817",
+      "coords": [
+        30.31,
+        59.94
+      ],
+      "tolerance": 0.025,
+      "year": 1914,
+      "name": "Saint Petersburg",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Petrograd"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        1914,
+        1914
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "E",
+      "id": "geonames:498817",
+      "coords": [
+        30.31,
+        59.94
+      ],
+      "tolerance": 0.025,
+      "year": 1923,
+      "name": "Saint Petersburg",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Petrograd"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        1923,
+        1923
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "E",
+      "id": "geonames:498817",
+      "coords": [
+        30.31,
+        59.94
+      ],
+      "tolerance": 0.025,
+      "year": 1924,
+      "name": "Petrograd",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Leningrad"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        1924,
+        1924
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "A",
+      "id": "geonames:1850147",
+      "coords": [
+        139.69,
+        35.69
+      ],
+      "tolerance": 0.025,
+      "year": 1700,
+      "name": "Edo",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Edo"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        1700,
+        1700
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "A",
+      "id": "geonames:1850147",
+      "coords": [
+        139.69,
+        35.69
+      ],
+      "tolerance": 0.025,
+      "year": 1602,
+      "name": "Tokyo",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        1602,
+        1602
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "A",
+      "id": "geonames:1850147",
+      "coords": [
+        139.69,
+        35.69
+      ],
+      "tolerance": 0.025,
+      "year": 1603,
+      "name": "Tokyo",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Edo"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        1603,
+        1603
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "A",
+      "id": "geonames:1850147",
+      "coords": [
+        139.69,
+        35.69
+      ],
+      "tolerance": 0.025,
+      "year": 1867,
+      "name": "Tokyo",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Edo"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        1867,
+        1867
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "A",
+      "id": "geonames:1850147",
+      "coords": [
+        139.69,
+        35.69
+      ],
+      "tolerance": 0.025,
+      "year": 1868,
+      "name": "Edo",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Tokyo"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        1868,
+        1868
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "A",
+      "id": "geonames:1799962",
+      "coords": [
+        118.78,
+        32.06
+      ],
+      "tolerance": 0.025,
+      "year": 400,
+      "name": "Jiankang",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Jiankang"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        400,
+        400
+      ]
+    },
+    {
+      "origin": "curated",
+      "region": "E",
+      "id": "stari-ras",
+      "coords": [
+        20.416,
+        43.128
+      ],
+      "tolerance": 0.025,
+      "year": 1350,
+      "name": "Stari Ras",
+      "locale": "en",
+      "kind": "canonical",
+      "accepted": [
+        "Stari Ras"
+      ],
+      "citation": "data/curated/historical-names.json",
+      "valid": [
+        1350,
+        1350
+      ]
+    },
+    {
+      "origin": "independent",
+      "region": "S",
+      "id": "geonames:1275339",
+      "coords": [
+        72.88,
+        19.07
+      ],
+      "tolerance": 0.025,
+      "year": 1947,
+      "name": "Mumbai",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Bombay"
+      ],
+      "citation": "https://www.geonames.org/1275339/",
+      "valid": [
+        1900,
+        1994
+      ]
+    },
+    {
+      "origin": "independent",
+      "region": "S",
+      "id": "geonames:1275339",
+      "coords": [
+        72.88,
+        19.07
+      ],
+      "tolerance": 0.025,
+      "year": 1996,
+      "name": "Bombay",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Mumbai"
+      ],
+      "citation": "https://www.geonames.org/1275339/",
+      "valid": [
+        1996,
+        2024
+      ]
+    },
+    {
+      "origin": "independent",
+      "region": "S",
+      "id": "geonames:1275339",
+      "coords": [
+        72.88,
+        19.07
+      ],
+      "tolerance": 0.025,
+      "year": 2020,
+      "name": "मुंबई",
+      "locale": "zh-Hans",
+      "kind": "dated",
+      "accepted": [
+        "孟买"
+      ],
+      "citation": "https://www.geonames.org/1275339/",
+      "valid": [
+        1996,
+        2024
+      ]
+    },
+    {
+      "origin": "independent",
+      "region": "F",
+      "id": "geonames:2314302",
+      "coords": [
+        15.31,
+        -4.33
+      ],
+      "tolerance": 0.025,
+      "year": 1960,
+      "name": "Kinshasa",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Léopoldville",
+        "Leopoldville"
+      ],
+      "citation": "https://www.geonames.org/2314302/",
+      "valid": [
+        1900,
+        1965
+      ]
+    },
+    {
+      "origin": "independent",
+      "region": "F",
+      "id": "geonames:2314302",
+      "coords": [
+        15.31,
+        -4.33
+      ],
+      "tolerance": 0.025,
+      "year": 1975,
+      "name": "Léopoldville",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Kinshasa"
+      ],
+      "citation": "https://www.geonames.org/2314302/",
+      "valid": [
+        1967,
+        2024
+      ]
+    },
+    {
+      "origin": "independent",
+      "region": "T",
+      "id": "geonames:1566083",
+      "coords": [
+        106.63,
+        10.82
+      ],
+      "tolerance": 0.025,
+      "year": 1950,
+      "name": "Ho Chi Minh City",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Saigon",
+        "Sài Gòn"
+      ],
+      "citation": "https://www.geonames.org/1566083/",
+      "valid": [
+        1900,
+        1974
+      ]
+    },
+    {
+      "origin": "independent",
+      "region": "T",
+      "id": "geonames:1566083",
+      "coords": [
+        106.63,
+        10.82
+      ],
+      "tolerance": 0.025,
+      "year": 1985,
+      "name": "Saigon",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Ho Chi Minh City",
+        "Hồ Chí Minh City"
+      ],
+      "citation": "https://www.geonames.org/1566083/",
+      "valid": [
+        1977,
+        2024
+      ]
+    },
+    {
+      "origin": "independent",
+      "region": "C",
+      "id": "geonames:1526273",
+      "coords": [
+        71.45,
+        51.18
+      ],
+      "tolerance": 0.025,
+      "year": 2020,
+      "name": "Astana",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Nur-Sultan",
+        "Nur Sultan"
+      ],
+      "citation": "https://www.geonames.org/1526273/",
+      "valid": [
+        2020,
+        2021
+      ]
+    },
+    {
+      "origin": "independent",
+      "region": "C",
+      "id": "geonames:1526273",
+      "coords": [
+        71.45,
+        51.18
+      ],
+      "tolerance": 0.025,
+      "year": 2024,
+      "name": "Nur-Sultan",
+      "locale": "en",
+      "kind": "dated",
+      "accepted": [
+        "Astana"
+      ],
+      "citation": "https://www.geonames.org/1526273/",
+      "valid": [
+        2023,
+        2024
+      ]
+    },
+    {
+      "origin": "independent",
+      "region": "A",
+      "id": "geonames:1835848",
+      "coords": [
+        126.98,
+        37.57
+      ],
+      "tolerance": 0.025,
+      "year": 2020,
+      "name": "서울",
+      "locale": "zh-Hant",
+      "kind": "dated",
+      "accepted": [
+        "首爾"
+      ],
+      "citation": "https://www.geonames.org/1835848/",
+      "valid": [
+        2020,
+        2020
+      ]
+    },
+    {
+      "origin": "independent",
+      "region": "M",
+      "id": "geonames:360630",
+      "coords": [
+        31.25,
+        30.06
+      ],
+      "tolerance": 0.025,
+      "year": 2020,
+      "name": "القاهرة",
+      "locale": "zh-Hans",
+      "kind": "dated",
+      "accepted": [
+        "开罗"
+      ],
+      "citation": "https://www.geonames.org/360630/",
+      "valid": [
+        2020,
+        2020
+      ]
+    },
+    {
+      "origin": "independent",
+      "region": "W",
+      "id": "geonames:3448439",
+      "coords": [
+        -46.64,
+        -23.55
+      ],
+      "tolerance": 0.025,
+      "year": 2020,
+      "name": "Sao Paulo",
+      "locale": "zh-Hant",
+      "kind": "dated",
+      "accepted": [
+        "聖保羅"
+      ],
+      "citation": "https://www.geonames.org/3448439/",
+      "valid": [
+        2020,
+        2020
+      ]
+    },
+    {
+      "origin": "independent",
+      "region": "O",
+      "id": "geonames:2147714",
+      "coords": [
+        151.21,
+        -33.87
+      ],
+      "tolerance": 0.025,
+      "year": 2020,
+      "name": "Сидней",
+      "locale": "zh-Hans",
+      "kind": "dated",
+      "accepted": [
+        "悉尼",
+        "雪梨"
+      ],
+      "citation": "https://www.geonames.org/2147714/",
+      "valid": [
+        2020,
+        2020
+      ]
+    },
+    {
+      "origin": "independent",
+      "region": "E",
+      "id": "pleiades:433032",
+      "coords": [
+        14.485,
+        40.749
+      ],
+      "tolerance": 0.025,
+      "year": 70,
+      "name": "Pompei",
+      "locale": "en",
+      "kind": "classical",
+      "accepted": [
+        "Pompeii",
+        "Pompei"
+      ],
+      "citation": "https://pleiades.stoa.org/places/433032",
+      "valid": [
+        -750,
+        300
+      ]
+    },
+    {
+      "origin": "independent",
+      "region": "E",
+      "id": "pleiades:432873",
+      "coords": [
+        14.347,
+        40.805
+      ],
+      "tolerance": 0.025,
+      "year": 70,
+      "name": "Herculaneum",
+      "locale": "en",
+      "kind": "classical",
+      "accepted": [
+        "Herculaneum"
+      ],
+      "citation": "https://pleiades.stoa.org/places/432873",
+      "valid": [
+        -550,
+        300
+      ]
+    }
   ],
   "ambiguity": [
-    "Alexandria",
-    "Springfield",
-    "San Jose"
+    {
+      "name": "Alexandria",
+      "expected": [
+        [
+          361058,
+          29.916,
+          31.202
+        ],
+        [
+          4744091,
+          -77.047,
+          38.805
+        ]
+      ],
+      "k": 2,
+      "exclude": [
+        124665,
+        3370352
+      ]
+    },
+    {
+      "name": "Springfield",
+      "expected": [
+        [
+          4409896,
+          -93.298,
+          37.215
+        ],
+        [
+          4951788,
+          -72.59,
+          42.101
+        ]
+      ],
+      "k": 2,
+      "exclude": [
+        124665,
+        3370352
+      ]
+    },
+    {
+      "name": "San Jose",
+      "expected": [
+        [
+          5392171,
+          -121.895,
+          37.339
+        ],
+        [
+          3621849,
+          -84.085,
+          9.934
+        ]
+      ],
+      "k": 2,
+      "exclude": [
+        124665,
+        3370352
+      ]
+    },
+    {
+      "name": "Москва",
+      "expected": [
+        [
+          524901,
+          37.618,
+          55.752
+        ],
+        [
+          5601538,
+          -117,
+          46.732
+        ]
+      ],
+      "k": 2,
+      "exclude": [
+        124665,
+        3370352
+      ]
+    },
+    {
+      "name": "لندن",
+      "expected": [
+        [
+          2643743,
+          -0.126,
+          51.509
+        ],
+        [
+          6058560,
+          -81.233,
+          42.983
+        ]
+      ],
+      "k": 2,
+      "exclude": [
+        124665,
+        3370352
+      ]
+    },
+    {
+      "name": "山田",
+      "expected": [
+        [
+          9192643,
+          139.372,
+          36.082
+        ],
+        [
+          2110560,
+          141.95,
+          39.467
+        ]
+      ],
+      "k": 2,
+      "exclude": [
+        124665,
+        3370352
+      ]
+    }
   ],
+  "history": {
+    "1275339": "https://www.britannica.com/place/Mumbai/History",
+    "1526273": "https://wb.beijing.gov.cn/en/sister_cities/sister_cities_of_beijing/asia/asia_nur_sultan/asia_nur_sultan_city_profiles/202211/t20221104_2852181.html",
+    "1566083": "https://diplomatie.belgium.be/sites/default/files/2022-07/1806_country_report_vietnam_ares_vf.pdf#page=17",
+    "2314302": "https://www.britannica.com/place/Kinshasa/History"
+  },
   "missing": [
-    "Wakanda",
-    "Atlantis",
-    "Gotham City of Krypton",
-    "Minas Tirith",
-    "Winterfell",
-    "Rivendell",
-    "Hogsmeade",
-    "Lothlórien",
-    "Ankh-Morpork",
-    "King’s Landing"
+    "Zorblaxia",
+    "Elbonia",
+    "Alderaan",
+    "Qarth",
+    "Gondor",
+    "North Vellmere",
+    "East Brindleswick",
+    "洛澜峪镇",
+    "新霁桐港",
+    "Кварнолеск",
+    "وادي زربلاكس",
+    "Mumbaix",
+    "開羅嶼",
+    "Москвиярд"
   ],
-  "strictYears": [
-    -50000,
+  "invalid": [
     0,
+    -50000,
     3000
+  ],
+  "strict": [
+    118,
+    749,
+    1916
   ]
 }

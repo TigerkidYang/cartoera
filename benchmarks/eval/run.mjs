@@ -10,7 +10,7 @@ import { execFileSync } from "node:child_process";
 import { cpus } from "node:os";
 import assert from "node:assert/strict";
 import { InMemoryDataProvider } from "../../packages/core/dist/index.js";
-import { hash } from "./layout.mjs";
+import { hash, fonts, maps } from "./layout.mjs";
 import { measure } from "./performance.mjs";
 import { quality } from "./quality.mjs";
 import { coverage } from "./coverage.mjs";
@@ -24,18 +24,35 @@ const cases = fixture("quality_cases");
 const years = [
   ...new Set([
     ...targets.flatMap((t) => t.years ?? []),
-    ...cases.naming.map((r) => r[1]),
+    ...cases.naming.map((r) => r.year),
+    ...maps.map((m) => m.year),
+    ...fixture("recall_cases").polities.map((t) => t.year),
+    ...fixture("recall_cases").places.map((t) => t.year),
+    // Adjacent historical context for the Mumbai and Petrograd transitions.
+    1995,
+    1912,
   ]),
 ]
   .filter((y) => y >= -3400 && y <= 2024)
   .sort((a, b) => a - b);
 const pack = dir + "/pack.json";
-if (!existsSync(pack) || process.argv.includes("--rebuild")) {
+if (
+  !existsSync(pack) ||
+  hash(read(pack)) !== fixture("freeze").packSha256 ||
+  process.argv.includes("--rebuild")
+) {
   execFileSync("python", ["benchmarks/eval/build.py", ...years.map(String)], {
     stdio: "inherit",
   });
 }
 const raw = read(pack);
+assert.equal(
+  hash(raw),
+  fixture("freeze").packSha256,
+  "Pack drift. Review upstream changes and re-adjudicate fixtures before updating freeze.json.",
+);
+assert.deepEqual(fonts, fixture("freeze").fonts, "Use the frozen font files");
+execFileSync("python", ["benchmarks/eval/sources.py"], { stdio: "inherit" });
 const data = JSON.parse(raw);
 assert.deepEqual(
   Object.keys(data.polities)
@@ -58,6 +75,14 @@ const result = {
     cpu: cpus()[0].model,
   },
   inputs: {
+    version: "B120",
+    fonts,
+    fixtures: Object.fromEntries(
+      ["prompt_targets", "quality_cases", "recall_cases"].map((k) => [
+        k,
+        hash(JSON.stringify(fixture(k))),
+      ]),
+    ),
     promptSha256: hash(prompts),
     packSha256: hash(raw),
     years,
@@ -72,9 +97,20 @@ const result = {
   coverage: await coverage(db, targets, JSON.parse(prompts)),
   quality: await quality(data, db, cases, fixture("recall_cases"), dir),
 };
-console.log(result.coverage.all, result.quality.provenance);
+console.log(result.coverage.all, result.quality.provenance.stats);
 Object.assign(result, await measure(raw));
 result.summary = summarize(result);
+assert(
+  result.layout.every(
+    (m) => m.identical && m.rasterIdentical && !m.invalid.length,
+  ),
+);
+assert(
+  result.layout.every(
+    (m) =>
+      m.requested > 0 && m.omissions.every((x) => x.reason !== "unexplained"),
+  ),
+);
 mkdirSync("benchmarks/results", { recursive: true });
 writeFileSync(
   "benchmarks/results/v0.2-baseline.json",

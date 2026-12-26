@@ -1,82 +1,3211 @@
 [
-  {"id":"H001","scope":"out_of_scope","years":[-16000],"regionBbox":[-180,-58,180,75],"polities":[],"places":["Beringia"],"needs":["places","routes","paleo_coastline","disputed"]},
-  {"id":"H002","scope":"core","years":[-1500],"regionBbox":[24,20,37,33],"polities":[],"places":["Thebes","Memphis"],"needs":["places","rivers","terrain"]},
-  {"id":"H003","scope":"core","years":[2024],"regionBbox":[60,18,85,38],"polities":["India","Pakistan"],"places":["Harappa","Mohenjo-daro"],"needs":["places","borders"]},
-  {"id":"H004","scope":"stretch","years":[-500],"regionBbox":[-10,28,38,47],"polities":[],"places":["Carthage","Massalia","Syracuse"],"needs":["places","colonies"]},
-  {"id":"H005","scope":"core","years":[-334,-325],"regionBbox":[20,20,80,45],"polities":[],"places":["Pella","Babylon","Taxila"],"needs":["places","routes","multi_year"]},
-  {"id":"H006","scope":"core","years":[117],"regionBbox":[-12,20,55,59],"polities":["Roman Empire"],"places":[],"needs":["borders","monochrome"]},
-  {"id":"H007","scope":"stretch","years":[-218],"regionBbox":[4,43,10,47],"polities":[],"places":["Col de la Traversette","Col du Clapier"],"needs":["places","routes","terrain","disputed"]},
-  {"id":"H008","scope":"out_of_scope","years":[70],"regionBbox":[35.2,31.76,35.26,31.81],"polities":[],"places":["Jerusalem","Temple Mount"],"needs":["places","urban_streets"]},
-  {"id":"H009","scope":"stretch","years":[-300,550],"regionBbox":[65,5,145,48],"polities":[],"places":["Bodh Gaya","Chang'an","Nara"],"needs":["places","routes","diffusion","multi_year"]},
-  {"id":"H010","scope":"stretch","years":[750],"regionBbox":[-94,13,-86,22],"polities":[],"places":["Tikal","Calakmul"],"needs":["places","rivalries"]},
-  {"id":"H011","scope":"core","years":[900],"regionBbox":[10,39,42,62],"polities":[],"places":["Birka","Kyiv","Constantinople"],"needs":["places","routes","portages"]},
-  {"id":"H012","scope":"core","years":[1066],"regionBbox":[-7,49,3,57],"polities":["England"],"places":[],"needs":["borders"]},
-  {"id":"H013","scope":"core","years":[1096,1099],"regionBbox":[-5,28,42,53],"polities":[],"places":["Clermont","Constantinople","Antioch","Jerusalem"],"needs":["places","routes","multi_year"]},
-  {"id":"H014","scope":"stretch","years":[1347,1348,1349,1350,1351],"regionBbox":[-12,32,45,66],"polities":[],"places":["Messina","Paris","London"],"needs":["places","diffusion","multi_year"]},
-  {"id":"H015","scope":"core","years":[1324],"regionBbox":[-18,7,45,33],"polities":[],"places":["Timbuktu","Cairo","Mecca"],"needs":["places","routes","resources"]},
-  {"id":"H016","scope":"stretch","years":[1400],"regionBbox":[30,-25,120,30],"polities":[],"places":["Aden","Calicut","Malacca"],"needs":["places","routes","winds"]},
-  {"id":"H017","scope":"out_of_scope","years":[1519],"regionBbox":[-99.3,19.2,-98.8,19.7],"polities":[],"places":["Tenochtitlan","Lake Texcoco"],"needs":["places","urban_streets","paleo_coastline"]},
-  {"id":"H018","scope":"stretch","years":[1500],"regionBbox":[-82,-36,-64,4],"polities":[],"places":["Cusco","Quito"],"needs":["places","routes","terrain","roads"]},
-  {"id":"H019","scope":"stretch","years":null,"regionBbox":[-180,-50,180,30],"polities":[],"places":["Samoa","Tonga","Hawaii"],"needs":["places","settlement","pacific"]},
-  {"id":"H020","scope":"core","years":[1494],"regionBbox":[-180,-60,180,75],"polities":[],"places":[],"needs":["treaty"]},
-  {"id":"H021","scope":"core","years":[1750],"regionBbox":[-100,-35,20,45],"polities":[],"places":["Luanda","Ouidah","Salvador","Havana"],"needs":["places","routes"]},
-  {"id":"H022","scope":"core","years":[1648],"regionBbox":[4,44,20,56],"polities":["Holy Roman Empire","Bavaria","Saxony"],"places":[],"needs":["borders"]},
-  {"id":"H023","scope":"stretch","years":[1774],"regionBbox":[-82,40,-72,46],"polities":["Haudenosaunee"],"places":[],"needs":["borders","indigenous_territories","endonyms"]},
-  {"id":"H024","scope":"out_of_scope","years":[1666],"regionBbox":[-0.15,51.49,-0.05,51.54],"polities":[],"places":["London","Pudding Lane"],"needs":["places","urban_streets","fire"]},
-  {"id":"H025","scope":"core","years":[1802],"regionBbox":[-75,18,-71,20],"polities":[],"places":["Cap-Français","Crête-à-Pierrot"],"needs":["places","battles"]},
-  {"id":"H026","scope":"stretch","years":[1812],"regionBbox":[21,51,40,58],"polities":[],"places":["Vilnius","Smolensk","Moscow"],"needs":["places","routes","attrition"]},
-  {"id":"H027","scope":"core","years":[1838],"regionBbox":[-97,32,-82,39],"polities":[],"places":["Fort Cass","Tahlequah"],"needs":["places","routes"]},
-  {"id":"H028","scope":"out_of_scope","years":[1863],"regionBbox":[-77.3,39.7,-77.1,39.9],"polities":[],"places":["Gettysburg","Little Round Top"],"needs":["places","battles","terrain","tactical"]},
-  {"id":"H029","scope":"out_of_scope","years":[1854],"regionBbox":[-0.15,51.5,-0.12,51.53],"polities":[],"places":["Soho","Broad Street"],"needs":["places","urban_streets","deaths"]},
-  {"id":"H030","scope":"stretch","years":[1900],"regionBbox":[112,-45,155,-10],"polities":[],"places":["Sydney","Melbourne"],"needs":["places","railways"]},
-  {"id":"H031","scope":"core","years":[1880,1914],"regionBbox":[-20,-36,55,38],"polities":["Ethiopia","Liberia"],"places":[],"needs":["borders","panels","multi_year"]},
-  {"id":"H032","scope":"stretch","years":[1916],"regionBbox":[25,20,55,40],"polities":[],"places":["Damascus","Mosul"],"needs":["places","treaty","disputed"]},
-  {"id":"H033","scope":"core","years":[1935],"regionBbox":[-125,30,-95,43],"polities":[],"places":["Oklahoma City","Bakersfield"],"needs":["places","routes"]},
-  {"id":"H034","scope":"stretch","years":[1944],"regionBbox":[-2,49,0.5,50],"polities":[],"places":["Omaha Beach","Utah Beach","Sainte-Mère-Église"],"needs":["places","battles","routes","units"]},
-  {"id":"H035","scope":"core","years":[1947],"regionBbox":[70,28,78,34],"polities":["India","Pakistan"],"places":["Lahore","Amritsar"],"needs":["places","borders","routes"]},
-  {"id":"H036","scope":"stretch","years":[1962],"regionBbox":[9,51,14,54],"polities":["West Germany","East Germany"],"places":["Berlin","Helmstedt"],"needs":["places","borders","routes","corridors"]},
-  {"id":"H037","scope":"stretch","years":[1962],"regionBbox":[-105,18,-65,48],"polities":[],"places":["San Cristóbal","Miami","Washington"],"needs":["places","missile_sites","range"]},
-  {"id":"H038","scope":"stretch","years":[1950,1960,1970,1980],"regionBbox":[-20,-36,55,38],"polities":["Ghana","Kenya","Angola"],"places":[],"needs":["borders","independence","multi_year"]},
-  {"id":"H039","scope":"stretch","years":[1950,1975],"regionBbox":[-35,55,0,72],"polities":[],"places":["Reykjavík"],"needs":["places","maritime","multi_year"]},
-  {"id":"H040","scope":"core","years":[1991,1992,2006,2008],"regionBbox":[12,39,24,48],"polities":["Slovenia","Croatia","Bosnia and Herzegovina","Serbia","Montenegro","Kosovo"],"places":[],"needs":["borders","independence","multi_year"]},
-  {"id":"H041","scope":"out_of_scope","years":[-20000],"regionBbox":[90,-15,135,22],"polities":[],"places":["苏门答腊岛","爪哇岛","婆罗洲"],"needs":["places","paleo_coastline"]},
-  {"id":"H042","scope":"stretch","years":[-5000,-3000],"regionBbox":[100,25,123,42],"polities":[],"places":["仰韶","龙山","良渚"],"needs":["places","archaeology","multi_year"]},
-  {"id":"H043","scope":"core","years":null,"regionBbox":[38,28,49,38],"polities":[],"places":["巴比伦","巴格达"],"needs":["places","rivers"]},
-  {"id":"H044","scope":"core","years":[-300],"regionBbox":[103,30,122,42],"polities":["秦","齐","楚"],"places":["函谷关","咸阳"],"needs":["places","borders","regions"]},
-  {"id":"H045","scope":"core","years":[-230,-228,-225,-223,-222,-221],"regionBbox":[103,26,124,43],"polities":["秦","韩","赵","魏","楚","燕","齐"],"places":[],"needs":["borders","conquest","multi_year"]},
-  {"id":"H046","scope":"stretch","years":[-206],"regionBbox":[108.8,34,109.5,34.7],"polities":[],"places":["鸿门","霸上"],"needs":["places","camps"]},
-  {"id":"H047","scope":"core","years":[-138,-126,2024],"regionBbox":[55,30,112,48],"polities":["中国","乌兹别克斯坦"],"places":["长安","大宛","大月氏"],"needs":["places","borders","routes","multi_year"]},
-  {"id":"H048","scope":"stretch","years":[-80],"regionBbox":[92,35,105,43],"polities":[],"places":["武威","张掖","酒泉","敦煌","玉门关"],"needs":["places","walls"]},
-  {"id":"H049","scope":"core","years":[199],"regionBbox":[100,22,125,43],"polities":["曹操","袁绍","刘表"],"places":["官渡"],"needs":["places","borders"]},
-  {"id":"H050","scope":"stretch","years":[208,215,219],"regionBbox":[108,26,116,34],"polities":["刘备","孙权","曹操"],"places":["荆州","赤壁","麦城"],"needs":["places","borders","subnational","multi_year"]},
-  {"id":"H051","scope":"core","years":[228],"regionBbox":[103,31,110,36],"polities":[],"places":["汉中","街亭","长安"],"needs":["places","routes","terrain"]},
-  {"id":"H052","scope":"core","years":[311],"regionBbox":[108,25,122,37],"polities":[],"places":["洛阳","建康"],"needs":["places","routes"]},
-  {"id":"H053","scope":"core","years":[476],"regionBbox":[-12,27,40,59],"polities":["西哥特王国","汪达尔王国","法兰克王国"],"places":[],"needs":["borders"]},
-  {"id":"H054","scope":"stretch","years":[610,2024],"regionBbox":[110,28,122,41],"polities":[],"places":["洛阳","杭州","北京"],"needs":["places","canals","multi_year"]},
-  {"id":"H055","scope":"out_of_scope","years":[750,2024],"regionBbox":[108.8,34.1,109.1,34.4],"polities":[],"places":["长安","西安","东市","西市"],"needs":["places","urban_streets","multi_year"]},
-  {"id":"H056","scope":"core","years":[730],"regionBbox":[60,15,140,56],"polities":["唐朝"],"places":[],"needs":["borders","dependencies"]},
-  {"id":"H057","scope":"core","years":[629,645],"regionBbox":[65,20,112,46],"polities":["唐朝","高昌"],"places":["长安","龟兹","那烂陀"],"needs":["places","borders","routes","dual_names","multi_year"]},
-  {"id":"H058","scope":"stretch","years":[1582],"regionBbox":[129,30,143,42],"polities":["织田氏","毛利氏","德川氏"],"places":["京都"],"needs":["places","borders","subnational"]},
-  {"id":"H059","scope":"core","years":[1005],"regionBbox":[110,36,121,43],"polities":["北宋","辽"],"places":["燕京","云州"],"needs":["places","borders"]},
-  {"id":"H060","scope":"stretch","years":[1080],"regionBbox":[100,20,125,40],"polities":["北宋"],"places":[],"needs":["borders","subnational","population"]},
-  {"id":"H061","scope":"core","years":[1200],"regionBbox":[38,-5,122,30],"polities":[],"places":["泉州","马六甲","亚丁"],"needs":["places","routes"]},
-  {"id":"H062","scope":"core","years":[1227],"regionBbox":[40,25,140,65],"polities":["蒙古帝国"],"places":[],"needs":["borders"]},
-  {"id":"H063","scope":"stretch","years":[1300,2024],"regionBbox":[73,18,135,55],"polities":["元朝","中国"],"places":[],"needs":["borders","subnational","multi_year"]},
-  {"id":"H064","scope":"stretch","years":[1405,1407,1409,1413,1417,1421,1431],"regionBbox":[35,-10,125,35],"polities":[],"places":["太仓","占城","古里","马林迪"],"needs":["places","routes","panels","multi_year"]},
-  {"id":"H065","scope":"stretch","years":[1600],"regionBbox":[95,35,125,44],"polities":[],"places":["辽东","蓟州","宣府","大同","山西","延绥","宁夏","固原","甘肃"],"needs":["places","walls"]},
-  {"id":"H066","scope":"core","years":[1592,1593],"regionBbox":[117,32,133,43],"polities":["明朝","朝鲜","日本"],"places":["釜山","汉城","平壤"],"needs":["places","borders","routes","battles","multi_year"]},
-  {"id":"H067","scope":"core","years":[1683],"regionBbox":[5,12,60,51],"polities":["奥斯曼帝国","克里米亚汗国","瓦拉几亚"],"places":["维也纳"],"needs":["places","borders","dependencies"]},
-  {"id":"H068","scope":"core","years":[1689],"regionBbox":[88,40,145,60],"polities":["清朝","俄罗斯"],"places":["尼布楚"],"needs":["places","borders","disputed"]},
-  {"id":"H069","scope":"core","years":[1700],"regionBbox":[102,26,116,34],"polities":[],"places":["武昌","长沙","成都"],"needs":["places","routes"]},
-  {"id":"H070","scope":"stretch","years":[1854,1855],"regionBbox":[112,32,121,39],"polities":[],"places":["铜瓦厢","利津"],"needs":["places","paleorivers","multi_year"]},
-  {"id":"H071","scope":"core","years":[1494,1750,1822],"regionBbox":[-76,-35,-32,7],"polities":["巴西","葡萄牙"],"places":[],"needs":["borders","treaty","multi_year"]},
-  {"id":"H072","scope":"out_of_scope","years":[1894],"regionBbox":[122,38,125,41],"polities":[],"places":["鸭绿江口"],"needs":["places","battles","tactical"]},
-  {"id":"H073","scope":"core","years":[1913],"regionBbox":[-12,33,45,65],"polities":["德国","奥匈帝国","意大利","法国","英国","俄国"],"places":[],"needs":["borders","quiz_blank","alliances"]},
-  {"id":"H074","scope":"out_of_scope","years":[1935],"regionBbox":[121.3,31.1,121.7,31.4],"polities":[],"places":["上海"],"needs":["places","urban_streets","concessions"]},
-  {"id":"H075","scope":"core","years":[1934,1935,1936],"regionBbox":[98,23,118,38],"polities":[],"places":["瑞金","遵义","会宁"],"needs":["places","routes","multi_year"]},
-  {"id":"H076","scope":"stretch","years":[1938],"regionBbox":[112,31,119,36],"polities":[],"places":["花园口","开封"],"needs":["places","flood"]},
-  {"id":"H077","scope":"core","years":[1942],"regionBbox":[90,22,104,30],"polities":[],"places":["阿萨姆","昆明"],"needs":["places","routes","terrain"]},
-  {"id":"H078","scope":"stretch","years":[1950,1951,1953],"regionBbox":[124,33,131,44],"polities":["朝鲜","韩国"],"places":["仁川","汉城","平壤"],"needs":["places","borders","fronts","multi_year"]},
-  {"id":"H079","scope":"stretch","years":[1968],"regionBbox":[102,10,110,21],"polities":["老挝","柬埔寨"],"places":["河内","西贡"],"needs":["places","borders","routes","trails"]},
-  {"id":"H080","scope":"out_of_scope","years":[1995],"regionBbox":[113.7,22.4,114.6,22.9],"polities":[],"places":["深圳","布吉关"],"needs":["places","urban_streets","subnational"]}
+  {
+    "id": "B001",
+    "region": "A",
+    "era": "X",
+    "scenario": "V",
+    "scope": "stretch",
+    "years": [
+      100,
+      1600
+    ],
+    "regionBbox": [
+      85,
+      30,
+      125,
+      48
+    ],
+    "polities": [
+      "Han Dynasty",
+      "Ming Dynasty"
+    ],
+    "places": [
+      "Dunhuang"
+    ],
+    "needs": [
+      "fortifications",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B002",
+    "region": "E",
+    "era": "b",
+    "scenario": "G",
+    "scope": "core",
+    "years": [
+      -218
+    ],
+    "regionBbox": [
+      4,
+      42,
+      12,
+      48
+    ],
+    "polities": [],
+    "places": [
+      "Turin"
+    ],
+    "needs": [
+      "terrain",
+      "alternative passes",
+      "places"
+    ],
+    "rubric": "Accept alternative Alpine crossings with uncertainty."
+  },
+  {
+    "id": "B003",
+    "region": "F",
+    "era": "t",
+    "scenario": "Q",
+    "scope": "core",
+    "years": [
+      1975
+    ],
+    "regionBbox": [
+      -20,
+      -36,
+      53,
+      20
+    ],
+    "polities": [
+      "Angola"
+    ],
+    "places": [],
+    "needs": [
+      "blank borders"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B004",
+    "region": "W",
+    "era": "a",
+    "scenario": "Q",
+    "scope": "core",
+    "years": [
+      400
+    ],
+    "regionBbox": [
+      -94,
+      13,
+      -86,
+      22
+    ],
+    "polities": [],
+    "places": [
+      "Tikal",
+      "Calakmul"
+    ],
+    "needs": [
+      "blank sites",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B005",
+    "region": "O",
+    "era": "a",
+    "scenario": "D",
+    "scope": "stretch",
+    "years": [
+      500
+    ],
+    "regionBbox": [
+      -180,
+      -40,
+      180,
+      25
+    ],
+    "polities": [],
+    "places": [
+      "Apia"
+    ],
+    "needs": [
+      "settlement estimates",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B006",
+    "region": "W",
+    "era": "h",
+    "scenario": "G",
+    "scope": "out_of_scope",
+    "years": [
+      -14000
+    ],
+    "regionBbox": [
+      -180,
+      20,
+      -50,
+      85
+    ],
+    "polities": [],
+    "places": [],
+    "needs": [
+      "ice sheets",
+      "routes"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B007",
+    "region": "T",
+    "era": "t",
+    "scenario": "G",
+    "scope": "core",
+    "years": [
+      1970
+    ],
+    "regionBbox": [
+      100,
+      10,
+      110,
+      22
+    ],
+    "polities": [],
+    "places": [
+      "Vinh"
+    ],
+    "needs": [
+      "terrain",
+      "rivers",
+      "routes",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B008",
+    "region": "F",
+    "era": "t",
+    "scenario": "W",
+    "scope": "core",
+    "years": [
+      1975
+    ],
+    "regionBbox": [
+      10,
+      -19,
+      25,
+      -4
+    ],
+    "polities": [],
+    "places": [
+      "Luanda",
+      "Huambo"
+    ],
+    "needs": [
+      "campaign",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B009",
+    "region": "S",
+    "era": "t",
+    "scenario": "R",
+    "scope": "stretch",
+    "years": [
+      1947
+    ],
+    "regionBbox": [
+      69,
+      27,
+      79,
+      35
+    ],
+    "polities": [],
+    "places": [
+      "Lahore",
+      "Amritsar"
+    ],
+    "needs": [
+      "migration",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B010",
+    "region": "M",
+    "era": "n",
+    "scenario": "D",
+    "scope": "stretch",
+    "years": [
+      1860
+    ],
+    "regionBbox": [
+      35,
+      33,
+      37,
+      35
+    ],
+    "polities": [],
+    "places": [
+      "Beirut"
+    ],
+    "needs": [
+      "communities",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B011",
+    "region": "S",
+    "era": "e",
+    "scenario": "R",
+    "scope": "stretch",
+    "years": [
+      1650
+    ],
+    "regionBbox": [
+      65,
+      -10,
+      110,
+      30
+    ],
+    "polities": [],
+    "places": [
+      "Surat",
+      "Khambhat"
+    ],
+    "needs": [
+      "shipping",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B012",
+    "region": "T",
+    "era": "h",
+    "scenario": "G",
+    "scope": "out_of_scope",
+    "years": [
+      -19000,
+      2024
+    ],
+    "regionBbox": [
+      90,
+      -12,
+      125,
+      15
+    ],
+    "polities": [],
+    "places": [],
+    "needs": [
+      "paleocoast"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B013",
+    "region": "T",
+    "era": "e",
+    "scenario": "W",
+    "scope": "core",
+    "years": [
+      1767
+    ],
+    "regionBbox": [
+      93,
+      12,
+      102,
+      23
+    ],
+    "polities": [],
+    "places": [
+      "Ayutthaya"
+    ],
+    "needs": [
+      "campaign",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B014",
+    "region": "M",
+    "era": "e",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      1580
+    ],
+    "regionBbox": [
+      -18,
+      25,
+      35,
+      38
+    ],
+    "polities": [
+      "Ottoman Empire"
+    ],
+    "places": [
+      "Algiers",
+      "Tripoli"
+    ],
+    "needs": [
+      "borders",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B015",
+    "region": "F",
+    "era": "n",
+    "scenario": "R",
+    "scope": "stretch",
+    "years": [
+      1850
+    ],
+    "regionBbox": [
+      28,
+      -10,
+      41,
+      -2
+    ],
+    "polities": [],
+    "places": [
+      "Zanzibar",
+      "Ujiji"
+    ],
+    "needs": [
+      "caravans",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B016",
+    "region": "S",
+    "era": "a",
+    "scenario": "R",
+    "scope": "core",
+    "years": [
+      410
+    ],
+    "regionBbox": [
+      70,
+      5,
+      92,
+      32
+    ],
+    "polities": [],
+    "places": [
+      "Pataliputra",
+      "Tamralipti"
+    ],
+    "needs": [
+      "pilgrimage",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B017",
+    "region": "C",
+    "era": "m",
+    "scenario": "W",
+    "scope": "core",
+    "years": [
+      1219,
+      1220
+    ],
+    "regionBbox": [
+      55,
+      32,
+      105,
+      52
+    ],
+    "polities": [
+      "Mongol Empire"
+    ],
+    "places": [
+      "Bukhara",
+      "Samarkand"
+    ],
+    "needs": [
+      "campaign",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B018",
+    "region": "E",
+    "era": "n",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      1815
+    ],
+    "regionBbox": [
+      -12,
+      35,
+      45,
+      72
+    ],
+    "polities": [
+      "Prussia"
+    ],
+    "places": [
+      "Vienna"
+    ],
+    "needs": [
+      "borders",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B019",
+    "region": "M",
+    "era": "e",
+    "scenario": "G",
+    "scope": "core",
+    "years": [
+      1516
+    ],
+    "regionBbox": [
+      28,
+      32,
+      40,
+      41
+    ],
+    "polities": [],
+    "places": [
+      "Aleppo",
+      "Adana"
+    ],
+    "needs": [
+      "passes",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B020",
+    "region": "C",
+    "era": "e",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      1750
+    ],
+    "regionBbox": [
+      70,
+      35,
+      105,
+      55
+    ],
+    "polities": [
+      "Dzungar Khanate",
+      "Qing Dynasty"
+    ],
+    "places": [
+      "Ili"
+    ],
+    "needs": [
+      "estimated zones",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B021",
+    "region": "W",
+    "era": "n",
+    "scenario": "W",
+    "scope": "out_of_scope",
+    "years": [
+      1863
+    ],
+    "regionBbox": [
+      -78,
+      39,
+      -76,
+      41
+    ],
+    "polities": [],
+    "places": [
+      "Gettysburg"
+    ],
+    "needs": [
+      "battlefield",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B022",
+    "region": "E",
+    "era": "t",
+    "scenario": "Q",
+    "scope": "core",
+    "years": [
+      1985
+    ],
+    "regionBbox": [
+      -25,
+      34,
+      45,
+      73
+    ],
+    "polities": [
+      "France",
+      "Poland"
+    ],
+    "places": [],
+    "needs": [
+      "blank borders",
+      "alliances"
+    ],
+    "rubric": "European membership at year end, keep the two German states distinct."
+  },
+  {
+    "id": "B023",
+    "region": "W",
+    "era": "m",
+    "scenario": "R",
+    "scope": "stretch",
+    "years": [
+      1499
+    ],
+    "regionBbox": [
+      -82,
+      -36,
+      -60,
+      5
+    ],
+    "polities": [],
+    "places": [
+      "Cusco"
+    ],
+    "needs": [
+      "roads",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B024",
+    "region": "O",
+    "era": "t",
+    "scenario": "P",
+    "scope": "stretch",
+    "years": [
+      1959
+    ],
+    "regionBbox": [
+      -180,
+      -90,
+      180,
+      -60
+    ],
+    "polities": [],
+    "places": [],
+    "needs": [
+      "claims"
+    ],
+    "rubric": "Overlapping claims, no sovereignty inference."
+  },
+  {
+    "id": "B025",
+    "region": "A",
+    "era": "e",
+    "scenario": "W",
+    "scope": "out_of_scope",
+    "years": [
+      1615
+    ],
+    "regionBbox": [
+      135,
+      34,
+      136,
+      35
+    ],
+    "polities": [],
+    "places": [
+      "Osaka"
+    ],
+    "needs": [
+      "battlefield",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B026",
+    "region": "A",
+    "era": "a",
+    "scenario": "W",
+    "scope": "core",
+    "years": [
+      208
+    ],
+    "regionBbox": [
+      108,
+      27,
+      118,
+      36
+    ],
+    "polities": [],
+    "places": [
+      "Jingzhou",
+      "Chibi"
+    ],
+    "needs": [
+      "campaign",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B027",
+    "region": "O",
+    "era": "t",
+    "scenario": "W",
+    "scope": "out_of_scope",
+    "years": [
+      1942
+    ],
+    "regionBbox": [
+      159,
+      -10,
+      161,
+      -9
+    ],
+    "polities": [],
+    "places": [
+      "Henderson Field"
+    ],
+    "needs": [
+      "battlefield",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B028",
+    "region": "W",
+    "era": "n",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      1825
+    ],
+    "regionBbox": [
+      -126,
+      13,
+      -85,
+      44
+    ],
+    "polities": [
+      "Mexico"
+    ],
+    "places": [
+      "Mexico City"
+    ],
+    "needs": [
+      "borders",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B029",
+    "region": "C",
+    "era": "n",
+    "scenario": "W",
+    "scope": "out_of_scope",
+    "years": [
+      1865
+    ],
+    "regionBbox": [
+      68,
+      40,
+      71,
+      42
+    ],
+    "polities": [],
+    "places": [
+      "Tashkent"
+    ],
+    "needs": [
+      "fortifications",
+      "places"
+    ],
+    "rubric": "Allow uncertain entry locations without assuming a gate breach."
+  },
+  {
+    "id": "B030",
+    "region": "T",
+    "era": "e",
+    "scenario": "R",
+    "scope": "stretch",
+    "years": [
+      1550
+    ],
+    "regionBbox": [
+      99,
+      -8,
+      130,
+      8
+    ],
+    "polities": [],
+    "places": [
+      "Ternate",
+      "Malacca"
+    ],
+    "needs": [
+      "shipping",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B031",
+    "region": "E",
+    "era": "a",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      100
+    ],
+    "regionBbox": [
+      3,
+      45,
+      11,
+      53
+    ],
+    "polities": [
+      "Roman Empire"
+    ],
+    "places": [
+      "Cologne",
+      "Mainz"
+    ],
+    "needs": [
+      "borders",
+      "rivers",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B032",
+    "region": "M",
+    "era": "m",
+    "scenario": "R",
+    "scope": "stretch",
+    "years": [
+      1400
+    ],
+    "regionBbox": [
+      28,
+      19,
+      42,
+      36
+    ],
+    "polities": [],
+    "places": [
+      "Damascus",
+      "Cairo",
+      "Mecca"
+    ],
+    "needs": [
+      "caravans",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B033",
+    "region": "W",
+    "era": "e",
+    "scenario": "R",
+    "scope": "stretch",
+    "years": [
+      1750
+    ],
+    "regionBbox": [
+      -55,
+      -30,
+      20,
+      5
+    ],
+    "polities": [],
+    "places": [
+      "Luanda",
+      "Salvador"
+    ],
+    "needs": [
+      "forced migration",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B034",
+    "region": "A",
+    "era": "m",
+    "scenario": "W",
+    "scope": "core",
+    "years": [
+      1274,
+      1281
+    ],
+    "regionBbox": [
+      124,
+      31,
+      132,
+      36
+    ],
+    "polities": [],
+    "places": [
+      "Hakata",
+      "Tsushima"
+    ],
+    "needs": [
+      "landings",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B035",
+    "region": "F",
+    "era": "e",
+    "scenario": "G",
+    "scope": "core",
+    "years": [
+      1650
+    ],
+    "regionBbox": [
+      11,
+      -7,
+      17,
+      -3
+    ],
+    "polities": [],
+    "places": [
+      "Boma",
+      "Kinshasa"
+    ],
+    "needs": [
+      "cataracts",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B036",
+    "region": "O",
+    "era": "e",
+    "scenario": "D",
+    "scope": "stretch",
+    "years": [
+      1700
+    ],
+    "regionBbox": [
+      -180,
+      -60,
+      180,
+      75
+    ],
+    "polities": [],
+    "places": [
+      "Potosí",
+      "Manila"
+    ],
+    "needs": [
+      "silver",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B037",
+    "region": "A",
+    "era": "a",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      280
+    ],
+    "regionBbox": [
+      98,
+      18,
+      125,
+      43
+    ],
+    "polities": [
+      "Jin Dynasty",
+      "Eastern Wu"
+    ],
+    "places": [
+      "Nanjing",
+      "Luoyang"
+    ],
+    "needs": [
+      "borders",
+      "places"
+    ],
+    "rubric": "Use the pre-conquest frame within 280."
+  },
+  {
+    "id": "B038",
+    "region": "T",
+    "era": "m",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      1200
+    ],
+    "regionBbox": [
+      95,
+      5,
+      110,
+      22
+    ],
+    "polities": [
+      "Khmer Empire"
+    ],
+    "places": [
+      "Angkor"
+    ],
+    "needs": [
+      "estimated influence",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B039",
+    "region": "T",
+    "era": "t",
+    "scenario": "W",
+    "scope": "out_of_scope",
+    "years": [
+      1945
+    ],
+    "regionBbox": [
+      120,
+      14,
+      122,
+      16
+    ],
+    "polities": [],
+    "places": [
+      "Manila"
+    ],
+    "needs": [
+      "streets",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B040",
+    "region": "M",
+    "era": "t",
+    "scenario": "V",
+    "scope": "stretch",
+    "years": [
+      1914,
+      1925,
+      1949
+    ],
+    "regionBbox": [
+      32,
+      28,
+      43,
+      38
+    ],
+    "polities": [
+      "Ottoman Empire",
+      "Israel"
+    ],
+    "places": [
+      "Jerusalem",
+      "Damascus"
+    ],
+    "needs": [
+      "panels",
+      "armistice",
+      "places"
+    ],
+    "rubric": "Separate mandates and armistice lines from recognized borders."
+  },
+  {
+    "id": "B041",
+    "region": "A",
+    "era": "b",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      -300
+    ],
+    "regionBbox": [
+      100,
+      23,
+      125,
+      43
+    ],
+    "polities": [
+      "Qin",
+      "Chu"
+    ],
+    "places": [
+      "Xianyang"
+    ],
+    "needs": [
+      "borders",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B042",
+    "region": "S",
+    "era": "n",
+    "scenario": "W",
+    "scope": "core",
+    "years": [
+      1857
+    ],
+    "regionBbox": [
+      73,
+      20,
+      87,
+      32
+    ],
+    "polities": [],
+    "places": [
+      "Meerut",
+      "Delhi"
+    ],
+    "needs": [
+      "campaign",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B043",
+    "region": "S",
+    "era": "m",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      1335
+    ],
+    "regionBbox": [
+      65,
+      8,
+      92,
+      37
+    ],
+    "polities": [
+      "Delhi Sultanate"
+    ],
+    "places": [
+      "Delhi"
+    ],
+    "needs": [
+      "borders",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B044",
+    "region": "A",
+    "era": "m",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      900
+    ],
+    "regionBbox": [
+      124,
+      33,
+      131,
+      43
+    ],
+    "polities": [
+      "Silla",
+      "Later Baekje"
+    ],
+    "places": [
+      "Gyeongju"
+    ],
+    "needs": [
+      "borders",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B045",
+    "region": "S",
+    "era": "n",
+    "scenario": "D",
+    "scope": "stretch",
+    "years": [
+      1891
+    ],
+    "regionBbox": [
+      85,
+      20,
+      94,
+      28
+    ],
+    "polities": [],
+    "places": [
+      "Dhaka",
+      "Calcutta"
+    ],
+    "needs": [
+      "languages",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B046",
+    "region": "W",
+    "era": "t",
+    "scenario": "W",
+    "scope": "core",
+    "years": [
+      1932,
+      1935
+    ],
+    "regionBbox": [
+      -65,
+      -26,
+      -56,
+      -17
+    ],
+    "polities": [],
+    "places": [
+      "Boquerón"
+    ],
+    "needs": [
+      "campaign",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B047",
+    "region": "C",
+    "era": "b",
+    "scenario": "R",
+    "scope": "core",
+    "years": [
+      -150
+    ],
+    "regionBbox": [
+      55,
+      30,
+      105,
+      50
+    ],
+    "polities": [],
+    "places": [
+      "Dunhuang",
+      "Bactra"
+    ],
+    "needs": [
+      "migration",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B048",
+    "region": "E",
+    "era": "m",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      1212
+    ],
+    "regionBbox": [
+      -10,
+      35,
+      4,
+      44
+    ],
+    "polities": [
+      "Castile",
+      "Almohad Caliphate"
+    ],
+    "places": [
+      "Toledo"
+    ],
+    "needs": [
+      "borders",
+      "places"
+    ],
+    "rubric": "Before the July battle."
+  },
+  {
+    "id": "B049",
+    "region": "F",
+    "era": "X",
+    "scenario": "V",
+    "scope": "stretch",
+    "years": [
+      1880,
+      1914
+    ],
+    "regionBbox": [
+      10,
+      -36,
+      42,
+      -10
+    ],
+    "polities": [
+      "Orange Free State"
+    ],
+    "places": [
+      "Pretoria"
+    ],
+    "needs": [
+      "panels",
+      "borders",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B050",
+    "region": "F",
+    "era": "b",
+    "scenario": "D",
+    "scope": "stretch",
+    "years": [
+      -500
+    ],
+    "regionBbox": [
+      5,
+      7,
+      11,
+      12
+    ],
+    "polities": [],
+    "places": [
+      "Nok",
+      "Taruga"
+    ],
+    "needs": [
+      "archaeology",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B051",
+    "region": "F",
+    "era": "X",
+    "scenario": "V",
+    "scope": "stretch",
+    "years": [
+      1050,
+      1325,
+      1500
+    ],
+    "regionBbox": [
+      -18,
+      5,
+      10,
+      25
+    ],
+    "polities": [
+      "Ghana Empire",
+      "Mali Empire",
+      "Songhai Empire"
+    ],
+    "places": [
+      "Gao",
+      "Timbuktu"
+    ],
+    "needs": [
+      "panels",
+      "estimated influence",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B052",
+    "region": "M",
+    "era": "a",
+    "scenario": "D",
+    "scope": "core",
+    "years": [
+      395
+    ],
+    "regionBbox": [
+      24,
+      27,
+      40,
+      42
+    ],
+    "polities": [],
+    "places": [
+      "Antioch",
+      "Alexandria",
+      "Jerusalem"
+    ],
+    "needs": [
+      "sites",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B053",
+    "region": "O",
+    "era": "m",
+    "scenario": "G",
+    "scope": "stretch",
+    "years": [
+      1300
+    ],
+    "regionBbox": [
+      -180,
+      -50,
+      180,
+      0
+    ],
+    "polities": [],
+    "places": [
+      "Tahiti"
+    ],
+    "needs": [
+      "currents",
+      "winds",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B054",
+    "region": "A",
+    "era": "m",
+    "scenario": "V",
+    "scope": "stretch",
+    "years": [
+      1050,
+      1150,
+      1300
+    ],
+    "regionBbox": [
+      108,
+      35,
+      122,
+      45
+    ],
+    "polities": [
+      "Liao Dynasty",
+      "Jin Dynasty",
+      "Yuan Dynasty"
+    ],
+    "places": [
+      "Beijing"
+    ],
+    "needs": [
+      "panels",
+      "borders",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B055",
+    "region": "T",
+    "era": "X",
+    "scenario": "V",
+    "scope": "stretch",
+    "years": [
+      1880,
+      1914,
+      1960
+    ],
+    "regionBbox": [
+      90,
+      0,
+      110,
+      26
+    ],
+    "polities": [],
+    "places": [
+      "Bangkok",
+      "Hanoi"
+    ],
+    "needs": [
+      "panels",
+      "colonial rule",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B056",
+    "region": "M",
+    "era": "m",
+    "scenario": "V",
+    "scope": "stretch",
+    "years": [
+      770,
+      800,
+      1257
+    ],
+    "regionBbox": [
+      -10,
+      10,
+      80,
+      48
+    ],
+    "polities": [
+      "Abbasid Caliphate"
+    ],
+    "places": [
+      "Baghdad"
+    ],
+    "needs": [
+      "panels",
+      "direct rule",
+      "allegiance",
+      "places"
+    ],
+    "rubric": "Separate effective administration from nominal allegiance."
+  },
+  {
+    "id": "B057",
+    "region": "E",
+    "era": "m",
+    "scenario": "G",
+    "scope": "stretch",
+    "years": [
+      1287
+    ],
+    "regionBbox": [
+      4,
+      52,
+      8,
+      54
+    ],
+    "polities": [],
+    "places": [
+      "Leeuwarden"
+    ],
+    "needs": [
+      "paleocoast",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B058",
+    "region": "E",
+    "era": "t",
+    "scenario": "G",
+    "scope": "out_of_scope",
+    "years": [
+      1961
+    ],
+    "regionBbox": [
+      13,
+      52,
+      14,
+      53
+    ],
+    "polities": [],
+    "places": [
+      "Berlin"
+    ],
+    "needs": [
+      "streets",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B059",
+    "region": "C",
+    "era": "X",
+    "scenario": "V",
+    "scope": "stretch",
+    "years": [
+      1400,
+      1900,
+      1992
+    ],
+    "regionBbox": [
+      45,
+      30,
+      95,
+      56
+    ],
+    "polities": [
+      "Timurid Empire",
+      "Russian Empire",
+      "Kazakhstan"
+    ],
+    "places": [
+      "Samarkand"
+    ],
+    "needs": [
+      "panels",
+      "borders",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B060",
+    "region": "M",
+    "era": "t",
+    "scenario": "W",
+    "scope": "stretch",
+    "years": [
+      1973
+    ],
+    "regionBbox": [
+      30,
+      29,
+      35,
+      32
+    ],
+    "polities": [],
+    "places": [
+      "Suez",
+      "Ismailia"
+    ],
+    "needs": [
+      "fronts",
+      "places"
+    ],
+    "rubric": "Compare opening and ceasefire positions within October."
+  },
+  {
+    "id": "B061",
+    "region": "S",
+    "era": "m",
+    "scenario": "G",
+    "scope": "core",
+    "years": [
+      1350
+    ],
+    "regionBbox": [
+      70,
+      10,
+      83,
+      31
+    ],
+    "polities": [],
+    "places": [
+      "Delhi",
+      "Daulatabad"
+    ],
+    "needs": [
+      "roads",
+      "terrain",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B062",
+    "region": "M",
+    "era": "b",
+    "scenario": "P",
+    "scope": "stretch",
+    "years": [
+      -500
+    ],
+    "regionBbox": [
+      20,
+      20,
+      78,
+      48
+    ],
+    "polities": [
+      "Achaemenid Empire"
+    ],
+    "places": [
+      "Persepolis"
+    ],
+    "needs": [
+      "satrapies",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B063",
+    "region": "E",
+    "era": "m",
+    "scenario": "V",
+    "scope": "stretch",
+    "years": [
+      987,
+      1328,
+      1483
+    ],
+    "regionBbox": [
+      -6,
+      41,
+      9,
+      52
+    ],
+    "polities": [
+      "Kingdom of France"
+    ],
+    "places": [
+      "Paris"
+    ],
+    "needs": [
+      "panels",
+      "crown domain",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B064",
+    "region": "C",
+    "era": "a",
+    "scenario": "G",
+    "scope": "core",
+    "years": [
+      200
+    ],
+    "regionBbox": [
+      74,
+      35,
+      95,
+      44
+    ],
+    "polities": [],
+    "places": [
+      "Kashgar",
+      "Khotan"
+    ],
+    "needs": [
+      "rivers",
+      "crossings",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B065",
+    "region": "S",
+    "era": "b",
+    "scenario": "D",
+    "scope": "stretch",
+    "years": [
+      -250
+    ],
+    "regionBbox": [
+      67,
+      7,
+      95,
+      36
+    ],
+    "polities": [],
+    "places": [
+      "Girnar",
+      "Dhauli"
+    ],
+    "needs": [
+      "inscriptions",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B066",
+    "region": "E",
+    "era": "b",
+    "scenario": "P",
+    "scope": "stretch",
+    "years": [
+      -431
+    ],
+    "regionBbox": [
+      18,
+      34,
+      30,
+      42
+    ],
+    "polities": [],
+    "places": [
+      "Athens",
+      "Sparta"
+    ],
+    "needs": [
+      "alliances",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B067",
+    "region": "F",
+    "era": "m",
+    "scenario": "R",
+    "scope": "stretch",
+    "years": [
+      1400
+    ],
+    "regionBbox": [
+      29,
+      -23,
+      37,
+      -17
+    ],
+    "polities": [],
+    "places": [
+      "Great Zimbabwe",
+      "Sofala"
+    ],
+    "needs": [
+      "trade",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B068",
+    "region": "F",
+    "era": "b",
+    "scenario": "G",
+    "scope": "stretch",
+    "years": [
+      -3000
+    ],
+    "regionBbox": [
+      -18,
+      10,
+      35,
+      26
+    ],
+    "polities": [],
+    "places": [
+      "Lake Chad"
+    ],
+    "needs": [
+      "paleolakes",
+      "grasslands",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B069",
+    "region": "W",
+    "era": "m",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      1490
+    ],
+    "regionBbox": [
+      -105,
+      14,
+      -93,
+      23
+    ],
+    "polities": [
+      "Aztec Empire"
+    ],
+    "places": [
+      "Tenochtitlan",
+      "Tlaxcala"
+    ],
+    "needs": [
+      "enclaves",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B070",
+    "region": "M",
+    "era": "b",
+    "scenario": "G",
+    "scope": "stretch",
+    "years": [
+      -2000
+    ],
+    "regionBbox": [
+      44,
+      28,
+      50,
+      33
+    ],
+    "polities": [],
+    "places": [
+      "Ur"
+    ],
+    "needs": [
+      "paleocoast",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B071",
+    "region": "W",
+    "era": "t",
+    "scenario": "R",
+    "scope": "stretch",
+    "years": [
+      1940
+    ],
+    "regionBbox": [
+      -100,
+      25,
+      -68,
+      48
+    ],
+    "polities": [],
+    "places": [
+      "Chicago",
+      "Detroit",
+      "Jackson"
+    ],
+    "needs": [
+      "migration",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B072",
+    "region": "O",
+    "era": "h",
+    "scenario": "G",
+    "scope": "out_of_scope",
+    "years": [
+      -18000,
+      2024
+    ],
+    "regionBbox": [
+      105,
+      -46,
+      160,
+      1
+    ],
+    "polities": [],
+    "places": [],
+    "needs": [
+      "paleocoast"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B073",
+    "region": "W",
+    "era": "e",
+    "scenario": "W",
+    "scope": "stretch",
+    "years": [
+      1521
+    ],
+    "regionBbox": [
+      -100,
+      18,
+      -97,
+      21
+    ],
+    "polities": [],
+    "places": [
+      "Tenochtitlan",
+      "Tlacopan"
+    ],
+    "needs": [
+      "causeways",
+      "campaign",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B074",
+    "region": "A",
+    "era": "t",
+    "scenario": "Q",
+    "scope": "stretch",
+    "years": [
+      1935
+    ],
+    "regionBbox": [
+      119,
+      21,
+      123,
+      26
+    ],
+    "polities": [],
+    "places": [
+      "Taipei"
+    ],
+    "needs": [
+      "blank subdivisions",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B075",
+    "region": "F",
+    "era": "e",
+    "scenario": "P",
+    "scope": "stretch",
+    "years": [
+      1700
+    ],
+    "regionBbox": [
+      -18,
+      1,
+      12,
+      16
+    ],
+    "polities": [
+      "Oyo Empire"
+    ],
+    "places": [
+      "Elmina",
+      "Ouidah"
+    ],
+    "needs": [
+      "trading posts",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B076",
+    "region": "T",
+    "era": "m",
+    "scenario": "D",
+    "scope": "stretch",
+    "years": [
+      800
+    ],
+    "regionBbox": [
+      105,
+      -9,
+      115,
+      -5
+    ],
+    "polities": [],
+    "places": [
+      "Borobudur",
+      "Prambanan"
+    ],
+    "needs": [
+      "sites",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B077",
+    "region": "W",
+    "era": "a",
+    "scenario": "G",
+    "scope": "stretch",
+    "years": [
+      300
+    ],
+    "regionBbox": [
+      -82,
+      -11,
+      -76,
+      -5
+    ],
+    "polities": [],
+    "places": [
+      "Moche"
+    ],
+    "needs": [
+      "irrigation",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B078",
+    "region": "A",
+    "era": "b",
+    "scenario": "G",
+    "scope": "core",
+    "years": [
+      -300
+    ],
+    "regionBbox": [
+      107,
+      32,
+      114,
+      36
+    ],
+    "polities": [],
+    "places": [
+      "Hangu Pass"
+    ],
+    "needs": [
+      "terrain",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B079",
+    "region": "S",
+    "era": "t",
+    "scenario": "V",
+    "scope": "stretch",
+    "years": [
+      1946,
+      1948,
+      1972
+    ],
+    "regionBbox": [
+      60,
+      5,
+      100,
+      40
+    ],
+    "polities": [
+      "British India",
+      "India",
+      "Pakistan",
+      "Bangladesh"
+    ],
+    "places": [
+      "Delhi",
+      "Dhaka"
+    ],
+    "needs": [
+      "panels",
+      "borders",
+      "places"
+    ],
+    "rubric": "Year-end South Asian partitions and successor states."
+  },
+  {
+    "id": "B080",
+    "region": "A",
+    "era": "t",
+    "scenario": "W",
+    "scope": "stretch",
+    "years": [
+      1950
+    ],
+    "regionBbox": [
+      124,
+      33,
+      131,
+      44
+    ],
+    "polities": [],
+    "places": [
+      "Seoul",
+      "Pyongyang"
+    ],
+    "needs": [
+      "fronts",
+      "places"
+    ],
+    "rubric": "Three month-end positions, not annual boundaries."
+  },
+  {
+    "id": "B081",
+    "region": "S",
+    "era": "a",
+    "scenario": "P",
+    "scope": "stretch",
+    "years": [
+      400
+    ],
+    "regionBbox": [
+      65,
+      7,
+      95,
+      37
+    ],
+    "polities": [
+      "Gupta Empire"
+    ],
+    "places": [
+      "Pataliputra"
+    ],
+    "needs": [
+      "tributaries",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B082",
+    "region": "O",
+    "era": "b",
+    "scenario": "D",
+    "scope": "stretch",
+    "years": [
+      -600
+    ],
+    "regionBbox": [
+      -180,
+      -30,
+      180,
+      5
+    ],
+    "polities": [],
+    "places": [
+      "Lapita"
+    ],
+    "needs": [
+      "archaeology",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B083",
+    "region": "T",
+    "era": "a",
+    "scenario": "R",
+    "scope": "stretch",
+    "years": [
+      300
+    ],
+    "regionBbox": [
+      92,
+      -10,
+      125,
+      23
+    ],
+    "polities": [],
+    "places": [
+      "Oc Eo"
+    ],
+    "needs": [
+      "shipping",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B084",
+    "region": "O",
+    "era": "X",
+    "scenario": "V",
+    "scope": "stretch",
+    "years": [
+      1500,
+      1850,
+      1950
+    ],
+    "regionBbox": [
+      -180,
+      -60,
+      180,
+      75
+    ],
+    "polities": [],
+    "places": [
+      "Lisbon",
+      "Malacca"
+    ],
+    "needs": [
+      "panels",
+      "shipping",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B085",
+    "region": "E",
+    "era": "a",
+    "scenario": "R",
+    "scope": "stretch",
+    "years": [
+      150
+    ],
+    "regionBbox": [
+      -7,
+      49,
+      2,
+      56
+    ],
+    "polities": [],
+    "places": [
+      "Londinium",
+      "Eboracum"
+    ],
+    "needs": [
+      "roads",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B086",
+    "region": "E",
+    "era": "e",
+    "scenario": "V",
+    "scope": "stretch",
+    "years": [
+      1771,
+      1793,
+      1795
+    ],
+    "regionBbox": [
+      12,
+      43,
+      40,
+      59
+    ],
+    "polities": [
+      "Polish-Lithuanian Commonwealth",
+      "Prussia",
+      "Austria",
+      "Russian Empire"
+    ],
+    "places": [
+      "Warsaw"
+    ],
+    "needs": [
+      "panels",
+      "borders",
+      "places"
+    ],
+    "rubric": "Follow the 1771 footprint through year-end partitions. No surviving Commonwealth at end 1795."
+  },
+  {
+    "id": "B087",
+    "region": "F",
+    "era": "m",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      1325
+    ],
+    "regionBbox": [
+      -18,
+      5,
+      10,
+      25
+    ],
+    "polities": [
+      "Mali Empire"
+    ],
+    "places": [
+      "Timbuktu"
+    ],
+    "needs": [
+      "borders",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B088",
+    "region": "E",
+    "era": "e",
+    "scenario": "D",
+    "scope": "stretch",
+    "years": [
+      1600
+    ],
+    "regionBbox": [
+      4,
+      44,
+      20,
+      56
+    ],
+    "polities": [],
+    "places": [
+      "Augsburg"
+    ],
+    "needs": [
+      "confessions",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B089",
+    "region": "W",
+    "era": "b",
+    "scenario": "D",
+    "scope": "stretch",
+    "years": [
+      -800
+    ],
+    "regionBbox": [
+      -97,
+      16,
+      -91,
+      20
+    ],
+    "polities": [],
+    "places": [
+      "La Venta",
+      "San Lorenzo"
+    ],
+    "needs": [
+      "archaeology",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B090",
+    "region": "O",
+    "era": "m",
+    "scenario": "R",
+    "scope": "stretch",
+    "years": [
+      1450
+    ],
+    "regionBbox": [
+      165,
+      -48,
+      179,
+      -34
+    ],
+    "polities": [],
+    "places": [
+      "Cook Strait"
+    ],
+    "needs": [
+      "trade",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B091",
+    "region": "C",
+    "era": "b",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      -141
+    ],
+    "regionBbox": [
+      70,
+      35,
+      125,
+      56
+    ],
+    "polities": [
+      "Xiongnu"
+    ],
+    "places": [],
+    "needs": [
+      "borders"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B092",
+    "region": "A",
+    "era": "e",
+    "scenario": "R",
+    "scope": "stretch",
+    "years": [
+      1700
+    ],
+    "regionBbox": [
+      100,
+      -10,
+      135,
+      42
+    ],
+    "polities": [],
+    "places": [
+      "Nagasaki",
+      "Batavia"
+    ],
+    "needs": [
+      "shipping",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B093",
+    "region": "M",
+    "era": "n",
+    "scenario": "V",
+    "scope": "stretch",
+    "years": [
+      1868,
+      1869
+    ],
+    "regionBbox": [
+      -25,
+      -40,
+      80,
+      55
+    ],
+    "polities": [],
+    "places": [
+      "London",
+      "Suez",
+      "Bombay",
+      "Cape of Good Hope"
+    ],
+    "needs": [
+      "panels",
+      "shipping",
+      "places"
+    ],
+    "rubric": "Cape in 1868 versus canal after opening in 1869."
+  },
+  {
+    "id": "B094",
+    "region": "A",
+    "era": "n",
+    "scenario": "G",
+    "scope": "stretch",
+    "years": [
+      1855
+    ],
+    "regionBbox": [
+      110,
+      31,
+      122,
+      40
+    ],
+    "polities": [],
+    "places": [
+      "Kaifeng"
+    ],
+    "needs": [
+      "river change",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B095",
+    "region": "S",
+    "era": "e",
+    "scenario": "W",
+    "scope": "out_of_scope",
+    "years": [
+      1526
+    ],
+    "regionBbox": [
+      76,
+      28,
+      78,
+      31
+    ],
+    "polities": [],
+    "places": [
+      "Panipat"
+    ],
+    "needs": [
+      "battlefield",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B096",
+    "region": "W",
+    "era": "X",
+    "scenario": "V",
+    "scope": "stretch",
+    "years": [
+      1750,
+      1850,
+      1890
+    ],
+    "regionBbox": [
+      -115,
+      25,
+      -90,
+      55
+    ],
+    "polities": [
+      "Comanche",
+      "Lakota"
+    ],
+    "places": [],
+    "needs": [
+      "panels",
+      "estimated influence"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B097",
+    "region": "T",
+    "era": "n",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      1894
+    ],
+    "regionBbox": [
+      96,
+      5,
+      110,
+      24
+    ],
+    "polities": [
+      "Siam",
+      "French Indochina"
+    ],
+    "places": [
+      "Bangkok",
+      "Vientiane"
+    ],
+    "needs": [
+      "borders",
+      "disputed",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B098",
+    "region": "W",
+    "era": "n",
+    "scenario": "V",
+    "scope": "stretch",
+    "years": [
+      1819,
+      1825,
+      1831
+    ],
+    "regionBbox": [
+      -85,
+      -6,
+      -58,
+      15
+    ],
+    "polities": [
+      "Gran Colombia"
+    ],
+    "places": [
+      "Bogotá",
+      "Caracas"
+    ],
+    "needs": [
+      "panels",
+      "borders",
+      "places"
+    ],
+    "rubric": "Distinguish claims and control including successor jurisdictions."
+  },
+  {
+    "id": "B099",
+    "region": "F",
+    "era": "n",
+    "scenario": "W",
+    "scope": "out_of_scope",
+    "years": [
+      1879
+    ],
+    "regionBbox": [
+      30,
+      -30,
+      32,
+      -27
+    ],
+    "polities": [],
+    "places": [
+      "Isandlwana"
+    ],
+    "needs": [
+      "battlefield",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B100",
+    "region": "M",
+    "era": "t",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      1967
+    ],
+    "regionBbox": [
+      30,
+      26,
+      43,
+      37
+    ],
+    "polities": [
+      "Israel",
+      "Jordan",
+      "Egypt",
+      "Syria"
+    ],
+    "places": [
+      "Jerusalem"
+    ],
+    "needs": [
+      "borders",
+      "armistice",
+      "places"
+    ],
+    "rubric": "Prewar control, 1949 armistice lines are not sovereign borders."
+  },
+  {
+    "id": "B101",
+    "region": "A",
+    "era": "m",
+    "scenario": "R",
+    "scope": "core",
+    "years": [
+      750
+    ],
+    "regionBbox": [
+      105,
+      25,
+      140,
+      40
+    ],
+    "polities": [],
+    "places": [
+      "Chang'an",
+      "Yangzhou",
+      "Nara"
+    ],
+    "needs": [
+      "routes",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B102",
+    "region": "S",
+    "era": "b",
+    "scenario": "R",
+    "scope": "stretch",
+    "years": [
+      -2200
+    ],
+    "regionBbox": [
+      45,
+      20,
+      78,
+      35
+    ],
+    "polities": [],
+    "places": [
+      "Mohenjo-daro",
+      "Lothal"
+    ],
+    "needs": [
+      "trade",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B103",
+    "region": "E",
+    "era": "e",
+    "scenario": "W",
+    "scope": "core",
+    "years": [
+      1630,
+      1632
+    ],
+    "regionBbox": [
+      10,
+      49,
+      20,
+      57
+    ],
+    "polities": [],
+    "places": [
+      "Lützen",
+      "Stralsund"
+    ],
+    "needs": [
+      "campaign",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B104",
+    "region": "W",
+    "era": "e",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      1763
+    ],
+    "regionBbox": [
+      -170,
+      10,
+      -50,
+      75
+    ],
+    "polities": [
+      "Great Britain",
+      "Spain"
+    ],
+    "places": [
+      "Quebec"
+    ],
+    "needs": [
+      "borders",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B105",
+    "region": "O",
+    "era": "t",
+    "scenario": "P",
+    "scope": "stretch",
+    "years": [
+      1901
+    ],
+    "regionBbox": [
+      -180,
+      -40,
+      180,
+      30
+    ],
+    "polities": [],
+    "places": [
+      "Apia",
+      "Pago Pago"
+    ],
+    "needs": [
+      "claims",
+      "places"
+    ],
+    "rubric": "Claims only. No completed local cession of Manua in 1901."
+  },
+  {
+    "id": "B106",
+    "region": "M",
+    "era": "m",
+    "scenario": "W",
+    "scope": "core",
+    "years": [
+      1187
+    ],
+    "regionBbox": [
+      34,
+      30,
+      37,
+      34
+    ],
+    "polities": [],
+    "places": [
+      "Hattin",
+      "Jerusalem"
+    ],
+    "needs": [
+      "campaign",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B107",
+    "region": "A",
+    "era": "n",
+    "scenario": "P",
+    "scope": "stretch",
+    "years": [
+      1898
+    ],
+    "regionBbox": [
+      72,
+      15,
+      136,
+      55
+    ],
+    "polities": [
+      "Qing Dynasty"
+    ],
+    "places": [
+      "Qingdao",
+      "Port Arthur"
+    ],
+    "needs": [
+      "leases",
+      "influence",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B108",
+    "region": "F",
+    "era": "a",
+    "scenario": "R",
+    "scope": "stretch",
+    "years": [
+      350
+    ],
+    "regionBbox": [
+      35,
+      5,
+      80,
+      30
+    ],
+    "polities": [],
+    "places": [
+      "Aksum",
+      "Adulis"
+    ],
+    "needs": [
+      "trade",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B109",
+    "region": "O",
+    "era": "e",
+    "scenario": "R",
+    "scope": "core",
+    "years": [
+      1769,
+      1770
+    ],
+    "regionBbox": [
+      -180,
+      -60,
+      180,
+      15
+    ],
+    "polities": [],
+    "places": [
+      "Tahiti",
+      "Botany Bay"
+    ],
+    "needs": [
+      "landings",
+      "routes",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B110",
+    "region": "O",
+    "era": "n",
+    "scenario": "R",
+    "scope": "core",
+    "years": [
+      1895
+    ],
+    "regionBbox": [
+      -180,
+      70,
+      180,
+      90
+    ],
+    "polities": [],
+    "places": [],
+    "needs": [
+      "drift"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B111",
+    "region": "W",
+    "era": "n",
+    "scenario": "D",
+    "scope": "stretch",
+    "years": [
+      1809,
+      1810
+    ],
+    "regionBbox": [
+      -82,
+      -40,
+      -50,
+      15
+    ],
+    "polities": [],
+    "places": [
+      "Quito",
+      "Buenos Aires",
+      "Caracas"
+    ],
+    "needs": [
+      "chronology",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B112",
+    "region": "A",
+    "era": "m",
+    "scenario": "D",
+    "scope": "core",
+    "years": [
+      750
+    ],
+    "regionBbox": [
+      129,
+      30,
+      142,
+      40
+    ],
+    "polities": [],
+    "places": [
+      "Nara",
+      "Tōdai-ji"
+    ],
+    "needs": [
+      "sites",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B113",
+    "region": "F",
+    "era": "a",
+    "scenario": "D",
+    "scope": "stretch",
+    "years": [
+      450
+    ],
+    "regionBbox": [
+      34,
+      10,
+      43,
+      19
+    ],
+    "polities": [],
+    "places": [
+      "Aksum"
+    ],
+    "needs": [
+      "archaeology",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B114",
+    "region": "C",
+    "era": "n",
+    "scenario": "P",
+    "scope": "core",
+    "years": [
+      1850
+    ],
+    "regionBbox": [
+      45,
+      35,
+      75,
+      53
+    ],
+    "polities": [
+      "Russian Empire",
+      "Khiva",
+      "Bukhara"
+    ],
+    "places": [
+      "Khiva",
+      "Bukhara"
+    ],
+    "needs": [
+      "borders",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B115",
+    "region": "M",
+    "era": "a",
+    "scenario": "W",
+    "scope": "out_of_scope",
+    "years": [
+      70
+    ],
+    "regionBbox": [
+      35,
+      31,
+      36,
+      32
+    ],
+    "polities": [],
+    "places": [
+      "Jerusalem"
+    ],
+    "needs": [
+      "fortifications",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B116",
+    "region": "C",
+    "era": "m",
+    "scenario": "D",
+    "scope": "stretch",
+    "years": [
+      700
+    ],
+    "regionBbox": [
+      60,
+      30,
+      115,
+      48
+    ],
+    "polities": [],
+    "places": [
+      "Samarkand",
+      "Dunhuang"
+    ],
+    "needs": [
+      "settlements",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B117",
+    "region": "C",
+    "era": "t",
+    "scenario": "G",
+    "scope": "stretch",
+    "years": [
+      1960,
+      1990
+    ],
+    "regionBbox": [
+      56,
+      42,
+      63,
+      48
+    ],
+    "polities": [],
+    "places": [
+      "Aralsk"
+    ],
+    "needs": [
+      "shoreline change",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B118",
+    "region": "E",
+    "era": "n",
+    "scenario": "W",
+    "scope": "out_of_scope",
+    "years": [
+      1815
+    ],
+    "regionBbox": [
+      4,
+      50,
+      5,
+      51
+    ],
+    "polities": [],
+    "places": [
+      "Waterloo",
+      "Hougoumont"
+    ],
+    "needs": [
+      "battlefield",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B119",
+    "region": "E",
+    "era": "t",
+    "scenario": "W",
+    "scope": "core",
+    "years": [
+      1918
+    ],
+    "regionBbox": [
+      1,
+      47,
+      8,
+      52
+    ],
+    "polities": [],
+    "places": [
+      "Amiens",
+      "Reims"
+    ],
+    "needs": [
+      "fronts",
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  },
+  {
+    "id": "B120",
+    "region": "E",
+    "era": "m",
+    "scenario": "D",
+    "scope": "stretch",
+    "years": [
+      1400
+    ],
+    "regionBbox": [
+      8,
+      52,
+      31,
+      61
+    ],
+    "polities": [],
+    "places": [
+      "Lübeck",
+      "Riga",
+      "Tallinn"
+    ],
+    "needs": [
+      "places"
+    ],
+    "rubric": "Accept sourced alternatives and mark reconstruction uncertainty."
+  }
 ]

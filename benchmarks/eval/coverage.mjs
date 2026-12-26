@@ -24,13 +24,49 @@ function summarize(rows) {
 }
 
 export async function coverage(db, targets, prompts) {
-  assert.equal(targets.length, 80);
-  assert.equal(prompts.length, 80);
-  const rows = [];
+  const regions = [..."EASTMCFWO"];
+  const grid = (field, keys) =>
+    Object.fromEntries(
+      keys.map((k) => [
+        k,
+        regions.map(
+          (region) =>
+            rows.filter((r) => r.region === region && r[field] === k).length,
+        ),
+      ]),
+    );
+  const rows = [],
+    unique = new Set();
+  assert.equal(targets.length, 120);
+  assert.equal(prompts.length, 120);
   for (const [i, t] of targets.entries()) {
-    assert.equal(t.id, "H" + String(i + 1).padStart(3, "0"));
-    const { language } = prompts.find((p) => p.id === t.id);
-    assert(["en", "zh"].includes(language));
+    const { id, language, prompt } = prompts[i];
+    assert.equal(id, "B" + String(i + 1).padStart(3, "0"));
+    assert.equal(t.id, id);
+    assert.equal(language, /\p{Script=Han}/u.test(prompt) ? "zh" : "en");
+    unique.add(
+      prompt
+        .normalize("NFKC")
+        .toLowerCase()
+        .replace(/[^\p{L}\p{N}]/gu, ""),
+    );
+    assert(
+      t.years.length && t.years.every((y) => Number.isInteger(y) && y !== 0),
+    );
+    assert(
+      t.regionBbox.length === 4 &&
+        t.regionBbox.every(
+          (x, i) => Number.isFinite(x) && Math.abs(x) <= (i % 2 ? 90 : 180),
+        ),
+    );
+    assert(
+      t.regionBbox[0] < t.regionBbox[2] && t.regionBbox[1] < t.regionBbox[3],
+    );
+    for (const a of [t.places, t.polities, t.needs])
+      assert(
+        Array.isArray(a) && a.every((v) => typeof v === "string" && v.trim()),
+      );
+    assert(t.needs.length && t.rubric);
     const slices = [],
       places = [],
       polities = [],
@@ -83,7 +119,10 @@ export async function coverage(db, targets, prompts) {
     const inject = t.needs.filter(
       (n) => !["borders", "places", "rivers"].includes(n),
     );
-    const borders = t.needs.includes("borders");
+    const borders =
+      t.needs.includes("borders") ||
+      t.polities.length > 0 ||
+      t.needs.includes("blank borders");
     const hits = places.filter((p) => p.status === "exact" && !p.outside);
     const useful =
       hits.length ||
@@ -96,11 +135,17 @@ export async function coverage(db, targets, prompts) {
       polities.every((p) => p.hit) &&
       (!borders || slices.every((s) => s.status === "exact"));
     const gap =
+      south < -60 ||
+      north > 75 ||
       t.scope === "out_of_scope" ||
       !useful ||
       slices.some((s) => s.status === "outOfRange");
     rows.push({
       id: t.id,
+      region: t.region,
+      era: t.era,
+      scenario: t.scenario,
+      outsidePack: south < -60 || north > 75,
       language,
       scope: t.scope,
       slices,
@@ -111,9 +156,70 @@ export async function coverage(db, targets, prompts) {
       readiness: gap ? "gap" : full ? "full" : "partial",
     });
   }
+  assert.equal(unique.size, 120);
+  const tabs = {
+    regions,
+    language: grid("language", ["en", "zh"]),
+    scope: grid("scope", ["core", "stretch", "out_of_scope"]),
+    era: grid("era", [..."hbamentX"]),
+    scenario: grid("scenario", [..."PRWDGQV"]),
+  };
+  const expected = [
+    [8, 8, 6, 5, 7, 5, 7, 8, 6],
+    [8, 8, 6, 5, 7, 5, 7, 8, 6],
+    ...[
+      "784456452",
+      "777483998",
+      "211211122",
+      "000100011",
+      "222022211",
+      "222121221",
+      "452232222",
+      "322221232",
+      "222122241",
+      "322231223",
+      "010101211",
+      "442233232",
+      "124211333",
+      "342232231",
+      "212121223",
+      "321222222",
+      "110000110",
+      "221131221",
+    ].map((s) => [...s].map(Number)),
+  ];
+  assert.deepEqual(
+    [tabs.language, tabs.scope, tabs.era, tabs.scenario].flatMap(Object.values),
+    expected,
+  );
+  assert.deepEqual(
+    ["core", "stretch", "out_of_scope"].map((scope) =>
+      ["en", "zh"].map(
+        (language) =>
+          rows.filter((r) => r.scope === scope && r.language === language)
+            .length,
+      ),
+    ),
+    [
+      [23, 22],
+      [30, 32],
+      [7, 6],
+    ],
+  );
+  const cramerV = Math.sqrt(
+    tabs.language.en.reduce(
+      (sum, a, i) =>
+        sum + (a - tabs.language.zh[i]) ** 2 / (a + tabs.language.zh[i]),
+      0,
+    ) / 120,
+  );
   return {
+    tabs,
+    cramerV,
     all: summarize(rows),
     core: summarize(rows.filter((r) => r.scope === "core")),
+    stretch: summarize(rows.filter((r) => r.scope === "stretch")),
+    out_of_scope: summarize(rows.filter((r) => r.scope === "out_of_scope")),
     en: summarize(rows.filter((r) => r.language === "en")),
     zh: summarize(rows.filter((r) => r.language === "zh")),
     rows,

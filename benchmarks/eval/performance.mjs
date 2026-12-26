@@ -3,7 +3,7 @@ import {
   InMemoryDataProvider,
   renderMapSvg,
 } from "../../packages/core/dist/index.js";
-import { png, maps, inspect } from "./layout.mjs";
+import { png, maps, evaluateLayout } from "./layout.mjs";
 
 export async function sample(fn) {
   const ms = [];
@@ -37,7 +37,7 @@ export async function measure(raw) {
     db.listEvents(s.year, s.region.bbox),
   );
   console.log("Checking layout and repeat renders");
-  const layout = maps.map((s) => inspect(s, data));
+  const layout = evaluateLayout(data);
   console.log("Timing SVG and PNG");
   const svgs = new Map();
   timings.renderMapSvg = await sample((s) =>

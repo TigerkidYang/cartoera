@@ -1,0 +1,47 @@
+[
+  {
+    "id": "B022",
+    "language": "en",
+    "prompt": "Make a blank map of Europe for a quiz on NATO and Warsaw Pact membership at the end of 1985."
+  },
+  {
+    "id": "B041",
+    "language": "zh",
+    "prompt": "画张公元前300年左右中国主要国家的地图，秦国当时在哪里？"
+  },
+  {
+    "id": "B079",
+    "language": "zh",
+    "prompt": "能给我三张南亚地图，分别标出1946年、1948年和1972年年底的边界吗？"
+  },
+  {
+    "id": "B013",
+    "language": "zh",
+    "prompt": "能画出1767年缅军向大城进军的路线吗？"
+  },
+  {
+    "id": "B040",
+    "language": "zh",
+    "prompt": "用三张地图对比1914年、1925年和1949年年底的黎凡特，区分1949年停战线与公认的国际边界。"
+  },
+  {
+    "id": "B091",
+    "language": "en",
+    "prompt": "Can you map the extent of Xiongnu influence at the accession of Emperor Wu of Han?"
+  },
+  {
+    "id": "B003",
+    "language": "zh",
+    "prompt": "用1975年的国界画一张撒哈拉以南非洲的空白地图，方便我自测各国的独立年份。"
+  },
+  {
+    "id": "B028",
+    "language": "zh",
+    "prompt": "1825年墨西哥的边界在哪里？把北方领土也画上。"
+  },
+  {
+    "id": "B110",
+    "language": "en",
+    "prompt": "Map the ice drift of the Fram during Nansen’s Arctic expedition."
+  }
+]

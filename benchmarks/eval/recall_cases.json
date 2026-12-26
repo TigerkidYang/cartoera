@@ -1,204 +1,393 @@
 {
   "places": [
     {
-      "query": "Pec",
-      "year": 1913,
-      "id": "geonames:787157"
+      "region": "E",
+      "id": "geonames:787157",
+      "target": "Peć",
+      "year": 2020,
+      "alias": "Peja",
+      "local": "Пећ",
+      "variants": [
+        "Pec",
+        "PEĆ",
+        "  Peć  "
+      ]
     },
     {
-      "query": " PEĆ ",
-      "year": 1913,
-      "id": "geonames:787157"
+      "region": "E",
+      "id": "geonames:524901",
+      "target": "Moscow",
+      "year": 2020,
+      "alias": "Москва",
+      "local": "Moskva",
+      "variants": [
+        "МОСКВА",
+        "  Москва  "
+      ]
     },
     {
-      "query": "Changan",
-      "year": 750,
-      "id": "geonames:1790630"
-    },
-    {
-      "query": "Chang’an",
-      "year": 750,
-      "id": "geonames:1790630"
-    },
-    {
-      "query": "长安",
-      "year": 750,
-      "id": "geonames:1790630"
-    },
-    {
-      "query": "長安",
-      "year": 750,
-      "id": "geonames:1790630"
-    },
-    {
-      "query": "君士坦丁堡",
-      "year": 1450,
-      "id": "geonames:745044"
-    },
-    {
-      "query": "罗马",
-      "year": 117,
-      "id": "geonames:3169070"
-    },
-    {
-      "query": "羅馬",
-      "year": 117,
-      "id": "geonames:3169070"
-    },
-    {
-      "query": "sao paulo",
-      "year": 2024,
-      "id": "geonames:3448439"
-    },
-    {
-      "query": "  PARIS ",
-      "year": 1812,
-      "id": "geonames:2988507"
-    },
-    {
-      "query": "Stari  Ras",
-      "year": 1350,
-      "id": "stari-ras"
-    },
-    {
-      "query": "Peking",
-      "year": 1913,
-      "id": "geonames:1816670"
-    },
-    {
-      "query": "Byzántium",
-      "year": 117,
-      "id": "geonames:745044"
-    },
-    {
-      "query": "Tsargrad",
-      "year": 1450,
-      "id": "geonames:745044"
-    },
-    {
-      "query": "Edo",
-      "year": 1603,
-      "id": "geonames:1850147",
-      "boundary": "fromYear"
-    },
-    {
-      "query": "Edo",
-      "year": 1867,
-      "id": "geonames:1850147",
-      "boundary": "toYear"
-    },
-    {
-      "query": "Petrograd",
-      "year": 1914,
-      "id": "geonames:498817",
-      "boundary": "fromYear"
-    },
-    {
-      "query": "Petrograd",
-      "year": 1923,
-      "id": "geonames:498817",
-      "boundary": "toYear"
-    },
-    {
-      "query": "Chang'an",
-      "year": 618,
+      "region": "A",
       "id": "geonames:1790630",
-      "boundary": "fromYear"
+      "target": "Xi'an",
+      "year": 750,
+      "alias": "西安",
+      "local": "長安",
+      "variants": [
+        "Xi’an",
+        "Xiʼan",
+        "Xi-an",
+        "Chang-an",
+        "Changan",
+        "Chang’an",
+        "长安"
+      ]
     },
     {
-      "query": "Chang'an",
-      "year": 904,
-      "id": "geonames:1790630",
-      "boundary": "toYear"
+      "region": "A",
+      "id": "geonames:1850147",
+      "target": "Tokyo",
+      "year": 2020,
+      "alias": "東京",
+      "local": "东京",
+      "variants": [
+        " 東京 "
+      ]
     },
     {
-      "query": "Constantinople",
-      "year": 330,
-      "id": "geonames:745044",
-      "boundary": "fromYear"
+      "region": "S",
+      "id": "geonames:1275339",
+      "target": "Mumbai",
+      "year": 2020,
+      "alias": "मुंबई",
+      "local": "Bombay",
+      "variants": [
+        " मुंबई "
+      ]
     },
     {
-      "query": "Constantinople",
-      "year": 1929,
-      "id": "geonames:745044",
-      "boundary": "toYear"
+      "region": "S",
+      "id": "geonames:1275004",
+      "target": "Kolkata",
+      "year": 2020,
+      "alias": "Calcutta",
+      "local": "কলকাতা",
+      "variants": [
+        "CALCUTTA"
+      ]
+    },
+    {
+      "region": "T",
+      "id": "geonames:1642911",
+      "target": "Jakarta",
+      "year": 2020,
+      "alias": "Batavia",
+      "local": "雅加达",
+      "variants": [
+        "BATAVIA"
+      ]
+    },
+    {
+      "region": "T",
+      "id": "geonames:1566083",
+      "target": "Ho Chi Minh City",
+      "year": 2020,
+      "alias": "Saigon",
+      "local": "胡志明市",
+      "variants": [
+        "Ho  Chi Minh City",
+        "SAIGON"
+      ]
+    },
+    {
+      "region": "M",
+      "id": "geonames:281184",
+      "target": "Jerusalem",
+      "year": 2020,
+      "alias": "Al-Quds",
+      "local": "القدس",
+      "variants": [
+        "Al Quds",
+        "Al‑Quds",
+        "AL-QUDS"
+      ]
+    },
+    {
+      "region": "M",
+      "id": "geonames:360630",
+      "target": "Cairo",
+      "year": 2020,
+      "alias": "القاهرة",
+      "local": "Al-Qāhirah",
+      "variants": [
+        " القاهرة ",
+        "开罗",
+        "開羅"
+      ]
+    },
+    {
+      "region": "C",
+      "id": "geonames:1526273",
+      "target": "Astana",
+      "year": 2020,
+      "alias": "Астана",
+      "local": "Nur-Sultan",
+      "variants": [
+        "АСТАНА"
+      ]
+    },
+    {
+      "region": "C",
+      "id": "geonames:1512569",
+      "target": "Tashkent",
+      "year": 2020,
+      "alias": "Ташкент",
+      "local": "Toshkent",
+      "variants": [
+        "ТАШКЕНТ"
+      ]
+    },
+    {
+      "region": "F",
+      "id": "geonames:2314302",
+      "target": "Kinshasa",
+      "year": 2020,
+      "alias": "Léopoldville",
+      "local": "金沙萨",
+      "variants": [
+        "Leopoldville"
+      ]
+    },
+    {
+      "region": "F",
+      "id": "geonames:184745",
+      "target": "Nairobi",
+      "year": 2020,
+      "alias": "نيروبي",
+      "local": "内罗毕",
+      "variants": [
+        " نيروبي "
+      ]
+    },
+    {
+      "region": "W",
+      "id": "geonames:3448439",
+      "target": "São Paulo",
+      "year": 2020,
+      "alias": "Sao Paulo",
+      "local": "聖保羅",
+      "variants": [
+        "São Paulo",
+        "SÃO PAULO",
+        "圣保罗"
+      ]
+    },
+    {
+      "region": "W",
+      "id": "geonames:3451190",
+      "target": "Rio de Janeiro",
+      "year": 2020,
+      "alias": "Рио-де-Жанейро",
+      "local": "里约热内卢",
+      "variants": [
+        "Rio  de Janeiro"
+      ]
+    },
+    {
+      "region": "O",
+      "id": "geonames:2147714",
+      "target": "Sydney",
+      "year": 2020,
+      "alias": "Сидней",
+      "local": "雪梨",
+      "variants": [
+        "СИДНЕЙ"
+      ]
+    },
+    {
+      "region": "O",
+      "id": "geonames:2193733",
+      "target": "Auckland",
+      "year": 2020,
+      "alias": "Окленд",
+      "local": "奥克兰",
+      "variants": [
+        "ОКЛЕНД"
+      ]
     }
   ],
   "polities": [
     {
-      "query": "Tang",
+      "region": "A",
       "year": 750,
-      "target": "Tang Dynasty"
+      "target": "Tang Dynasty",
+      "alias": "Tang",
+      "local": "唐朝"
     },
     {
-      "query": "唐朝",
-      "year": 750,
-      "target": "Tang Dynasty"
-    },
-    {
-      "query": "Tang Dynasty",
-      "year": 750,
-      "target": "Tang Dynasty"
-    },
-    {
-      "query": "Ottoman",
+      "region": "M",
       "year": 1683,
-      "target": "Ottoman Empire"
+      "target": "Ottoman Empire",
+      "alias": "Ottoman",
+      "local": "奥斯曼帝国"
     },
     {
-      "query": "Byzantium",
-      "year": 750,
-      "target": "Byzantine Empire"
-    },
-    {
-      "query": "Serbia",
-      "year": 1913,
-      "target": "Kingdom of Serbia"
-    },
-    {
-      "query": "Rome",
-      "year": 117,
-      "target": "Roman Empire"
-    },
-    {
-      "query": "France",
-      "year": 1812,
-      "target": "First French Empire"
-    },
-    {
-      "query": " roman empire ",
-      "year": 117,
-      "target": "Roman Empire"
-    },
-    {
-      "query": "KINGDOM OF SERBIA",
-      "year": 1913,
-      "target": "Kingdom of Serbia"
-    },
-    {
-      "query": "Ming",
+      "region": "E",
       "year": 1450,
-      "target": "Ming Dynasty"
+      "target": "Byzantine Empire",
+      "alias": "Byzantium",
+      "local": "拜占庭帝国"
     },
     {
-      "query": "Qing",
-      "year": 1683,
-      "target": "Qing Dynasty"
+      "region": "E",
+      "year": 1913,
+      "target": "Kingdom of Serbia",
+      "alias": "Serbia",
+      "local": "Краљевина Србија"
     },
     {
-      "query": "USSR",
-      "year": 1942,
-      "target": "Union of Soviet Socialist Republics"
+      "region": "E",
+      "year": 117,
+      "target": "Roman Empire",
+      "alias": "Rome",
+      "local": "Imperium Romanum"
     },
     {
-      "query": "Russia",
+      "region": "E",
       "year": 1812,
-      "target": "Russian Empire"
+      "target": "First French Empire",
+      "alias": "France",
+      "local": "Empire français"
     },
     {
-      "query": "Mongolia",
+      "region": "A",
+      "year": 1450,
+      "target": "Ming Dynasty",
+      "alias": "Ming",
+      "local": "明朝"
+    },
+    {
+      "region": "A",
+      "year": 1700,
+      "target": "Qing Dynasty",
+      "alias": "Qing",
+      "local": "清朝"
+    },
+    {
+      "region": "E",
+      "year": 1942,
+      "target": "Union of Soviet Socialist Republics",
+      "alias": "USSR",
+      "local": "СССР"
+    },
+    {
+      "region": "E",
+      "year": 1812,
+      "target": "Russian Empire",
+      "alias": "Russia",
+      "local": "Российская империя"
+    },
+    {
+      "region": "C",
       "year": 1227,
-      "target": "Mongol Empire"
+      "target": "Mongol Empire",
+      "alias": "Mongol",
+      "local": "Монголын эзэнт гүрэн"
+    },
+    {
+      "region": "S",
+      "year": 1700,
+      "target": "Mughal Empire",
+      "alias": "Mughal",
+      "local": "莫卧儿帝国"
+    },
+    {
+      "region": "F",
+      "year": 1900,
+      "target": "Ethiopian Empire",
+      "alias": "Ethiopia",
+      "local": "埃塞俄比亚帝国"
+    },
+    {
+      "region": "W",
+      "year": 1900,
+      "target": "Brazilian Republic",
+      "alias": "Brazil",
+      "local": "Brasil"
+    },
+    {
+      "region": "T",
+      "year": 1900,
+      "target": "French Indochina",
+      "alias": "Indochina",
+      "local": "Indochine française"
+    },
+    {
+      "region": "O",
+      "year": 2020,
+      "target": "Commonwealth of Australia",
+      "alias": "Australia",
+      "local": "澳大利亚"
     }
-  ]
+  ],
+  "diagnostics": [
+    [
+      "stari-ras",
+      "Stari Ras",
+      "Stari  Ras"
+    ],
+    [
+      "geonames:2988507",
+      "Paris",
+      "  PARIS  "
+    ],
+    [
+      "geonames:3169070",
+      "罗马",
+      "羅馬"
+    ],
+    [
+      "geonames:745044",
+      "君士坦丁堡",
+      "Tsargrad",
+      "Byzántium"
+    ],
+    [
+      "geonames:1816670",
+      "Peking",
+      "北京"
+    ]
+  ],
+  "homonyms": {
+    "Moscow": [
+      5601538
+    ],
+    "Москва": [
+      5601538
+    ],
+    "Moskva": [
+      5601538
+    ],
+    "Calcutta": [
+      1014306
+    ],
+    "Batavia": [
+      4884192,
+      5108093
+    ],
+    "聖保羅": [
+      1937274
+    ],
+    "圣保罗": [
+      5045360
+    ],
+    "Sydney": [
+      6354908
+    ],
+    "Сидней": [
+      5172078
+    ],
+    "Окленд": [
+      5378538
+    ]
+  }
 }
