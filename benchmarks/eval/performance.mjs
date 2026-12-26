@@ -5,7 +5,7 @@ import {
 } from "../../packages/core/dist/index.js";
 import { png, maps, inspect } from "./layout.mjs";
 
-async function sample(fn) {
+export async function sample(fn) {
   const ms = [];
   for (let i = 0; i < 24; i++) {
     const start = performance.now();

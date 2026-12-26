@@ -1,4 +1,5 @@
 """Run with python data/scripts/test_pack.py from the repository root."""
+import json
 import runpy
 import tempfile
 from unittest.mock import patch
@@ -11,6 +12,25 @@ from shapely.geometry import mapping, shape
 
 builder = runpy.run_path(str(Path(__file__).with_name("build-pack.py")))
 clip = builder["clip"]
+
+
+class SplitPackTest(unittest.TestCase):
+    def test_split_round_trip(self):
+        pack = dict(source="sample", polities={-1: [], 10: [{"id": 2}]},
+                    land=[], lakes=[], rivers=[], shade=None, places=[], events=[])
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            builder["write_split"](pack, root)
+
+            def read(name):
+                return json.loads((root / f"{name}.json").read_text(encoding="utf8"))
+
+            manifest = read("manifest")
+            actual = manifest["metadata"]
+            actual["polities"] = {y: read(f"polities/{y}") for y in manifest["years"]}
+            for key in ("land", "lakes", "rivers", "shade", "places", "events"):
+                actual[key] = read(key)
+            self.assertEqual(actual, pack)
 
 
 class GazetteerTest(unittest.TestCase):

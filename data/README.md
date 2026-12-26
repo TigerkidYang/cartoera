@@ -39,3 +39,9 @@ Use `--no-pleiades` or `--no-battles` to skip those downloads. The default `--ev
 pack.json stores GeoJSON Feature arrays with clockwise exterior rings. polities groups clipped geometries and original Name values by year at 0.001° precision. Natural Earth 50m supplies land, rivers, lakes and shade. shade.png holds Base64 grayscale PNG data from GRAY_50M_SR_OB. Its origin is a pixel offset from the global northwest corner at 30 pixels per degree.
 
 Query before using Name. Nearest-year ties favor the earlier slice. Modern place records can carry historicalName, fromYear, toYear and source. Missing or ambiguous names return found=false. Coverage compares summed projected visible polity area with visible land area. Overlaps can inflate the ratio. layers.graticule accepts false or opacity from 0 to 1, default 0.08.
+
+## Optional split packs
+
+Add `--split` to the builder command and choose a fresh output directory. Pass that directory or its `manifest.json` to `--data` or `CARTOERA_DATA`. A directory containing both formats defaults to `pack.json` for compatibility. The manifest retains all available years for nearest-year selection. The CLI and MCP load individual `polities/<year>.json` files, places, events, terrain and vector layers on first access. Keep all files together. Restart the MCP server after replacing a pack.
+
+Treat loaded data as immutable. When editing geometry, replace the geometry object and use a new provider for a changed dataset. The renderer retains projected paths for up to eight viewport configurations with weak references to the geometry.

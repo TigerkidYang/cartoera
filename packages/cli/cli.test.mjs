@@ -83,3 +83,23 @@ test("query commands emit structured historical places and filtered events", asy
   );
   assert.equal(run(...events, "--bbox", "1,2").status, 1);
 });
+
+test("split packs read only requested slices and retry missing chunks", async (t) => {
+  const { loadPack } = await import("./dist/runtime.js");
+  const { mkdir } = await import("node:fs/promises");
+  const dir = await mkdtemp(join(tmpdir(), "cartoera-split-"));
+  t.after(() => rm(dir, { recursive: true }));
+  await mkdir(join(dir, "polities"));
+  const manifest = join(dir, "manifest.json");
+  await writeFile(manifest, JSON.stringify({
+    format: "cartoera-split-v1", years: [-1, 2], metadata: { source: "test" },
+  }));
+  await writeFile(join(dir, "polities", "-1.json"), "[]");
+  const db = loadPack(dir);
+  assert.equal((await db.listPolities(1)).resolvedYear, -1);
+  await assert.rejects(db.listPolities(2), /ENOENT/);
+  await writeFile(join(dir, "polities", "2.json"), "[]");
+  assert.equal((await db.listPolities(2)).resolvedYear, 2);
+  await writeFile(join(dir, "events.json"), "[]");
+  assert.deepEqual((await loadPack(manifest.replaceAll("\\", "/")).listEvents(1)).events, []);
+});

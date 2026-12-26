@@ -186,34 +186,97 @@ function atYear(place: PlaceRecord, key: string, year?: number): PlaceRecord {
   };
 }
 
+// The regional query uses planar coordinates. Scan polygon vertices directly
+// to avoid creating a D3 stream and temporary arrays for each cold feature.
+function planarBounds(feature: MapDataset["polities"][number][number]): BBox {
+  const geometry = feature.geometry;
+  if (geometry?.type !== "Polygon" && geometry?.type !== "MultiPolygon")
+    return geoPath().bounds(feature).flat() as BBox;
+  let west = Infinity,
+    south = Infinity,
+    east = -Infinity,
+    north = -Infinity;
+  const polygons =
+    geometry.type === "Polygon" ? [geometry.coordinates] : geometry.coordinates;
+  for (const polygon of polygons)
+    for (const ring of polygon)
+      for (let i = 0; i < ring.length; i++) {
+        const point = ring[i];
+        west = Math.min(west, point[0]);
+        south = Math.min(south, point[1]);
+        east = Math.max(east, point[0]);
+        north = Math.max(north, point[1]);
+      }
+  return [west, south, east, north];
+}
+
 export class InMemoryDataProvider implements HistoricalDataProvider {
   constructor(private readonly data: MapDataset) {}
   async loadDataset() {
     return this.data;
   }
+  private readonly slices = new WeakMap<
+    MapDataset["polities"][number],
+    {
+      bounds: BBox[];
+      region?: BBox;
+      names?: string[];
+    }
+  >();
+
   async listPolities(requestedYear: number, region?: BBox) {
     const resolvedYear = nearestYear(this.data, requestedYear),
       source = borderSource(this.data, resolvedYear);
-    const path =
-      region &&
-      geoPath(
-        geoIdentity().clipExtent([
-          [region[0], region[1]],
-          [region[2], region[3]],
-        ]),
-      );
-    const names = new Set<string>();
-    for (const f of this.data.polities[resolvedYear])
-      if (f.properties?.Name && (!path || path.area(f) > 0))
+    const features = this.data.polities[resolvedYear];
+    let index = this.slices.get(features);
+    if (!index) {
+      index = { bounds: [] };
+      this.slices.set(features, index);
+    }
+    const previous = index.region;
+    const same = region
+      ? previous && region.every((v, i) => v === previous[i])
+      : !previous;
+    if (!same || !index.names) {
+      const path =
+        region &&
+        geoPath(
+          geoIdentity().clipExtent([
+            [region[0], region[1]],
+            [region[2], region[3]],
+          ]),
+        );
+      const names = new Set<string>();
+      for (const [i, f] of features.entries()) {
+        if (!f.properties?.Name) continue;
+        if (region && path) {
+          // Match geoIdentity's planar clipping, including holes and edge contacts.
+          const [w, s, e, n] = (index.bounds[i] ??= planarBounds(f));
+          if (
+            e < region[0] ||
+            n < region[1] ||
+            w > region[2] ||
+            s > region[3] ||
+            !(path.area(f) > 0)
+          )
+            continue;
+        }
         names.add(f.properties.Name);
+      }
+      index.names = [...names].sort();
+      index.region = region && [...region];
+    }
     return {
       requestedYear,
       resolvedYear,
       snapped: requestedYear !== resolvedYear,
       source,
-      polities: [...names]
-        .sort()
-        .map((name) => ({ name, id: name, source, year: resolvedYear })),
+      polities: index.names.map((name) => ({
+        name,
+        id: name,
+        source,
+        year: resolvedYear,
+      })),
     };
   }
   async listEvents(
@@ -241,14 +304,11 @@ export class InMemoryDataProvider implements HistoricalDataProvider {
       Math.abs(serial(e.year) - serial(requestedYear));
     const events = (this.data.events ?? [])
       .filter((e) => {
+        if (distance(e) > windowYears) return false;
+        if (!region) return true;
         const [x, y] = e.coords;
         return (
-          distance(e) <= windowYears &&
-          (!region ||
-            (region[0] <= x &&
-              x <= region[2] &&
-              region[1] <= y &&
-              y <= region[3]))
+          region[0] <= x && x <= region[2] && region[1] <= y && y <= region[3]
         );
       })
       .sort(

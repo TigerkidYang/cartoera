@@ -1,7 +1,7 @@
 import { planChrome, measure, rect } from "./chrome.js";
 import { geoGraticule, geoPath } from "d3-geo";
 import type { Feature } from "geojson";
-import { fitMap, Grid, pole, relief } from "./geography.js";
+import { projectedPaths, fitMap, Grid, pole, relief } from "./geography.js";
 import { nearestYear, borderSource, physicalSource } from "./data.js";
 import type { CartoEraSpec, LonLat } from "./spec.js";
 import { defaultRegistry } from "./registry.js";
@@ -198,7 +198,7 @@ export function renderAtlas(
     reliefConfig.enabled && reliefConfig.intensity && data.shade
       ? relief(data.shade, projection, w, h)
       : null;
-  const path = geoPath(projection);
+  const projected = projectedPaths(bbox, w, h, margin, projection);
   const draw = (
     f: Feature,
     fill: string,
@@ -207,8 +207,8 @@ export function renderAtlas(
     opacity = 1,
     dash = "",
   ) =>
-    `<path d="${path(f) ?? ""}" fill="${xml(fill)}" stroke="${xml(stroke)}" stroke-width="${size}" opacity="${opacity}" stroke-dasharray="${dash || "none"}"/>`;
-  const land = data.land.map((f) => path(f)).join("");
+    `<path d="${projected.draw(f)}" fill="${xml(fill)}" stroke="${xml(stroke)}" stroke-width="${size}" opacity="${opacity}" stroke-dasharray="${dash || "none"}"/>`;
+  const land = data.land.map(projected.draw).join("");
   const svg = [
     `<svg data-chrome="${chrome.id}" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" font-family="Microsoft YaHei, SimHei, Noto Sans CJK SC, ${xml(theme.typography.labelFont)}"><defs><clipPath id="frame">${rect(0, 0, w, h, "white")}</clipPath><clipPath id="land"><path d="${land}"/></clipPath>${raster ? `<image id="relief" width="${w}" height="${h}" preserveAspectRatio="none" xlink:href="data:image/png;base64,${raster}"/>` : ""}</defs>`,
     rect(0, 0, width, height, paper),
@@ -223,10 +223,10 @@ export function renderAtlas(
     svg.push(`<path d="${land}" fill="${colors.land}"/>`);
     const warn = (code: (typeof warnings)[number]["code"], message: string) =>
       warnings.push({ code, year, message });
-    const landArea = data.land.reduce((n, f) => n + path.area(f), 0);
+    const landArea = data.land.reduce((n, f) => n + projected.area(f), 0);
     if (
       !landArea ||
-      slice.reduce((n, f) => n + path.area(f), 0) < 0.5 * landArea
+      slice.reduce((n, f) => n + projected.area(f), 0) < 0.5 * landArea
     )
       warn("low-coverage", "Border area below half of visible land");
     for (const f of slice)
@@ -254,7 +254,7 @@ export function renderAtlas(
       const grid = L.graticule || 0.13,
         step = gridConfig.step;
       svg.push(
-        `<path d="${path(geoGraticule().step([step, step])())}" stroke="${ink}" stroke-width="${tokens.stroke.grid}" opacity="${grid}" fill="none"/>`,
+        `<path d="${geoPath(projection)(geoGraticule().step([step, step])())}" stroke="${ink}" stroke-width="${tokens.stroke.grid}" opacity="${grid}" fill="none"/>`,
       );
     }
     zones.forEach((z, k) =>
@@ -515,7 +515,7 @@ export function renderAtlas(
       }
     focus.forEach((a, j) => {
       if (!groups[j].length) return;
-      if (!groups[j].some((f) => path.area(f) > 0)) {
+      if (!groups[j].some((f) => projected.area(f) > 0)) {
         warn("clipped-label", a.label ?? a.polity);
         return;
       }

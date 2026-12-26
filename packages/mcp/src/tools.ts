@@ -3,15 +3,14 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
-import { Resvg } from "@resvg/resvg-js";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { loadPack, renderPng } from "@cartoera/cli/dist/runtime.js";
+import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import {
   type CartoEraSpec,
   type MapProvider,
-  InMemoryDataProvider,
   renderMap,
   listCapabilities,
   validateSpec,
@@ -60,7 +59,7 @@ export function createTools(source: DataSource, output: string) {
     const path = join(dir, "pack.json");
     if (source) {
       try {
-        return new InMemoryDataProvider(JSON.parse(await readFile(path, "utf8")));
+        return loadPack(dir);
       } catch (error) {
         const code = (error as NodeJS.ErrnoException).code;
         if (code !== "ENOENT" && code !== "ENOTDIR") throw error;
@@ -104,13 +103,10 @@ export function createTools(source: DataSource, output: string) {
         if (format === "svg") return result;
         const { width, height, diagnostics } = result;
         if (width * height > 4000000) throw Error("PNG exceeds pixel budget");
-        const image = new Resvg(result.svg, {
-          fitTo: { mode: "zoom", value: 2 },
-          font: { defaultFontFamily: "Microsoft YaHei" },
-        }).render();
+        const image = await renderPng(result.svg, 2, true);
         await mkdir(output, { recursive: true });
         const path = join(output, randomUUID() + ".png");
-        await writeFile(path, image.asPng(), { flag: "wx" });
+        await writeFile(path, image.bytes, { flag: "wx" });
         return { path, width: image.width, height: image.height, diagnostics };
       }
       default:

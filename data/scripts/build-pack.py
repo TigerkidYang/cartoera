@@ -194,7 +194,23 @@ def battles(bounds, years, radius):
                                coords=coords, precision=r["coord_precision"], source=WAR)
 
 
-def build(years, bounds, out, pad=15, pleiades=True, include_battles=True, radius=5):
+def write_split(pack, out):
+    def write(path, value):
+        path.write_text(json.dumps(value, ensure_ascii=False, allow_nan=False,
+                                   separators=(",", ":")), encoding="utf8")
+
+    (out / "polities").mkdir(parents=True, exist_ok=True)
+    metadata = dict(pack)
+    slices = metadata.pop("polities")
+    for year, rows in slices.items():
+        write(out / "polities" / f"{int(year)}.json", rows)
+    for key in ("land", "lakes", "rivers", "shade", "places", "events"):
+        write(out / f"{key}.json", metadata.pop(key, None))
+    write(out / "manifest.json", {"format": "cartoera-split-v1",
+                                  "metadata": metadata, "years": list(map(int, slices))})
+
+
+def build(years, bounds, out, pad=15, pleiades=True, include_battles=True, radius=5, split=False):
     physical = padded_bounds(bounds, pad)
     progress(f"Cropping relief to {physical} ...")
     basemap = sh.box(*physical)
@@ -222,6 +238,10 @@ def build(years, bounds, out, pad=15, pleiades=True, include_battles=True, radiu
                 for y in dates:
                     pack["polities"][y].extend(rows)
     out.mkdir(exist_ok=True, parents=True)
+    if split:
+        write_split(pack, out)
+        progress(f"Built {out / 'manifest.json'}")
+        return
     path = out / "pack.json"
     progress(f"Writing pack manifest {path} ...")
     path.write_text(json.dumps(pack, ensure_ascii=False, allow_nan=False, separators=(",", ":")), encoding="utf8")
@@ -233,6 +253,7 @@ def build(years, bounds, out, pad=15, pleiades=True, include_battles=True, radiu
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
+    parser.add_argument("--split", action="store_true", help="Write lazy JSON chunks into a separate output directory")
     parser.add_argument("--years", required=True)
     parser.add_argument("--bbox", default="-180,-85,180,85")
     parser.add_argument("--pad", type=float, default=15,
@@ -250,5 +271,5 @@ if __name__ == "__main__":
     if args.event_window < 0:
         parser.error("Expected nonnegative --event-window")
     build(sorted(set(map(int, args.years.split(",")))), [a, b, c, d], args.out, args.pad,
-          not args.no_pleiades, not args.no_battles, args.event_window)
+          not args.no_pleiades, not args.no_battles, args.event_window, args.split)
 

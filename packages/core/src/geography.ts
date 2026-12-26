@@ -3,6 +3,7 @@ import {
   geoConicEqualArea,
   geoAzimuthalEqualArea,
   geoStream,
+  geoBounds,
   geoPath,
   type GeoProjection,
 } from "d3-geo";
@@ -10,6 +11,77 @@ import type { Feature } from "geojson";
 import type { BBox, LonLat } from "./spec.js";
 import { decode, encode } from "fast-png";
 import type { MapDataset } from "./atlas.js";
+
+// Pack geometries are immutable snapshots. Keep only recent viewport results,
+// with weak geometry keys so unloading a year also releases its paths.
+type Projected = { d: string; area?: number };
+const views = new Map<string, WeakMap<Feature["geometry"], Projected>>();
+const spherical = new WeakMap<
+  Feature["geometry"],
+  ReturnType<typeof geoBounds>
+>();
+
+function outsideConic(f: Feature, p: GeoProjection, w: number, h: number) {
+  if (!("parallels" in p) || !f.geometry) return false;
+  let box = spherical.get(f.geometry);
+  if (!box) {
+    box = geoBounds(f);
+    spherical.set(f.geometry, box);
+  }
+  const [[west, south], [east, north]] = box;
+  const center = -p.rotate()[0];
+  // Within 90 degrees of the central meridian, conic parallels have
+  // monotone x and a single y extremum at the meridian. Meridians are
+  // straight. Leave wrapped extents and the far hemisphere to D3.
+  if (!(west <= east && west > center - 90 && east < center + 90)) return false;
+  const longitudes = [west, east];
+  if (west < center && east > center) longitudes.push(center);
+  let left = Infinity,
+    top = Infinity,
+    right = -Infinity,
+    bottom = -Infinity;
+  for (const lon of longitudes) {
+    for (const lat of [south, north]) {
+      const [x, y] = p([lon, lat])!;
+      left = Math.min(left, x);
+      top = Math.min(top, y);
+      right = Math.max(right, x);
+      bottom = Math.max(bottom, y);
+    }
+  }
+  return right < -1 || bottom < -1 || left > w + 1 || top > h + 1;
+}
+
+export function projectedPaths(
+  bounds: BBox,
+  w: number,
+  h: number,
+  margin: number,
+  projection: GeoProjection,
+) {
+  const key = [...bounds, w, h, margin].join(",");
+  const cache = views.get(key) ?? new WeakMap<Feature["geometry"], Projected>();
+  views.delete(key);
+  views.set(key, cache);
+  if (views.size > 8) views.delete(views.keys().next().value!);
+  const path = geoPath(projection);
+  function project(f: Feature) {
+    if (!f.geometry) return { d: "", area: 0 };
+    let result = cache.get(f.geometry);
+    if (!result) {
+      // D3 clips to the fitted viewport. Empty paths are exact visibility
+      // results even at the antimeridian or outside the requested bbox.
+      const d = outsideConic(f, projection, w, h) ? "" : (path(f) ?? "");
+      result = { d, area: d ? undefined : 0 };
+      cache.set(f.geometry, result);
+    }
+    return result;
+  }
+  return {
+    draw: (f: Feature) => project(f).d,
+    area: (f: Feature) => (project(f).area ??= path.area(f)),
+  };
+}
 
 export function projectionFor([a, b, c, d]: BBox) {
   const lon = (a + c) / 2,
@@ -152,6 +224,10 @@ export function pole(
     result: LonLat | undefined;
   for (const f of features) {
     const rings: LonLat[][] = [];
+    let l = Infinity,
+      t = Infinity,
+      r = -Infinity,
+      b = -Infinity;
     const stream = p.stream({
       polygonStart() {},
       polygonEnd() {},
@@ -160,11 +236,14 @@ export function pole(
       },
       lineEnd() {},
       point(x, y) {
+        l = Math.min(l, x);
+        r = Math.max(r, x);
+        t = Math.min(t, y);
+        b = Math.max(b, y);
         rings.at(-1)!.push([x, y]);
       },
     });
     geoStream(f, stream);
-    const [[l, t], [r, b]] = geoPath(p).bounds(f);
     if (!(r > l && b > t)) continue;
     function cell(x: number, y: number, h: number) {
       let inside = false,

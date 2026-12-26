@@ -1,3 +1,4 @@
+import { renderPng, font } from "../../packages/cli/dist/runtime.js";
 import { createRequire } from "node:module";
 import { createHash } from "node:crypto";
 import assert from "node:assert/strict";
@@ -8,7 +9,7 @@ const { Resvg } = createRequire(
 )("@resvg/resvg-js");
 export const hash = (bytes) => createHash("sha256").update(bytes).digest("hex");
 export const png = (svg) =>
-  new Resvg(svg, { fitTo: { mode: "zoom", value: 2 } }).render().asPng();
+  renderPng(svg).then((image) => image.bytes);
 
 export const maps = [
   [
@@ -80,7 +81,7 @@ function overlaps(svg) {
     const single = skeleton.replace(pattern, (m) =>
       i++ === boxes.length ? m : "",
     );
-    const b = new Resvg(single).getBBox();
+    const b = new Resvg(single, { font }).getBBox();
     assert(b && b.width > 0 && b.height > 0, element);
     const label = element.replace(/<[^>]*>/g, "");
     for (const a of boxes) {

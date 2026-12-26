@@ -32,6 +32,7 @@
   "dependencies": {
     "@cartoera/core": "workspace:*",
     "@resvg/resvg-js": "^2.6.2",
+    "@resvg/resvg-wasm": "2.6.2",
     "yaml": "^2.9.1"
   },
   "devDependencies": {

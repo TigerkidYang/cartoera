@@ -412,3 +412,49 @@ test("events skip year zero, filter bounds and sort by distance then name", asyn
   assert.equal((await db.listEvents(1, undefined, 0)).events.length, 1);
   await assert.rejects(db.listEvents(1, undefined, -1));
 });
+
+test("regional polity cache preserves exact clipping and isolates results", async () => {
+  const island = box("Island", 1, 1, 1);
+  const mainland = box("Mainland", 0, 0);
+  mainland.geometry.coordinates.push([...island.geometry.coordinates[0]].reverse());
+  const db = new InMemoryDataProvider({
+    ...pack,
+    polities: { 100: [mainland, island], 200: [b] },
+  });
+  const region = [1.2, 1.2, 1.8, 1.8];
+  const first = await db.listPolities(100, region);
+  assert.deepEqual(first.polities.map(p => p.name), ["Island"]);
+  first.polities[0].name = "changed";
+  assert.equal((await db.listPolities(101, region)).polities[0].name, "Island");
+  region[0] = 0;
+  assert.equal((await db.listPolities(100, region)).polities.length, 2);
+  assert.deepEqual((await db.listPolities(200, region)).polities, []);
+  assert.equal((await db.listPolities(100)).polities.length, 2);
+});
+
+test("viewport caching matches D3 clipping across projections and hemispheres", async () => {
+  const { projectedPaths } = await import("./dist/geography.js");
+  const { geoPath } = await import("d3-geo");
+  const features = [
+    box("central", -4, 38, 8),
+    box("south", -6, -42, 8),
+    box("edge", 24, 35),
+    box("remote", 82, 0),
+    box("seam", 178, 42),
+    { type: "Feature", geometry: {
+      type: "LineString", coordinates: [[-60, 20], [60, 20]],
+    } },
+  ];
+  for (const bounds of [
+    [-25, 30, 25, 50], [-25, -50, 25, -30], [-20, 20, 20, 70],
+    [-180, -80, 180, 80], [150, 35, 179, 50],
+  ]) {
+    const projection = fitMap(bounds, 800, 400, 12);
+    const path = geoPath(projection);
+    const projected = projectedPaths(bounds, 800, 400, 12, projection);
+    for (const feature of features) {
+      assert.equal(projected.draw(feature), path(feature) ?? "");
+      assert.equal(projected.area(feature), path.area(feature));
+    }
+  }
+});

@@ -55,15 +55,32 @@ export function panelLayers(
 ) {
   const l = spec.layers ?? {},
     active = (p: { when?: number[] }) => !p.when || p.when.includes(year);
+  // Resolve all literal keys together instead of scanning the gazetteer per pin.
+  const pending = new Set<string>();
+  for (const pin of l.pins ?? [])
+    if (active(pin) && !pin.coords) pending.add(pin.place ?? pin.name ?? pin.id ?? "");
+  for (const arrow of l.arrows ?? [])
+    if (active(arrow))
+      for (const v of [arrow.from, ...(arrow.waypoints ?? []), arrow.to])
+        if (typeof v === "string") pending.add(v);
+        else if (!Array.isArray(v) && !("pin" in v))
+          pending.add("name" in v ? v.name : v.place);
+  for (const key of lookup.keys()) pending.delete(key);
+  const hits = new Map<string, PlaceRecord | undefined>();
+  if (pending.size)
+    for (const p of data.places ?? []) {
+      if ((p.fromYear ?? -Infinity) > year || (p.toYear ?? Infinity) < year) continue;
+      const remember = (key: string) => {
+        if (pending.has(key)) hits.set(key, hits.has(key) ? undefined : p);
+      };
+      remember(p.name);
+      if (p.id !== undefined && p.id !== p.name) remember(p.id);
+      if (p.historicalName !== undefined && p.historicalName !== p.name &&
+          p.historicalName !== p.id) remember(p.historicalName);
+    }
   function place(key: string) {
     if (lookup.has(key)) return lookup.get(key);
-    const hits = data.places?.filter(
-      (p) =>
-        (p.id === key || p.name === key || p.historicalName === key) &&
-        (p.fromYear ?? -Infinity) <= year &&
-        (p.toYear ?? Infinity) >= year,
-    );
-    return hits?.length === 1 ? hits[0] : undefined;
+    return hits.get(key);
   }
   const pins = (l.pins ?? []).filter(active).map((p) => {
     const key = p.place ?? p.name ?? p.id ?? "",

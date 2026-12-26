@@ -1,10 +1,8 @@
 #!/usr/bin/env node
 import { parseDocument } from "yaml";
-import { Resvg } from "@resvg/resvg-js";
-import { join } from "node:path";
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { loadPack, renderPng } from "./runtime.js";
+import { readFileSync, writeFileSync } from "node:fs";
 import {
-  InMemoryDataProvider,
   renderMapSvg,
   renderMap,
   listCapabilities,
@@ -45,14 +43,7 @@ async function main() {
   const dir = option("--data") ?? process.env.CARTOERA_DATA;
   function load() {
     if (!dir) throw Error("Expected --data");
-    return new InMemoryDataProvider(
-      JSON.parse(
-        readFileSync(
-          dir.endsWith(".json") ? dir : join(dir, "pack.json"),
-          "utf8",
-        ),
-      ),
-    );
+    return loadPack(dir);
   }
   if (command === "list-presets") {
     console.log(JSON.stringify(listCapabilities()));
@@ -137,20 +128,8 @@ async function main() {
         zoom * zoom * rendered.width * rendered.height > 64000000
       )
         throw new Error("Invalid scale");
-      const fontFiles = ["msyh.ttc", "msyhbd.ttc", "simhei.ttf"]
-        .map((file) => join(process.env.WINDIR ?? "C:/Windows", "Fonts", file))
-        .filter((file) => existsSync(file));
-      const image = new Resvg(rendered.svg, {
-        fitTo: { mode: "zoom", value: zoom },
-        font: {
-          fontFiles,
-          loadSystemFonts: !fontFiles.length,
-          defaultFontFamily: fontFiles.length
-            ? "Microsoft YaHei"
-            : "Noto Sans CJK SC",
-        },
-      }).render();
-      writeFileSync(outputPath, image.asPng());
+      const image = await renderPng(rendered.svg, zoom);
+      writeFileSync(outputPath, image.bytes);
       console.log(outputPath, image.width, image.height);
     } else if (outputPath) {
       writeFileSync(outputPath, rendered.svg, "utf8");
