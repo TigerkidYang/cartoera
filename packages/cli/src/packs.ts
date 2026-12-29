@@ -15,7 +15,7 @@ export function catalog() {
     name: "global", version, path,
     cached: ["manifest.json", "pack.json"].some(file => existsSync(join(path, file))),
     url: process.env.CARTOERA_PACK_URL ||
-      `https://github.com/TigerkidYang/cartoera/releases/download/pack-${version}/cartoera-pack-global-${version}.tar.gz`,
+      `https://github.com/TigerkidYang/cartoera/releases/download/${version}/cartoera-pack-global-${version}.tar.gz`,
     sha256: process.env.CARTOERA_PACK_SHA256 || digest,
   };
 }
