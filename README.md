@@ -6,7 +6,7 @@ A deterministic, publication-grade historical map engine for humans and AI agent
 ![Node >= 20](https://img.shields.io/badge/node-%3E%3D20-246454)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 
-[Quickstart](#quickstart) · [Map spec](docs/SPEC.md) · [Reproduce the gallery](examples/framework-showcase/README.md) · [Data survey](docs/DATA_SURVEY.md)
+[Quickstart](#zero-setup-quickstart-no-python-required) · [Map spec](docs/SPEC.md) · [Reproduce the gallery](examples/framework-showcase/README.md) · [Data survey](docs/DATA_SURVEY.md)
 
 [![Tang China and the Western Regions in 750, with English labels over dark relief](docs/assets/hero-tang-750-dark.png)](examples/showcase-en/tang-750-dark.yaml)
 
@@ -69,55 +69,42 @@ The [full YAML](examples/serbia-1913.yaml) and [equivalent JSON](examples/serbia
 
 Read the [architecture](docs/ARCHITECTURE.md) or explore the [framework design](docs/FRAMEWORK_DESIGN.md).
 
-## Quickstart
+## Zero-Setup Quickstart (No Python Required)
 
-### CLI
-
-Use Node.js 20 or newer, pnpm and Python 3.10+ for the offline pack builder. The commands below build the workspace and prepare a regional pack for 1913.
+Install Node.js 20 or newer. Save the [minimal example](#minimal-yaml-example) as `map.yaml`, then run
 
 ```sh
-git clone https://github.com/TigerkidYang/cartoera.git
-cd cartoera
-pnpm install
-pnpm build
-python -m pip install "shapely>=2.1" Pillow
-python data/scripts/build-pack.py --years 1913,1919 --bbox 4,33,37,54 --out data/cache/lecture
+npm install -g @cartoera/cli
+cartoera pack fetch
+cartoera pack list
+cartoera list-polities --year 1913 --name Serbia
+cartoera render map.yaml -o serbia.svg
 ```
 
-The first build downloads source files. Subsequent builds reuse the local cache. The `cartoera` CLI runs directly from the checkout with Node.
+The optional fetch downloads the Global Multi-Era Starter Pack v0.4.0. The CLI and MCP server also fetch it on first data use and verify SHA-256 before installation. It covers 64 slices from 500 BCE through 2024 between 60° S and 75° N. Check the resolved year and [data credits](data/scripts/ATTRIBUTION.md).
 
-```sh
-node packages/cli/dist/index.js list-presets
-node packages/cli/dist/index.js list-polities --year 1913 --data data/cache/lecture
-node packages/cli/dist/index.js render examples/serbia-1913.yaml --data data/cache/lecture -o serbia.svg
-node packages/cli/dist/index.js render examples/serbia-1913.json --data data/cache/lecture -o serbia.png --scale 2
-```
-
-Substitute `map.yaml` to render the minimal example. See [building data packs](data/README.md) for additional years and regions.
-
-### MCP server
-
-Add `@cartoera/mcp` to an agent that supports local stdio servers. Replace all three paths with absolute paths on the host.
+Add this configuration to a local stdio MCP client. The [CartoEra agent skill](skills/cartoera/SKILL.md) explains how to check evidence before rendering.
 
 ```json
-{
-  "mcpServers": {
-    "cartoera": {
-      "command": "node",
-      "args": ["/path/to/cartoera/packages/mcp/dist/index.js"],
-      "env": {
-        "CARTOERA_DATA": "/path/to/cartoera/data/cache/lecture",
-        "CARTOERA_OUTPUT": "/path/to/cartoera/output"
-      }
-    }
-  }
-}
+{ "mcpServers": {
+  "cartoera": { "command": "npx",
+    "args": ["-y", "@cartoera/mcp"] }
+} }
 ```
 
-After `pnpm build`, run `node --test packages/mcp/tools.test.mjs` for a stdio smoke test.
-It checks discovery, validation without data and recovery when a pack appears in the configured directory.
+Discovery and validation work offline. The default cache is `~/.cartoera/packs/global`. Set `CARTOERA_HOME` to replace the packs directory. Use `--no-auto-fetch` for offline CLI use and `CARTOERA_OUTPUT` to choose the MCP PNG directory. A trusted mirror can supply `CARTOERA_PACK_URL` and `CARTOERA_PACK_SHA256` before installation.
 
-Try asking your agent to **list the polities in the 1913 pack, find Belgrade and render Serbia with its neighbors**. The agent can call `list_capabilities`, `list_polities` and `resolve_place`, then pass a parsed spec to `validate_spec` and `render_map`.
+## Custom Offline Pack Builder (Python)
+
+For advanced use, clone the repository and run the following from its root with Python 3.10+. The first build downloads source data. Subsequent builds reuse `data/raw/`.
+
+```sh
+python -m pip install "shapely>=2.1" Pillow
+python data/scripts/build-pack.py --split --years 1913,1919 --bbox 4,33,37,54 --out data/cache/lecture
+cartoera render examples/serbia-1913.yaml --data data/cache/lecture -o serbia.svg
+```
+
+Use `--data` or set `CARTOERA_DATA` to the custom directory for CLI or MCP. Explicit paths bypass downloads. See [building data packs](data/README.md) for additional years and regions.
 
 ## Historical lookups
 
@@ -140,6 +127,7 @@ With `CARTOERA_DATA` pointing to that directory, call MCP `resolve_place` with `
 | [GeoNames](https://www.geonames.org/) | Filtered cities and aliases | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | [Pleiades contributors](https://pleiades.stoa.org/downloads) | Joined classical sites and name evidence | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/) |
 | [The War Atlas](https://github.com/Purcell-Analytics/war_atlas_data) | Filtered and reformatted battle records | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+| [Wikidata](https://www.wikidata.org/) | Polity labels and aliases | [CC0](https://creativecommons.org/publicdomain/zero/1.0/) |
 | [CartoEra curated names](data/curated/historical-names.json) | Multilingual labels and dated preferences | MIT |
 | Planned thematic packs | OpenHistoricalMap and regional collections | Review each source and feature before redistribution. |
 | Planned bring-your-own data | Local CHGIS and CShapes adapters | Obtain the original data separately and follow its use and redistribution restrictions. |

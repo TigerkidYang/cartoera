@@ -57,7 +57,7 @@ def parts(g, kind):
         yield from parts(part, kind)
 
 
-def clip(f, props, window, mask=None, line=False):
+def clip(f, props, window, mask=None, line=False, compact=False):
     g = shape(f["geometry"])
     if not window.intersects(g):
         return
@@ -68,8 +68,15 @@ def clip(f, props, window, mask=None, line=False):
         nearby = mask.query(g)
         if not len(nearby):
             return
-        g = sh.intersection(g, sh.union_all(mask.geometries.take(nearby)))
+        land = mask.geometries.take(nearby)
+        if compact:
+            # Avoid repeatedly dissolving entire continents for small polities.
+            land = sh.clip_by_rect(land, *g.bounds)
+            land = sh.set_precision(sh.make_valid(land), .001)
+        g = sh.intersection(g, sh.union_all(land))
     for part in parts(g, "LineString" if line else "Polygon"):
+        if compact:
+            part = part.simplify(.08)
         part = sh.orient_polygons(part, exterior_cw=True)
         yield dict(type="Feature", properties=props, geometry=mapping(part))
 
@@ -316,7 +323,7 @@ def wikidata_labels(ids):
     return cache
 
 
-def build(years, bounds, out, pad=15, pleiades=True, include_battles=True, radius=5, split=False):
+def build(years, bounds, out, pad=15, pleiades=True, include_battles=True, radius=5, split=False, compact=False):
     physical = padded_bounds(bounds, pad)
     progress(f"Cropping relief to {physical} ...")
     basemap = sh.box(*physical)
@@ -325,7 +332,7 @@ def build(years, bounds, out, pad=15, pleiades=True, include_battles=True, radiu
     for key, name in dict(land="land", lakes="lakes", rivers="rivers_lake_centerlines").items():
         progress(f"Clipping {key} ...")
         pack[key] = [part for f in natural(name) for part in clip(
-            f, {"rank": f["properties"].get("scalerank", 0)}, basemap, line=key == "rivers")]
+            f, {"rank": f["properties"].get("scalerank", 0)}, basemap, line=key == "rivers", compact=compact)]
     mask = sh.STRtree([sh.set_precision(shape(f["geometry"]), .001) for f in pack["land"]])
     curated = json.loads((Path(__file__).resolve().parents[1] / "curated/polity-aliases.json").read_bytes())
     pack["places"] = gazetteer(physical, years, pleiades)
@@ -345,7 +352,7 @@ def build(years, bounds, out, pad=15, pleiades=True, include_battles=True, radiu
             all_ids.update(qids)
             dates = [y for y in years if p["FromYear"] <= y <= p["ToYear"]]
             if dates and f["geometry"]:
-                rows = list(clip(f, {"Name": p["Name"]}, window, mask))
+                rows = list(clip(f, {"Name": p["Name"]}, window, mask, compact=compact))
                 for y in dates:
                     pack["polities"][y].extend(rows)
                     # Relationship polygons can reuse a member's QID. They

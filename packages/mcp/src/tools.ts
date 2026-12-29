@@ -3,6 +3,7 @@ import {
   CallToolRequestSchema,
   ListToolsRequestSchema,
 } from "@modelcontextprotocol/sdk/types.js";
+import { resolveData } from "@cartoera/cli/packs";
 import { loadPack, renderPng } from "@cartoera/cli/dist/runtime.js";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -56,18 +57,17 @@ export function createTools(source: DataSource, output: string) {
   let pending: Promise<MapProvider> | undefined;
   async function load() {
     if (source && typeof source !== "string") return source;
-    const dir = source || "data/cache/lecture";
+    const dir = source || process.env.CARTOERA_DATA;
+    if (!dir) return loadPack(await resolveData());
     const path = join(dir, "pack.json");
-    if (source) {
-      try {
-        return loadPack(dir);
-      } catch (error) {
-        const code = (error as NodeJS.ErrnoException).code;
-        if (code !== "ENOENT" && code !== "ENOTDIR") throw error;
-      }
+    try {
+      return loadPack(dir);
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code;
+      if (code !== "ENOENT" && code !== "ENOTDIR") throw error;
     }
     throw Error(
-      (source ? `Missing ${path}. ` : "CARTOERA_DATA is unset. ") +
+      `Missing ${path} or manifest.json. ` +
       "Build a pack from the repository root, for example: " +
       `python data/scripts/build-pack.py --years 1913,1919 --bbox 4,33,37,54 --out "${dir}"\n` +
       "Set CARTOERA_DATA to the output directory and restart only if the setting changes.",

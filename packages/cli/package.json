@@ -1,6 +1,6 @@
 {
   "name": "@cartoera/cli",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Validate CartoEra specs, query local data packs and export historical maps as SVG or PNG.",
   "license": "MIT",
@@ -22,7 +22,7 @@
     "png"
   ],
   "bin": {
-    "cartoera": "./dist/index.js"
+    "cartoera": "dist/index.js"
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -30,12 +30,27 @@
     "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
   },
   "dependencies": {
-    "@cartoera/core": "workspace:*",
+    "@cartoera/core": "1.0.0",
     "@resvg/resvg-js": "^2.6.2",
     "@resvg/resvg-wasm": "2.6.2",
     "yaml": "^2.9.1"
   },
   "devDependencies": {
     "@types/node": "^22.14.0"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "exports": {
+    "./packs": "./dist/packs.js",
+    "./dist/runtime.js": "./dist/runtime.js"
   }
 }

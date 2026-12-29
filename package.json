@@ -1,8 +1,8 @@
 {
   "name": "cartoera",
   "private": true,
-  "version": "0.2.0",
-  "description": "CartoEra — Historical Map as Code. A deterministic, publication-grade historical map engine for humans and AI agents.",
+  "version": "1.0.0",
+  "description": "CartoEra \u2014 Historical Map as Code. A deterministic, publication-grade historical map engine for humans and AI agents.",
   "license": "MIT",
   "homepage": "https://github.com/TigerkidYang/cartoera#readme",
   "repository": {

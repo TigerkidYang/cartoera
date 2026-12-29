@@ -49,3 +49,9 @@ Treat loaded data as immutable. When editing geometry, replace the geometry obje
 ## Polity lookup
 
 Rebuild packs to include [polity aliases](curated/polity-aliases.json) as metadata. Keys are canonical slice names. An exact normalized name takes precedence over aliases. The CLI accepts `list-polities --name Tang --year 750 --data data/cache/world` and MCP accepts an optional `query`. A shared alias returns all matching names with an ambiguity reason. Highlights skip ambiguous matches and report candidates. Older packs still support normalized canonical lookup.
+
+## Global Multi-Era Starter Pack
+
+Run `python data/scripts/package-release-pack.py` from the repository root to build the 64 split slices, include [credits](scripts/ATTRIBUTION.md) and write the USTAR gzip and SHA256SUMS.txt to `data/cache/release-pack/`. Use `--reuse-split` only to repackage the same generated chunks. The compact profile simplifies individual features at 0.08 degrees and averages relief in five-pixel blocks. Use a regional build for fine detail.
+
+To reproduce v0.4.0, retain the [input snapshots](scripts/release-inputs-v0.4.0.txt) in `data/raw/` and use Python 3.11.2, Shapely 2.1.2 and Pillow 12.2.0. Verify the listed hashes before rebuilding. Live upstream dumps and Wikidata labels can change. The archive uses sorted entries, fixed permissions and zero timestamps. Compare the result with the CLI catalog before uploading.

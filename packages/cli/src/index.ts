@@ -1,9 +1,9 @@
 #!/usr/bin/env node
+import { catalog, fetchPack, resolveData } from "./packs.js";
 import { parseDocument } from "yaml";
 import { loadPack, renderPng } from "./runtime.js";
 import { readFileSync, writeFileSync } from "node:fs";
 import {
-  renderMapSvg,
   renderMap,
   listCapabilities,
   validateSpec,
@@ -15,10 +15,13 @@ function printHelp(): void {
   console.log(`CartoEra CLI (v0.2) — Historical Map as Code
 
 Usage:
-  cartoera list-polities --year <year> [--name <query>] --data <pack-dir>
-  cartoera list-events --year <year> [--window <years>] [--bbox minLon,minLat,maxLon,maxLat] --data <pack-dir>
+  cartoera pack list
+  cartoera pack fetch [global]
+  Data commands accept --no-auto-fetch to require a local pack.
+  cartoera list-polities --year <year> [--name <query>] [--data <pack-dir>]
+  cartoera list-events --year <year> [--window <years>] [--bbox minLon,minLat,maxLon,maxLat] [--data <pack-dir>]
   cartoera list-presets
-  cartoera resolve-place <name> [--year <year>] --data <pack-dir>
+  cartoera resolve-place <name> [--year <year>] [--data <pack-dir>]
   cartoera validate <spec.json|spec.yaml>
   cartoera render <spec.json|spec.yaml> [--data <pack-dir>] [-o <output.svg|output.png>] [--scale 2]
 `);
@@ -41,9 +44,16 @@ async function main() {
     return args[i + 1];
   };
   const dir = option("--data") ?? process.env.CARTOERA_DATA;
-  function load() {
-    if (!dir) throw Error("Expected --data");
-    return loadPack(dir);
+  async function load() {
+    return loadPack(await resolveData(dir, !args.includes("--no-auto-fetch")));
+  }
+  if (command === "pack") {
+    if (args[1] === "list") {
+      const { name, version, path, cached } = catalog();
+      console.log(JSON.stringify([{ name, version, path, cached }], null, 2));
+    } else if (args[1] === "fetch") console.log(await fetchPack(args[2]));
+    else throw Error("Expected pack list or pack fetch [global]");
+    return;
   }
   if (command === "list-presets") {
     console.log(JSON.stringify(listCapabilities()));
@@ -58,13 +68,14 @@ async function main() {
     )
       throw Error("Expected nonzero --year");
     if (command === "list-events") {
+      const db = await load();
       const region = option("--bbox")
         ?.split(",")
         .map((v) => (v.trim() ? Number(v) : NaN));
       const windowYears = Number(option("--window") ?? 5);
       console.log(
         JSON.stringify(
-          await load().listEvents(
+          await db.listEvents(
             year!,
             region as BBox | undefined,
             windowYears,
@@ -76,11 +87,12 @@ async function main() {
     const name = option("--name") ?? args[1];
     if (command === "resolve-place" && (!name || name.startsWith("--")))
       throw Error("Expected place name");
+    const db = await load();
     console.log(
       JSON.stringify(
         command === "list-polities"
-          ? await load().listPolities(year!, undefined, option("--name"))
-          : await load().resolvePlace(name, year),
+          ? await db.listPolities(year!, undefined, option("--name"))
+          : await db.resolvePlace(name, year),
       ),
     );
     return;
@@ -117,9 +129,7 @@ async function main() {
 
   if (command === "render") {
     const outputPath = option("-o") ?? option("--output");
-    if (!dir && spec.specVersion)
-      throw Error("v0.2 rendering requires --data or CARTOERA_DATA");
-    const rendered = dir ? await renderMap(spec, load()) : renderMapSvg(spec);
+    const rendered = await renderMap(spec, await load());
     if (outputPath?.toLowerCase().endsWith(".png")) {
       const zoom = Number(option("--scale") ?? 2);
       if (

@@ -1,6 +1,6 @@
 {
   "name": "@cartoera/core",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "type": "module",
   "description": "Isomorphic TypeScript engine for projecting historical geography and rendering CartoEra maps as SVG.",
   "license": "MIT",
@@ -40,5 +40,16 @@
     "d3-geo": "^3.1.2",
     "fast-png": "^8.0.0",
     "zod": "^4.6.7"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

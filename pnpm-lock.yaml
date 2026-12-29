@@ -194,7 +194,7 @@ importers:
   packages/cli:
     dependencies:
       '@cartoera/core':
-        specifier: workspace:*
+        specifier: 1.0.0
         version: link:../core
       '@resvg/resvg-js':
         specifier: ^2.6.2
@@ -231,10 +231,10 @@ importers:
   packages/mcp:
     dependencies:
       '@cartoera/cli':
-        specifier: workspace:*
+        specifier: 1.0.0
         version: link:../cli
       '@cartoera/core':
-        specifier: workspace:*
+        specifier: 1.0.0
         version: link:../core
       '@modelcontextprotocol/sdk':
         specifier: ^1.32.3

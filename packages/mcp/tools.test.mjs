@@ -83,3 +83,30 @@ test("stdio discovery, missing pack error and recovery", async (t) => {
   assert.deepEqual((await client.callTool(events)).structuredContent.events.map(e => e.id), ["a"]);
   assert.equal((await client.callTool(query)).structuredContent.resolvedYear, 1913);
 });
+
+import { fixture } from "../cli/pack-fixture.mjs";
+
+test("zero-config stdio keeps discovery offline and downloads only once", async (t) => {
+  const { env, hits } = await fixture(t);
+  const client = new Client({ name: "test", version: "1" });
+  const transport = new StdioClientTransport({
+    command: process.execPath, env, stderr: "pipe",
+    args: [fileURLToPath(new URL("./dist/index.js", import.meta.url))],
+  });
+  const errors = [];
+  let progress = "";
+  transport.stderr.on("data", data => { progress += data; });
+  client.onerror = error => errors.push(error);
+  t.after(() => client.close());
+  await client.connect(transport);
+  const call = (name, args = {}) => client.callTool({ name, arguments: args });
+  await call("list_capabilities");
+  await call("validate_spec", { spec: {} });
+  assert.equal(hits(), 0);
+  assert.equal((await call("list_polities", { year: 1913 })).structuredContent.resolvedYear, 1913);
+  assert.deepEqual((await call("list_events", { year: 1913 })).structuredContent.events, []);
+  assert.equal(hits(), 1);
+  assert.match(progress, /Downloading CartoEra/);
+  // The SDK reports every non-JSON-RPC stdout line via onerror.
+  assert.deepEqual(errors, []);
+});
