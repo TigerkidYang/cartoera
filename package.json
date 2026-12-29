@@ -25,6 +25,7 @@
     "node": ">=20.0.0"
   },
   "scripts": {
+    "site:build": "node site/build.mjs",
     "eval": "node benchmarks/eval/run.mjs",
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",

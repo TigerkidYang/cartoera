@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CartoEra — Historical Map as Code</title>
+  <meta name="description" content="A deterministic, publication-grade historical map engine for humans and AI agents.">
+  <meta property="og:title" content="CartoEra — Historical Map as Code">
+  <meta property="og:description" content="A deterministic, publication-grade historical map engine for humans and AI agents.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tigerkidyang.github.io/cartoera/">
+  <meta property="og:image" content="https://tigerkidyang.github.io/cartoera/assets/hero-tang-750-dark.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20stroke%3D%22%230071e3%22%20stroke-width%3D%222%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M2%205l7-3%206%203%207-3v17l-7%203-6-3-7%203zM9%202v17M15%205v17%22%2F%3E%3C%2Fsvg%3E">
+  <script>
+    try {
+      const theme = localStorage.getItem('theme');
+      if (theme) document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./app.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav aria-label="Main">
+    <a class="brand" href="#top"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17M15 5v17"/></svg>CartoEra</a>
+    <div id="links">
+      <a href="#gallery">Gallery</a>
+      <a href="#how">How It Works</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#quickstart">Quickstart</a>
+    </div>
+    <a class="version" href="https://github.com/TigerkidYang/cartoera/releases/tag/v1.0.0">v1.0.0</a>
+    <button id="theme" aria-label="Dark mode"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg></button>
+    <a href="https://github.com/TigerkidYang/cartoera">GitHub ↗</a>
+    <button id="menu" aria-expanded="false" aria-controls="links" aria-label="Navigation"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></svg></button>
+  </nav>
+</header>
+<main id="main">
+  <section class="hero">
+    <h1>Historical Map as Code.</h1>
+    <p>A deterministic, publication-grade historical map engine for humans and AI agents.</p>
+    <div class="actions"><a href="#quickstart">Get Started</a><a href="https://github.com/TigerkidYang/cartoera">View on GitHub ↗</a></div>
+    <figure id="gallery">
+    <div class="segments" role="group" aria-label="Map gallery" style="--count:4">
+      <button aria-pressed="true">Tang 750</button>
+      <button aria-pressed="false">Serbia 1878–1995</button>
+      <button aria-pressed="false">Napoleon 1812</button>
+      <button aria-pressed="false">Primitives</button>
+    </div>
+    <button class="stage" aria-label="Zoom in on Tang China and the Western Regions in 750"><img width="2400" height="1600" fetchpriority="high" src="./assets/hero-tang-750-dark.png" alt="Tang China and the Western Regions in 750"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></button>
+    <figcaption><span aria-live="polite">Tang China and the Western Regions, 750</span>
+      <a href="https://github.com/TigerkidYang/cartoera/blob/main/examples/showcase-en/tang-750-dark.yaml">View YAML ↗</a>
+    </figcaption>
+    </figure>
+  </section>
+  <section id="how">
+    <h2>Spec → Map</h2>
+    <p>The same spec and data produce the same map, down to the last label.</p>
+    <div class="pair">
+    <div class="snippet">
+      <div class="bar">map.yaml<button class="copy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span>Copy</span></button></div>
+      <pre tabindex="0"><code><b>specVersion</b>: "<i>0.2</i>"
+<b>title</b>: Serbia in <i>1913</i>
+<b>year</b>: <i>1913</i>
+<b>locale</b>: en
+<b>theme</b>: editorial-atlas
+<b>region</b>:
+  <b>bbox</b>: [<i>16</i>, <i>40</i>, <i>25</i>, <i>47</i>]
+<b>basemap</b>:
+  <b>preset</b>: physical-atlas
+<b>layers</b>:
+  <b>highlight</b>:
+    - <b>polity</b>: Kingdom of Serbia
+  <b>pins</b>:
+    - {<b>name</b>: Belgrade, <b>kind</b>: capital,
+       <b>coords</b>: [<i>20.45</i>, <i>44.81</i>]}</code></pre>
+    </div>
+    <div>
+      <h3>Real Historical Geometry</h3>
+      <p>Cliopatria supplies historical borders and Natural Earth supplies physical geography. The model writes the spec. CartoEra draws from recorded geometry.</p>
+      <h3>Zero Python, Zero QGIS</h3>
+      <p>On first use, the CLI and MCP server fetch a prebuilt 12.2 MB global pack with 64 time slices from <a href="https://github.com/TigerkidYang/cartoera/releases/tag/v1.0.0">GitHub Releases v1.0.0</a>.</p>
+      <h3>Built for AI Agents</h3>
+      <p>Through the stdio MCP server, agents can check which polities existed, flag missing places and inspect structured layout diagnostics.</p>
+    </div>
+    </div>
+  </section>
+  <section id="architecture">
+    <h2>Six Reusable Framework Units</h2>
+    <div class="grid">
+      <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg><h3>Orthogonal Basemaps</h3><p>Choose <code>physical-atlas</code>, <code>clean-minimal</code>, <code>terrain-heavy</code> or <code>monochrome-print</code>. Switch relief, rivers and the graticule on or off independently.</p></article>
+      <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M12 6v6l4 2"/></svg><h3>Temporal &amp; Multi-Source Data</h3><p>64 slices span 500 BCE to 2024 CE. When a year is missing, the map names the nearest slice and its source. Combine Cliopatria and Natural Earth with GeoNames, Pleiades, Wikidata and The War Atlas.</p></article>
+      <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 20L10 4h1l7 16M6 14h9M16 5h6M19 5v8"/></svg><h3>Multilingual Toponymy</h3><p>Select <code>en</code>, <code>zh-Hans</code>, <code>zh-Hant</code> or <code>bilingual</code>. A fixed fallback order fills gaps in dated place names.</p></article>
+      <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 8a3 3 0 1 0 6 0 3 3 0 1 0-6 0M6 11v5q0 5 5 5t5-5V4m-4 4 4-4 4 4"/></svg><h3>Standardized Primitives</h3><p>Choose by meaning from 10 pin symbols, 8 route styles, 4 zone patterns and 4 chrome presets. Override styles as needed.</p></article>
+      <article><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M16 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M22 14a7 7 0 1 1-14 0 7 7 0 1 1 14 0"/></svg><h3>Design-Token Themes &amp; Extensible Registry</h3><p>Start with <code>editorial-atlas</code>, <code>editorial-brief</code> or <code>dark-presentation</code>. Add custom themes and styles with <code>createRegistry()</code>.</p></article>
+      <article><h3>Audited &amp; Fast (v1.0.0)</h3>
+        <div class="stats">
+          <div><strong>14 ms</strong>median SVG render</div>
+          <div><strong>80–85%</strong><a href="https://github.com/TigerkidYang/cartoera/blob/main/benchmarks/BASELINE_v0.4.md">audited polity recall</a></div>
+          <div><strong>0</strong>leader-line crossings in 100-pin tests</div>
+          <div><strong>100%</strong>cross-process determinism</div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section>
+    <h2>Cartographic Primitives Reference</h2>
+    <p>Mark a capital, trace a retreat or shade a disputed zone. Each symbol carries meaning beyond its coordinates.</p>
+    <button class="stage" aria-label="Zoom in on Point symbols, routes and zones over Europe in 1812"><img width="2400" height="1600" loading="lazy" src="./assets/hero-primitives-gallery.png" alt="Point symbols, routes and zones over Europe in 1812"><span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg></span></button>
+  </section>
+  <section id="quickstart">
+    <h2>Zero-Setup Quickstart</h2>
+    <div class="segments" role="group" aria-label="Quickstart" style="--count:3">
+      <button aria-pressed="true">MCP (AI Agents)</button>
+      <button aria-pressed="false">CLI</button>
+      <button aria-pressed="false">Agent Skill</button>
+    </div>
+    <p>With Node.js 20 or newer, add this to your MCP client configuration.</p>
+    <div class="snippet">
+      <div class="bar">JSON<button class="copy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg><span>Copy</span></button></div>
+      <pre tabindex="0"><code>{
+  "mcpServers": {
+    "cartoera": { "command": "npx", "args": ["-y", "@cartoera/mcp"] }
+  }
+}</code></pre>
+    </div>
+    <a hidden href="https://github.com/TigerkidYang/cartoera/blob/main/skills/cartoera/SKILL.md">Read the agent skill ↗</a>
+  </section>
+</main>
+<footer>
+  <div>CartoEra · <a href="https://github.com/TigerkidYang/cartoera/blob/main/LICENSE">MIT License</a> · <a href="https://github.com/TigerkidYang/cartoera/blob/main/data/scripts/ATTRIBUTION.md">Data credits and modifications ↗</a></div>
+  <a href="https://github.com/Seshat-Global-History-Databank/cliopatria">Cliopatria</a>,
+  <a href="https://www.geonames.org/">GeoNames</a> and
+  <a href="https://github.com/Purcell-Analytics/war_atlas_data">The War Atlas</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) ·
+  <a href="https://www.naturalearthdata.com/">Natural Earth</a> (Public Domain) ·
+  <a href="https://pleiades.stoa.org/downloads">Pleiades contributors</a> (<a href="https://creativecommons.org/licenses/by/3.0/">CC BY 3.0</a>) ·
+  <a href="https://www.wikidata.org/">Wikidata</a> (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>)
+</footer>
+<dialog aria-label="Map viewer">
+  <div class="viewer"><button aria-label="Toggle actual size"><img alt=""></button></div>
+  <div class="tools">
+    <button id="prev">← Prev</button><button id="zoom">Actual size</button><button id="next">Next →</button><button id="close">Close</button>
+  </div>
+</dialog>
+</body>
+</html>
